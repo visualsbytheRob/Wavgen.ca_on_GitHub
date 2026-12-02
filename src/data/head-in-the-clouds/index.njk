@@ -241,6 +241,9 @@ description: Microsoft Azure, AWS and Google Cloud lined up side by side across 
   .hitc .hitc-break.is-cutout img { object-fit: contain; mix-blend-mode: screen; opacity: 1; padding: .6rem; }
   .hitc .hitc-break::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(44,0,119,.55), rgba(52,0,147,.1) 50%, rgba(44,0,119,.55)); pointer-events: none; }
   .hitc.is-filtering .hitc-break { display: none; }
+  .hitc .hitc-sibling { margin: -1rem 0 2rem; font-size: .92rem; padding: .85rem 1.1rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink2); }
+  .hitc .hitc-sibling b { color: var(--accent-ink); }
+  .hitc .hitc-sibling a { color: var(--accent-ink); font-weight: 600; }
 </style>
 <div class="hitc">
     <header class="band">
@@ -279,6 +282,7 @@ description: Microsoft Azure, AWS and Google Cloud lined up side by side across 
       <div class="method">
         <b>How to read this.</b> Prices are published list prices in USD, pay-as-you-go, US regions (East US / us-east-1 / us-central1), a month taken as ~730 hours. “Low” is the smallest sensible SKU you would actually deploy; “Top” is the largest single SKU or a realistic estate ceiling. Figures marked <span class="mono">est.</span> are estimates built from published unit rates. Usage-priced services (tokens, requests, GB moved) show a representative small workload at the low end. Retired services are kept in the table and marked, because knowing what a cloud <i>stopped</i> selling is part of comparing it.
       </div>
+      <p class="hitc-sibling"><b>Companion page.</b> <a href="/data/cloud-platforms/">Cloud Platforms</a> builds twelve complete platforms from this catalogue, in four tiers from a shoestring build to a three-cloud system, and prices each one on Azure, AWS and Google Cloud.</p>
       <div class="noresults" id="noresults">No services match that filter. Try a shorter word.</div>
     </div>
 

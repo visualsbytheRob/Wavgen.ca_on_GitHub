@@ -1,0 +1,881 @@
+---
+layout: base.njk
+domain: data
+title: Cloud Platforms
+description: Twelve complete cloud platforms in four tiers, each priced on Microsoft Azure, AWS and Google Cloud, with a cost ladder and a monthly or annual price toggle.
+---
+{% set section = domain or 'data' %}
+<nav class="bg-gray-800 py-4" aria-label="Breadcrumb"><div class="container mx-auto px-4"><a href="/" class="text-wavgen-yellow">Home</a> <span aria-hidden="true"> / </span><a href="/{{ section }}/" class="text-wavgen-yellow">{{ section | capitalize }}</a> <span aria-hidden="true"> / </span><span>{{ title }}</span></div></nav>
+{% raw %}
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+
+  .cp{
+    --bg:#0a0e1a; --surface:#101728; --surface2:#16203a; --line:#263353;
+    --ink:#e9eef7; --ink2:#aebbd2; --ink3:#8494b0;
+    --accent:#4cc2ff; --accent-ink:#0a0e1a;
+    --az:#4cc2ff; --aws:#ffb04d; --gcp:#63d68f; --mix:#c4a5ff;
+    --best-bg:#123524; --best-line:#2c7a4d; --best-ink:#8fe6b2;
+    --move-bg:#1a1430; --move-line:#4b3a86;
+    --warn-ink:#ffc46b;
+    color-scheme:dark;
+  }
+  @media (prefers-color-scheme: light){
+    .cp{
+      --bg:#f2f4f8; --surface:#ffffff; --surface2:#e8edf5; --line:#c3cede;
+      --ink:#141c2e; --ink2:#3d4c68; --ink3:#5a6c8c;
+      --accent:#0369a1; --accent-ink:#ffffff;
+      --az:#0369a1; --aws:#9a5b00; --gcp:#14703a; --mix:#6d3fc4;
+      --best-bg:#e2f5e9; --best-line:#2c7a4d; --best-ink:#14532d;
+      --move-bg:#efeafd; --move-line:#8b6fd8;
+      --warn-ink:#8a5a00;
+      color-scheme:light;
+    }
+  }
+  .cp, .cp *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  .cp{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:16.5px;line-height:1.62}
+  .cp h1,.cp h2,.cp h3,.cp h4{font-family:"Archivo","Segoe UI",system-ui,sans-serif;line-height:1.22;margin:0}
+  .cp .mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+  .cp a{color:var(--accent)}
+  .cp button,.cp [role="button"],.cp select,.cp summary,.cp input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  .cp .wrap{max-width:1060px;margin:0 auto;padding:0 18px 72px}
+  /* hero */
+  .cp .hero{padding:44px 0 8px}
+  .cp .hero h1{font-size:clamp(2rem,6vw,3.1rem);font-weight:800;letter-spacing:-.01em}
+  .cp .hero .lede{font-size:1.13rem;color:var(--ink2);max-width:46rem;margin:14px 0 0}
+  .cp .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px 0 6px}
+  .cp .stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .cp .stat b{display:block;font-family:"IBM Plex Mono",monospace;font-size:1.25rem;font-weight:600;color:var(--ink)}
+  .cp .stat span{font-size:.82rem;color:var(--ink2)}
+  .cp .howto{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:18px 0 0;font-size:.95rem;color:var(--ink2)}
+  .cp .howto b{color:var(--ink)}
+  /* controls + nav */
+  .cp .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 4px}
+  .cp .toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+  .cp .toggle button{border:0;background:transparent;color:var(--ink2);font:inherit;font-size:.9rem;padding:8px 16px;cursor:pointer;min-height:2.25rem}
+  .cp .toggle button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+  .cp .controls .note{font-size:.85rem;color:var(--ink3)}
+  .cp nav.tiers{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--line);margin-top:14px}
+  .cp nav.tiers .row{display:flex;flex-wrap:wrap;gap:8px}
+  .cp nav.tiers a{display:inline-flex;align-items:center;min-height:2.25rem;padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:.88rem;font-weight:600}
+  .cp nav.tiers a:hover{border-color:var(--accent)}
+  /* ladder */
+  .cp .ladder{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;margin:22px 0 8px}
+  .cp .ladder h2{font-size:1.15rem;margin-bottom:4px}
+  .cp .ladder p{color:var(--ink2);font-size:.92rem;margin:0 0 14px}
+  .cp .lrow{display:grid;grid-template-columns:172px 1fr 92px;gap:10px;align-items:center;padding:3px 0;font-size:.86rem}
+  .cp .lrow .lname{color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cp .lrow .lname a{color:var(--ink2);text-decoration:none}
+  .cp .lrow .lname a:hover{color:var(--accent)}
+  .cp .lbar{height:12px;background:var(--surface2);border-radius:6px;overflow:hidden}
+  .cp .lbar i{display:block;height:100%;background:var(--accent);border-radius:6px;opacity:.85}
+  .cp .lrow .lprice{font-family:"IBM Plex Mono",monospace;text-align:right;font-size:.82rem}
+  /* tiers + scenarios */
+  .cp .tierhead{margin:52px 0 6px}
+  .cp .tierhead .tk{font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+  .cp .tierhead h2{font-size:1.65rem;font-weight:800;margin-top:4px}
+  .cp .tierhead p{color:var(--ink2);max-width:44rem;margin:8px 0 0}
+  .cp .scenario{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px 22px;margin:22px 0;scroll-margin-top:76px}
+  .cp .shead{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+  .cp .shead h3{font-size:1.32rem;font-weight:800}
+  .cp .shead h3 .num{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-weight:600;margin-right:8px}
+  .cp .band{font-family:"IBM Plex Mono",monospace;font-size:.8rem;border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:5px 12px;color:var(--ink);white-space:nowrap}
+  .cp .idea{color:var(--ink);margin:12px 0 0;max-width:48rem}
+  .cp .subh{font-size:.82rem;font-family:"IBM Plex Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);margin:22px 0 10px}
+  .cp .stack{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .cp .stackcol{border:1px solid var(--line);border-radius:10px;padding:13px 15px;background:var(--surface)}
+  .cp .stackcol h4{font-size:.95rem;display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .cp .dot{width:10px;height:10px;border-radius:50%;flex:none}
+  .cp .dot.az{background:var(--az)} .cp .dot.aws{background:var(--aws)} .cp .dot.gcp{background:var(--gcp)} .cp .dot.mix{background:var(--mix)}
+  .cp .stackcol ul{margin:0;padding-left:17px;font-size:.9rem;color:var(--ink2)}
+  .cp .stackcol li{margin:3px 0}
+  .cp .stackcol li b{color:var(--ink);font-weight:600}
+  .cp .prices{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .cp .prices.three{grid-template-columns:repeat(3,1fr)}
+  .cp .price{border:1px solid var(--line);border-radius:10px;padding:13px 15px;background:var(--surface)}
+  .cp .price .plabel{font-size:.8rem;font-weight:700;display:flex;align-items:center;gap:7px;color:var(--ink2)}
+  .cp .price .amt{font-family:"IBM Plex Mono",monospace;font-size:1.28rem;font-weight:600;display:block;margin-top:4px}
+  .cp .price .per{font-size:.78rem;color:var(--ink3)}
+  .cp .price .pnote{font-size:.82rem;color:var(--ink2);margin-top:6px;line-height:1.45}
+  .cp .price.best{border-color:var(--best-line);background:var(--best-bg)}
+  .cp .price.best .flag{font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--best-ink)}
+  .cp .diffs ul{margin:0;padding-left:19px;color:var(--ink2);font-size:.96rem}
+  .cp .diffs li{margin:5px 0}
+  .cp .diffs li b{color:var(--ink)}
+  .cp .move{border:1px solid var(--move-line);background:var(--move-bg);border-radius:10px;padding:14px 17px;margin-top:18px;font-size:.96rem}
+  .cp .move .mt{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:5px}
+  .cp .gap{color:var(--warn-ink);font-weight:600}
+  /* closing */
+  .cp .closing{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px 22px;margin:22px 0}
+  .cp .closing h2{font-size:1.4rem;font-weight:800}
+  .cp .closing h3{font-size:1.05rem;margin:20px 0 6px}
+  .cp .closing p,.cp .closing li{color:var(--ink2)}
+  .cp .closing b{color:var(--ink)}
+  .cp .closing ul{padding-left:19px;margin:6px 0}
+  .cp .closing li{margin:5px 0}
+  .cp .cov{display:grid;grid-template-columns:1fr 1fr;gap:4px 26px;font-size:.92rem;color:var(--ink2);padding-left:19px}
+  .cp footer{color:var(--ink3);font-size:.88rem;margin-top:34px;border-top:1px solid var(--line);padding-top:16px}
+  @media (max-width:760px){
+    .cp .stats{grid-template-columns:repeat(2,1fr)}
+    .cp .stack{grid-template-columns:1fr}
+    .cp .prices,.cp .prices.three{grid-template-columns:1fr 1fr}
+    .cp .cov{grid-template-columns:1fr}
+    .cp .lrow{grid-template-columns:118px 1fr 78px;font-size:.8rem}
+    .cp .scenario{padding:19px 15px}
+  }
+  @media (max-width:430px){ .cp .prices,.cp .prices.three{grid-template-columns:1fr} }
+  /* ---------- Site base: restore browser defaults the site reset removes ---------- */
+  .cp p{margin:1em 0}
+  .cp ul{list-style:disc}
+  .cp{overflow-wrap:break-word}
+  /* ---------- Wavgen hub styling (matches /data/cloud-computing/ and Head in the Clouds) ---------- */
+  .cp{
+    --wg-purple:#340093; --wg-dark-purple:#2c0077; --wg-indigo:#6366f1; --wg-yellow:#FEDD00;
+    --bg:#110824; --surface:#1a1236; --surface2:#20163f; --line:#3a2d68;
+    --ink:#ece9fb; --ink2:#b9b3d9; --ink3:#958fbd;
+    --accent:#a5b4fc; --accent-ink:#110824;
+    --move-bg:#221653; --move-line:#5b4bb0;
+  }
+  @media (prefers-color-scheme: light){
+    .cp{
+      --bg:#f2eefc; --surface:#ffffff; --surface2:#e8e1f8; --line:#d6cbef;
+      --ink:#1b1736; --ink2:#4b4870; --ink3:#5f5b85;
+      --accent:#4338ca; --accent-ink:#ffffff;
+      --move-bg:#ece7fd; --move-line:#8b7fe0;
+    }
+  }
+  .cp .cp-band{position:relative;overflow:hidden;color:#fff;
+    background:linear-gradient(135deg,#111827 0%,var(--wg-dark-purple) 55%,var(--wg-purple) 100%)}
+  .cp .cp-band-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28;z-index:0;pointer-events:none}
+  .cp .cp-band::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:linear-gradient(90deg,rgba(17,24,39,.8) 0%,rgba(44,0,119,.6) 55%,rgba(52,0,147,.35) 100%)}
+  .cp .cp-band .wrap{position:relative;z-index:1;padding-bottom:30px}
+  .cp .hero h1{color:#fff}
+  .cp .hero .lede{color:#e5e7eb}
+  .cp .hero .lede a,.cp .hero .howto a{color:var(--wg-yellow)}
+  .cp .hero .stat{background:rgba(0,0,0,.35);border-color:rgba(255,255,255,.18)}
+  .cp .hero .stat b{color:var(--wg-yellow)}
+  .cp .hero .stat span{color:#d1d5db}
+  .cp .hero .howto{background:rgba(0,0,0,.4);border-color:rgba(255,255,255,.12);color:#d1d5db}
+  .cp .hero .howto b{color:#fff}
+  .cp .hero .toggle{background:rgba(0,0,0,.4);border-color:rgba(255,255,255,.25)}
+  .cp .hero .toggle button{color:#e5e7eb}
+  .cp .hero .toggle button[aria-pressed="true"]{background:var(--wg-yellow);color:#1b1736}
+  .cp .hero .controls .note{color:#c7c9e8}
+  .cp nav.tiers a{background:var(--move-bg);border-color:color-mix(in srgb,var(--wg-indigo) 35%,transparent)}
+  .cp nav.tiers a:hover,.cp nav.tiers a:focus-visible{color:#fff;background:var(--wg-purple);border-color:var(--wg-purple)}
+  .cp .lbar i{background:linear-gradient(90deg,var(--wg-indigo),var(--wg-purple))}
+  .cp .tierhead h2{padding-bottom:.4rem;border-bottom:2px solid transparent;border-image:linear-gradient(90deg,var(--wg-indigo),var(--wg-purple) 40%,transparent) 1}
+  .cp .shead h3 .num{color:#fff;background:linear-gradient(135deg,var(--wg-indigo),var(--wg-purple));padding:.1rem .5rem;border-radius:999px}
+  .cp .move{border-left:4px solid var(--wg-indigo)}
+  .cp .tierhead,.cp .closing,.cp .ladder{scroll-margin-top:76px}
+  .cp .cp-break{position:relative;margin:40px 0 0;height:clamp(140px,22vw,260px);border-radius:14px;overflow:hidden;border:2px solid var(--wg-purple);
+    background:linear-gradient(135deg,#111827 0%,var(--wg-dark-purple) 55%,var(--wg-purple) 100%)}
+  .cp .cp-break img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
+  .cp .cp-break::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(44,0,119,.55),rgba(52,0,147,.1) 50%,rgba(44,0,119,.55));pointer-events:none}
+  @media (max-width:760px){
+    .cp .band{white-space:normal}
+    .cp .lrow{grid-template-columns:104px 1fr 96px}
+    .cp .lrow .lprice{font-size:.76rem;white-space:nowrap}
+    .cp nav.tiers .row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
+    .cp nav.tiers a{flex:none;white-space:nowrap}
+  }
+</style>
+<div class="cp">
+<div class="cp-band">
+<img class="cp-band-bg" src="/images/approved/326.webp" alt="" aria-hidden="true" decoding="async" />
+<div class="wrap">
+
+<header class="hero">
+  <h1>Cloud Platforms</h1>
+  <p class="lede">Twelve complete platforms built from the resource catalogue in <a href="https://wavgen.ca/data/head-in-the-clouds/">Head in the Clouds</a>, starting at a fixed standard configuration priced three ways and climbing, tier by tier, to a system that spans all three clouds, bare metal, a mainframe and a quantum processor. Every scenario is priced on Microsoft Azure, on Amazon Web Services and on Google Cloud, and as a mixed build wherever mixing genuinely helps.</p>
+  <div class="stats">
+    <div class="stat"><b>12</b><span>platform scenarios</span></div>
+    <div class="stat"><b>4</b><span>tiers, floor to ceiling</span></div>
+    <div class="stat"><b>23</b><span>resource families used</span></div>
+    <div class="stat"><b>3</b><span>clouds priced on every scenario</span></div>
+  </div>
+  <div class="howto">
+    <b>How to read the prices.</b> Every figure is a monthly estimate in US dollars, built from the published list prices in the Head in the Clouds snapshot of December 1, 2026, with a month taken as about 730 hours, pay as you go, US regions. Figures marked est. are estimates assembled from published unit rates, in the same style as the source page. They are orientation points for comparing architectures, not quotes. Commitments, negotiated discounts and regional differences would move all of them, usually in the same direction.
+  </div>
+  <div class="howto">
+    <b>What this exercise is for.</b> The point is not that one cloud wins. The point is that an architectural decision is also a pricing decision. Moving one resource to another vendor, choosing a serverless shape over a provisioned one, or keeping data in one place while compute travels can change a monthly bill by more than any discount negotiation will. Each scenario therefore ends with one named move, stated as a lever with its saving or its price, because that move is the lesson.
+  </div>
+  <div class="controls">
+    <div class="toggle" role="group" aria-label="Price period">
+      <button id="btnMonthly" aria-pressed="true">Monthly</button>
+      <button id="btnAnnual" aria-pressed="false">Annual</button>
+    </div>
+    <span class="note">Annual figures are the monthly estimate multiplied by twelve, before any commitment discount.</span>
+  </div>
+</header>
+</div>
+</div>
+<div class="wrap">
+
+<nav class="tiers" aria-label="Jump to a tier">
+  <div class="row">
+    <a href="#tier1">Tier 1 · The floor</a>
+    <a href="#tier2">Tier 2 · Working platforms</a>
+    <a href="#tier3">Tier 3 · Heavy machinery</a>
+    <a href="#tier4">Tier 4 · The ceiling</a>
+    <a href="#lessons">Lessons</a>
+    <a href="#coverage">Coverage</a>
+  </div>
+</nav>
+
+<section class="ladder" aria-label="Cost ladder">
+  <h2>The ladder at a glance</h2>
+  <p>Lowest build per scenario, monthly estimate, on a logarithmic scale so the shoestring and the ceiling can share one chart. Scenario order on the page follows the tiers; this chart follows the money.</p>
+  <div class="lrow"><span class="lname"><a href="#s3">03 · The Shoestring</a></span><span class="lbar"><i style="width:5%"></i></span><span class="lprice">$4 est.</span></div>
+  <div class="lrow"><span class="lname"><a href="#s2">02 · Shuffled</a></span><span class="lbar"><i style="width:45%"></i></span><span class="lprice">$298 est.</span></div>
+  <div class="lrow"><span class="lname"><a href="#s1">01 · Standard Platform</a></span><span class="lbar"><i style="width:47%"></i></span><span class="lprice">$368 est.</span></div>
+  <div class="lrow"><span class="lname"><a href="#s4">04 · The SaaS Product</a></span><span class="lbar"><i style="width:65%"></i></span><span class="lprice">$2,390 est.</span></div>
+  <div class="lrow"><span class="lname"><a href="#s6">06 · The Media Machine</a></span><span class="lbar"><i style="width:70%"></i></span><span class="lprice">$3,860 est.</span></div>
+  <div class="lrow"><span class="lname"><a href="#s5">05 · The AI Workbench</a></span><span class="lbar"><i style="width:75%"></i></span><span class="lprice">$6,600 est.</span></div>
+  <div class="lrow"><span class="lname"><a href="#s7">07 · Global Event Mesh</a></span><span class="lbar"><i style="width:78%"></i></span><span class="lprice">$8,900 est.</span></div>
+  <div class="lrow"><span class="lname"><a href="#s9">09 · Mainframe Front Door</a></span><span class="lbar"><i style="width:80%"></i></span><span class="lprice">$10,200 est.</span></div>
+  <div class="lrow"><span class="lname"><a href="#s8">08 · The Hybrid</a></span><span class="lbar"><i style="width:82%"></i></span><span class="lprice">$12,800 est.</span></div>
+  <div class="lrow"><span class="lname"><a href="#s10">10 · Three-Cloud Organism</a></span><span class="lbar"><i style="width:87%"></i></span><span class="lprice">$21,500 est.</span></div>
+  <div class="lrow"><span class="lname"><a href="#s11">11 · The Quantum Sidecar</a></span><span class="lbar"><i style="width:88%"></i></span><span class="lprice">$24,200 est.</span></div>
+  <div class="lrow"><span class="lname"><a href="#s12">12 · Everything Platform</a></span><span class="lbar"><i style="width:97%"></i></span><span class="lprice">$58,000 est.</span></div>
+</section>
+
+<!-- ============ TIER 1 ============ -->
+<div class="tierhead" id="tier1">
+  <span class="tk">Tier 1</span>
+  <h2>The floor</h2>
+  <p>Three ways to stand up the smallest honest platform. The Standard Platform fixes one reference configuration and prices it three ways. The Shuffled build keeps the same shape and lets each resource live wherever it is cheapest or best. The Shoestring asks how close to zero a real platform can run, and states plainly where it breaks.</p>
+</div>
+
+<section class="scenario" id="s1">
+  <div class="shead"><h3><span class="num">01</span>The Standard Platform</h3><span class="band">Band: $350 to $450 per month</span></div>
+  <p class="idea">One fixed reference configuration, held constant so the three clouds can be compared on identical work: a small web application with two compute nodes, a managed Postgres database, 500 GB of object storage, a content delivery network in front, customer sign in, a message queue for background work, a small Redis cache, and basic monitoring and logging. This is the anchor. Every later scenario states how far it has travelled from this baseline.</p>
+  <p class="subh">The stack</p>
+  <div class="stack">
+    <div class="stackcol"><h4><span class="dot az"></span>Azure</h4><ul>
+      <li><b>App Service</b> Basic B1 for the app, from $13.14</li>
+      <li><b>PostgreSQL Flexible Server</b>, from about $10 to $13 est.</li>
+      <li><b>Blob Storage</b> Hot at $0.0208 per GB</li>
+      <li><b>Front Door</b> for CDN, global load balancing and WAF, from $35</li>
+      <li><b>Entra External ID</b> for customer identity, usage priced est.</li>
+      <li><b>Service Bus</b> queue, usage priced</li>
+      <li><b>Azure Managed Redis</b>, from about $16</li>
+      <li><b>Azure Monitor and Application Insights</b>, usage priced</li>
+    </ul></div>
+    <div class="stackcol"><h4><span class="dot aws"></span>AWS</h4><ul>
+      <li><b>Elastic Beanstalk</b> over small EC2, $0 extra over the instances from $3.80</li>
+      <li><b>RDS for PostgreSQL</b>, from about $12 to $13</li>
+      <li><b>S3 Standard</b> at $0.023 per GB</li>
+      <li><b>CloudFront</b>, usage priced</li>
+      <li><b>Cognito</b> for customer identity, $0 entry tier</li>
+      <li><b>SQS</b> queue, $0 entry</li>
+      <li><b>ElastiCache</b> Valkey, from about $9.34</li>
+      <li><b>CloudWatch and X-Ray</b>, usage priced</li>
+    </ul></div>
+    <div class="stackcol"><h4><span class="dot gcp"></span>Google Cloud</h4><ul>
+      <li><b>Cloud Run</b> serverless containers, about $23 per 10M request API est.</li>
+      <li><b>Cloud SQL</b> for Postgres, from about $8 to $10</li>
+      <li><b>Cloud Storage</b> Standard at $0.020 per GB</li>
+      <li><b>Cloud CDN</b>, usage priced</li>
+      <li><b>Identity Platform</b> for customer identity, usage priced est.</li>
+      <li><b>Cloud Tasks</b> queue, usage priced</li>
+      <li><b>Memorystore</b> Valkey, from $35.77</li>
+      <li><b>Cloud Monitoring and Logging</b>, usage priced</li>
+    </ul></div>
+  </div>
+  <p class="subh">Monthly price for the same work</p>
+  <div class="prices three">
+    <div class="price"><span class="plabel"><span class="dot az"></span>Azure</span><span class="amt" data-m="412">$412</span><span class="per">per month, est.</span><p class="pnote">Front Door at $35 and Managed Redis at about $16 are fixed floors the other two do not impose at this size.</p></div>
+    <div class="price"><span class="plabel"><span class="dot aws"></span>AWS</span><span class="amt" data-m="385">$385</span><span class="per">per month, est.</span><p class="pnote">The cheapest cache entry of the three and two $0 entry services, Cognito and SQS, keep the fixed floor low.</p></div>
+    <div class="price best"><span class="plabel"><span class="dot gcp"></span>Google Cloud</span><span class="flag">Lowest of the three</span><span class="amt" data-m="368">$368</span><span class="per">per month, est.</span><p class="pnote">The cheapest database entry and usage priced compute win, even while paying the most expensive cache entry at $35.77.</p></div>
+  </div>
+  <p class="subh">What actually differs</p>
+  <div class="diffs"><ul>
+    <li><b>The totals are close because the shape is a commodity.</b> At this size the three clouds are within about 12 percent of each other, which is itself the finding: for a standard platform, vendor choice is a rounding error next to configuration choice.</li>
+    <li><b>Cache is the widest spread in the stack.</b> Memorystore starts at $35.77 for a 1 GiB instance, ElastiCache Valkey starts at about $9.34, and Azure Managed Redis sits between them at about $16 with the most enterprise features attached.</li>
+    <li><b>Google has no global network tax.</b> One VPC spans every region and the load balancer is anycast by construction, so nothing in this small build pays for plumbing that Azure and AWS itemise.</li>
+  </ul></div>
+  <div class="move"><span class="mt">The move · Stop and start the database</span>Azure PostgreSQL Flexible Server and Cloud SQL both tolerate being stopped outside working hours, and Azure markets a genuine stop and start button for exactly this. Running the database 12 hours a day instead of 24 takes roughly $6 to $45 a month off this scenario depending on size, and it costs nothing but a schedule. The same trick applied to the cache, or dropping the cache entirely until traffic justifies it, is worth more than switching clouds.</div>
+</section>
+
+<section class="scenario" id="s2">
+  <div class="shead"><h3><span class="num">02</span>The Same Platform, Shuffled</h3><span class="band">Band: $280 to $330 per month</span></div>
+  <p class="idea">The identical platform, rebuilt with each resource placed on the vendor where that resource is cheapest or strongest, regardless of whose logo is on the building. Compute goes where idle time is free, the cache goes where the entry price is lowest, and the database goes where the small tier is cheapest. The question this scenario answers is what the shuffle is actually worth once the glue is paid for.</p>
+  <p class="subh">The stack, best of breed per resource</p>
+  <div class="stack">
+    <div class="stackcol"><h4><span class="dot gcp"></span>From Google Cloud</h4><ul>
+      <li><b>Cloud Run</b> for compute, $0 at idle with a 2M request free tier</li>
+      <li><b>Cloud SQL</b> for Postgres, the cheapest managed entry at about $8 to $10</li>
+      <li><b>Cloud Storage</b> at $0.020 per GB, the cheapest hot object tier</li>
+      <li><b>Cloud Scheduler</b> at $0.10 per job, the cheapest managed cron anywhere</li>
+    </ul></div>
+    <div class="stackcol"><h4><span class="dot aws"></span>From AWS</h4><ul>
+      <li><b>ElastiCache</b> Valkey cache at about $9.34, roughly a quarter of the Memorystore entry</li>
+      <li><b>SQS</b> queue at $0 entry with no capacity to provision</li>
+      <li><b>Cognito</b> customer identity at $0 entry on the Lite tier</li>
+      <li><b>CloudFront</b> for delivery, usage priced with the largest edge footprint</li>
+    </ul></div>
+    <div class="stackcol"><h4><span class="dot az"></span>From Azure</h4><ul>
+      <li><b>Azure Monitor</b> with KQL as the single query language across the estate</li>
+      <li><b>Cost Management</b>, free, and the only native FinOps tool that ingests AWS and Google bills as first class input, which is what makes a shuffled estate governable</li>
+    </ul></div>
+  </div>
+  <p class="subh">Monthly price for the same work</p>
+  <div class="prices">
+    <div class="price"><span class="plabel"><span class="dot az"></span>Azure only</span><span class="amt" data-m="412">$412</span><span class="per">per month, est.</span><p class="pnote">Scenario 01 figure, carried forward for comparison.</p></div>
+    <div class="price"><span class="plabel"><span class="dot aws"></span>AWS only</span><span class="amt" data-m="385">$385</span><span class="per">per month, est.</span><p class="pnote">Scenario 01 figure, carried forward for comparison.</p></div>
+    <div class="price"><span class="plabel"><span class="dot gcp"></span>Google only</span><span class="amt" data-m="368">$368</span><span class="per">per month, est.</span><p class="pnote">Scenario 01 figure, carried forward for comparison.</p></div>
+    <div class="price best"><span class="plabel"><span class="dot mix"></span>Mixed build</span><span class="flag">Lowest overall</span><span class="amt" data-m="298">$298</span><span class="per">per month, est.</span><p class="pnote">Includes about $35 est. for cross cloud traffic and glue. The gross saving against the best single cloud is about $105; the net saving is about $70, or 19 percent.</p></div>
+  </div>
+  <p class="subh">What actually differs</p>
+  <div class="diffs"><ul>
+    <li><b>The saving is real and it is small.</b> Nineteen percent on a $368 platform is $70 a month. The same shuffle at Scenario 10 scale is worth thousands, which is why this pattern matters more as a habit than as a tactic at the floor.</li>
+    <li><b>The cost is operational, not financial.</b> Three consoles, three identity models, three bills and no single support contract owns an incident that crosses vendors. Azure Cost Management ingesting all three bills is the one tool that keeps the accounting honest.</li>
+    <li><b>Egress is the tax on every shuffle.</b> Data that stays inside one cloud is mostly free to move. Data that crosses between clouds is billed on the way out, every time, and chatty architectures pay it monthly forever.</li>
+  </ul></div>
+  <div class="move"><span class="mt">The move · Shuffle the stateless, keep the state together</span>Compute, queues, caches and identity shuffle safely because they hold little or no durable data. The database and its storage should stay in one cloud, next to the compute that talks to them most. Shuffling the stateless layer captures most of the $70 saving while keeping cross cloud traffic, and the egress bill that comes with it, close to zero.</div>
+</section>
+
+<section class="scenario" id="s3">
+  <div class="shead"><h3><span class="num">03</span>The Shoestring</h3><span class="band">Band: $0 to $25 per month</span></div>
+  <p class="idea">Free tiers and minimum configurations pushed as far as they honestly go: a real application with a public front end, an API, a small database and scheduled jobs, running for the price of a coffee or less. This scenario is included because every platform starts here in practice, and because the limits are the design. When a limit is hit, the bill does not rise gracefully; the shape of the platform has to change.</p>
+  <p class="subh">The stack</p>
+  <div class="stack">
+    <div class="stackcol"><h4><span class="dot az"></span>Azure</h4><ul>
+      <li><b>Static Web Apps</b> free tier for the front end</li>
+      <li><b>Azure Functions</b> Consumption at $0.20 per million executions</li>
+      <li><b>Azure SQL Database</b> serverless from $4.90, auto pausing to near zero when idle</li>
+      <li><b>Blob Storage</b> and free tier monitoring</li>
+    </ul></div>
+    <div class="stackcol"><h4><span class="dot aws"></span>AWS</h4><ul>
+      <li><b>Lightsail</b> Nano at $3.50 with transfer and SSD bundled, the simplest on ramp AWS sells; Azure and Google have no true equivalent</li>
+      <li><b>Lambda</b> with 1M free requests, then $0.20 per million</li>
+      <li><b>SQS</b> and <b>Cognito</b>, both $0 at entry</li>
+      <li><b>Amplify Hosting</b> from about $1 est.</li>
+    </ul></div>
+    <div class="stackcol"><h4><span class="dot gcp"></span>Google Cloud</h4><ul>
+      <li><b>Compute Engine e2-micro</b>, free tier in three US regions, $6.11 at list</li>
+      <li><b>Cloud Run</b> and <b>Cloud Run Functions</b>, $0 at idle with 2M free invocations</li>
+      <li><b>Firebase Hosting</b> Spark plan at $0</li>
+      <li><b>Firestore</b>, usage priced with realtime listeners built in</li>
+    </ul></div>
+  </div>
+  <p class="subh">Monthly price for the same work</p>
+  <div class="prices three">
+    <div class="price"><span class="plabel"><span class="dot az"></span>Azure</span><span class="amt" data-m="18">$18</span><span class="per">per month, est.</span><p class="pnote">The serverless SQL database is the floor. Nothing else on Azure runs a relational database this cheaply.</p></div>
+    <div class="price"><span class="plabel"><span class="dot aws"></span>AWS</span><span class="amt" data-m="7">$7</span><span class="per">per month, est.</span><p class="pnote">A Lightsail Nano plus free tier Lambda, SQS and Cognito. The bundled transfer allowance is what keeps this number flat.</p></div>
+    <div class="price best"><span class="plabel"><span class="dot gcp"></span>Google Cloud</span><span class="flag">Lowest of the three</span><span class="amt" data-m="4">$4</span><span class="per">per month, est.</span><p class="pnote">A free tier e2-micro, scale to zero containers and $0 Firebase hosting. The database is Firestore, not relational, and that trade is the price.</p></div>
+  </div>
+  <p class="subh">What actually differs, and where it breaks</p>
+  <div class="diffs"><ul>
+    <li><b>Free tiers are allowances, not architecture.</b> Lambda gives 1M free requests and Cloud Run Functions gives 2M free invocations. Past those lines the meter runs normally, so a successful shoestring quietly becomes a standard platform bill.</li>
+    <li><b>The relational database is the first wall.</b> Google reaches $4 only by giving up relational storage for Firestore. Azure reaches $18 with a real SQL database that auto pauses. AWS reaches $7 by putting the database on the Lightsail box itself, which gives up managed backups and failover.</li>
+    <li><b>Support and guarantees are absent at this level.</b> No meaningful SLA, no reserved capacity, and cold starts on every scale to zero service. Fine for a proof of concept or a personal project; not a foundation for paying customers.</li>
+  </ul></div>
+  <div class="move"><span class="mt">The move · Scale to zero is the discount</span>Every dollar saved in this scenario comes from the same decision: nothing runs when nobody is using it. Functions, Cloud Run and serverless SQL all bill near zero at idle. The moment a workload needs to be warm around the clock, this scenario ends and Scenario 01 begins, and recognising that moment early is worth more than any free tier.</div>
+</section>
+
+<figure class="cp-break"><img src="/images/approved/340.webp" alt="Cloud platform services diagram" loading="lazy" decoding="async" /></figure>
+<!-- ============ TIER 2 ============ -->
+<div class="tierhead" id="tier2">
+  <span class="tk">Tier 2</span>
+  <h2>Working platforms</h2>
+  <p>Platforms that carry a real product. A multi tenant SaaS with billing and background jobs, a generative AI workbench where the three clouds diverge the most, and a media pipeline where one cloud kept investing, one retired its stack, and one kept its pricing simple.</p>
+</div>
+
+<section class="scenario" id="s4">
+  <div class="shead"><h3><span class="num">04</span>The SaaS Product</h3><span class="band">Band: $2,300 to $2,900 per month</span></div>
+  <p class="idea">A real multi tenant application platform: containerised services on managed Kubernetes, a relational database with a read replica, a document store for tenant data, background job queues, an API gateway in front of everything, per tenant analytics, CI and CD pipelines, and observability that can answer what a single tenant costs to serve. Sized for a small product with paying customers and a team that ships weekly.</p>
+  <p class="subh">The stack</p>
+  <div class="stack">
+    <div class="stackcol"><h4><span class="dot az"></span>Azure</h4><ul>
+      <li><b>AKS</b> with a genuinely free control plane; nodes are the bill</li>
+      <li><b>PostgreSQL Flexible Server</b> with zone redundant HA</li>
+      <li><b>Cosmos DB</b> from $24 for tenant documents</li>
+      <li><b>API Management</b> from about $48 est., <b>Service Bus</b> for jobs</li>
+      <li><b>GitHub Actions</b> and <b>Container Registry</b> from about $5</li>
+      <li><b>Application Insights</b> plus <b>Cost Management</b> for per tenant cost</li>
+    </ul></div>
+    <div class="stackcol"><h4><span class="dot aws"></span>AWS</h4><ul>
+      <li><b>EKS</b> at $73 per cluster for the control plane, plus nodes</li>
+      <li><b>Aurora PostgreSQL</b> from about $44 est., storage to 128 TiB, up to 15 read replicas</li>
+      <li><b>DynamoDB</b> from about $25 est., paying only for reads and writes</li>
+      <li><b>API Gateway</b> HTTP APIs at $1 per million, <b>SQS</b> for jobs</li>
+      <li><b>CodeBuild</b> per minute and <b>ECR</b> per GB stored</li>
+      <li><b>CloudWatch</b> plus the <b>Cost and Usage Report</b>, the most granular billing data any cloud publishes</li>
+    </ul></div>
+    <div class="stackcol"><h4><span class="dot gcp"></span>Google Cloud</h4><ul>
+      <li><b>GKE</b> at $74.40 per cluster, offset by a $74.40 monthly credit for one cluster</li>
+      <li><b>AlloyDB</b> from about $250 est., with a columnar engine inside the same database for analytics</li>
+      <li><b>Firestore</b> for tenant documents with realtime sync</li>
+      <li><b>API Gateway</b> from about $20 est., <b>Cloud Tasks</b> for jobs</li>
+      <li><b>Cloud Build</b> with the most generous daily free allowance, <b>Artifact Registry</b></li>
+      <li><b>Cloud Monitoring</b> plus <b>billing export to BigQuery</b>, the whole bill as a queryable table</li>
+    </ul></div>
+  </div>
+  <p class="subh">Monthly price for the same work</p>
+  <div class="prices">
+    <div class="price"><span class="plabel"><span class="dot az"></span>Azure</span><span class="amt" data-m="2850">$2,850</span><span class="per">per month, est.</span><p class="pnote">The free AKS control plane helps, and API Management is the premium line: governance costs more here than a plain gateway.</p></div>
+    <div class="price"><span class="plabel"><span class="dot aws"></span>AWS</span><span class="amt" data-m="2640">$2,640</span><span class="per">per month, est.</span><p class="pnote">Aurora and DynamoDB both price close to actual use at this scale, and the $1 per million HTTP API tier is hard to beat.</p></div>
+    <div class="price"><span class="plabel"><span class="dot gcp"></span>Google Cloud</span><span class="amt" data-m="2710">$2,710</span><span class="per">per month, est.</span><p class="pnote">AlloyDB at about $250 entry is the expensive database choice in this row, bought back by built in analytics on the same data.</p></div>
+    <div class="price best"><span class="plabel"><span class="dot mix"></span>Mixed build</span><span class="flag">Lowest overall</span><span class="amt" data-m="2390">$2,390</span><span class="per">per month, est.</span><p class="pnote">AKS for the free control plane, Aurora and DynamoDB for data, BigQuery for analytics. Saves about $250 against the best single cloud after egress.</p></div>
+  </div>
+  <p class="subh">What actually differs</p>
+  <div class="diffs"><ul>
+    <li><b>Kubernetes control planes are priced three different ways.</b> AKS charges $0, EKS charges $73 per cluster, and GKE charges $74.40 then hands it back as a credit for one cluster. At one cluster the difference is trivial; at forty clusters it is a line item, and only Azure stays at zero.</li>
+    <li><b>Analytics decides the database argument.</b> AlloyDB runs analytical queries on the transactional copy through its columnar engine, and BigQuery answers questions no provisioned warehouse at this price can touch. On AWS the pattern is Aurora for transactions and a separate warehouse for analysis, which is one more system to run.</li>
+    <li><b>Per tenant cost visibility is a feature, not a report.</b> The AWS Cost and Usage Report and the Google billing export to BigQuery both let a SaaS operator price tenants from real data. Azure Cost Management does the same job and also reads the other two bills.</li>
+  </ul></div>
+  <div class="move"><span class="mt">The move · Let the warehouse live somewhere else</span>Analytics is read heavy, batch shaped and tolerant of latency, which makes it the safest layer to move. Keeping transactions on Aurora or Flexible Server while the warehouse and billing analysis run on BigQuery typically saves $200 to $400 a month at this scale and removes the analytical load from the database your customers are waiting on.</div>
+</section>
+
+<section class="scenario" id="s5">
+  <div class="shead"><h3><span class="num">05</span>The AI Workbench</h3><span class="band">Band: $6,500 to $8,000 per month</span></div>
+  <p class="idea">A generative AI platform that serves a product, not a demo: frontier model inference by the token, retrieval over a private document corpus, a data pipeline that keeps the corpus current, fine tuning and evaluation runs, one GPU node for self hosted models, and the prebuilt vision, speech and document APIs around the edges. This is the scenario where the three clouds differ most, because each one bets on a different anchor: Microsoft on OpenAI, Amazon on choice, Google on its own models and its own silicon.</p>
+  <p class="subh">The stack</p>
+  <div class="stack">
+    <div class="stackcol"><h4><span class="dot az"></span>Azure</h4><ul>
+      <li><b>Azure OpenAI in AI Foundry</b>, a 1,800 plus model catalogue under one governance plane, from about $10 at token scale</li>
+      <li><b>AI Search</b> from $73.73 for hybrid vector and keyword retrieval</li>
+      <li><b>Azure Machine Learning</b> from about $50 est. for training and endpoints</li>
+      <li><b>GPU VM</b> NC or ND series, from the $100s est.</li>
+      <li><b>Document Intelligence</b> from about $10 est., the strongest prebuilt invoice and ID models of the three</li>
+      <li><b>Data Factory</b> pipelines with 100 plus connectors</li>
+    </ul></div>
+    <div class="stackcol"><h4><span class="dot aws"></span>AWS</h4><ul>
+      <li><b>Amazon Bedrock</b>, the broadest multi vendor model choice behind one API, from about $0.18 per million tokens at the low end</li>
+      <li><b>Bedrock Knowledge Bases</b> for retrieval; Kendra is closing and new builds are steered here</li>
+      <li><b>SageMaker</b> from about $36.50, the most complete MLOps surface of the three</li>
+      <li><b>EC2 GPU</b> from about $380 est., plus <b>Trainium and Inferentia</b> custom silicon priced to undercut GPUs</li>
+      <li><b>Textract</b> at $1.50 per thousand pages, <b>Rekognition</b> at $1 per thousand images</li>
+      <li><b>Glue</b> pipelines from about $26.40 est. with one catalog shared by every engine</li>
+    </ul></div>
+    <div class="stackcol"><h4><span class="dot gcp"></span>Google Cloud</h4><ul>
+      <li><b>Vertex AI and the Gemini API</b>, 1M token context as standard and native video and audio understanding</li>
+      <li><b>Vertex AI Search and Vector Search</b> from about $50 est., built on ScaNN from Google Research</li>
+      <li><b>Vertex AI custom training</b> from about $20 per job est.</li>
+      <li><b>Cloud TPU</b> at $876 per chip per month, the only first party TPU pods anywhere; GPUs from about $511</li>
+      <li><b>Document AI</b> at $1.50 per thousand pages, <b>Vision AI</b> at $1.50 per thousand images</li>
+      <li><b>Dataflow</b> pipelines from about $40 est., batch and streaming in one model</li>
+    </ul></div>
+  </div>
+  <p class="subh">Monthly price for the same work</p>
+  <div class="prices">
+    <div class="price"><span class="plabel"><span class="dot az"></span>Azure</span><span class="amt" data-m="7900">$7,900</span><span class="per">per month, est.</span><p class="pnote">AI Search at $73.73 entry and provisioned throughput for guaranteed model capacity are the premium lines.</p></div>
+    <div class="price"><span class="plabel"><span class="dot aws"></span>AWS</span><span class="amt" data-m="7350">$7,350</span><span class="per">per month, est.</span><p class="pnote">Bedrock token pricing across competing model vendors keeps inference honest; SageMaker endpoints are the cost to watch.</p></div>
+    <div class="price"><span class="plabel"><span class="dot gcp"></span>Google Cloud</span><span class="amt" data-m="6980">$6,980</span><span class="per">per month, est.</span><p class="pnote">Cheapest retrieval entry and TPU economics on the training side pull the total down.</p></div>
+    <div class="price best"><span class="plabel"><span class="dot mix"></span>Mixed build</span><span class="flag">Lowest overall</span><span class="amt" data-m="6600">$6,600</span><span class="per">per month, est.</span><p class="pnote">Gemini or Bedrock for inference by price per task, Azure Document Intelligence where its models lead, TPU time for training bursts.</p></div>
+  </div>
+  <p class="subh">What actually differs</p>
+  <div class="diffs"><ul>
+    <li><b>Silicon is the deepest split in the whole catalogue.</b> Google sells TPU pods nobody else has. AWS designs Trainium and Inferentia and prices them against its own GPUs. Microsoft's Maia accelerators run Microsoft's own workloads and are not rented to customers at all, so Azure AI compute means NVIDIA, at NVIDIA prices.</li>
+    <li><b>Model access is a governance decision wearing a price tag.</b> Azure OpenAI brings OpenAI models inside Azure compliance and private networking. Bedrock aggregates the most vendors behind one API and one bill. Gemini brings the longest standard context and native multimodal input. The token prices are close; the contracts and data boundaries are not.</li>
+    <li><b>Retrieval pricing starts far apart.</b> AI Search starts at $73.73 before a single query, while Vertex AI Search starts at about $50 est. and Bedrock Knowledge Bases is usage priced. At small corpus sizes the managed search floor can exceed the model bill.</li>
+  </ul></div>
+  <div class="move"><span class="mt">The move · Rent the burst, own nothing</span>Training and fine tuning are bursts, inference is a flow. Buying GPU or TPU capacity by the job for training, and paying per token for inference, removes the single largest fixed line in this scenario. A GPU node kept warm all month at the catalogue's $380 to $511 entry, scaled to a useful training size, costs more than every API in the stack combined; the same node rented for two weekends costs a fraction of it.</div>
+</section>
+
+<section class="scenario" id="s6">
+  <div class="shead"><h3><span class="num">06</span>The Media Machine</h3><span class="band">Band: $3,800 to $5,000 per month</span></div>
+  <p class="idea">A rendering and streaming platform for a working media catalogue: uploaded video transcoded into every format players need, two live channels running around the clock, just in time packaging, server side ad insertion, per title analysis for search and moderation, and delivery at CDN scale. This is the scenario with the starkest strategic split in the catalogue, because the three clouds made three different decisions about whether media is a business they still want.</p>
+  <p class="subh">The stack</p>
+  <div class="stack">
+    <div class="stackcol"><h4><span class="dot az"></span>Azure</h4><ul>
+      <li><span class="gap">Azure Media Services retired June 30, 2024.</span> Encoding and live are partner led, at partner pricing</li>
+      <li><b>Video Indexer</b> at about $0.035 per minute est., the deepest single pass video analysis of the three, and a survivor of the retirement</li>
+      <li><b>Front Door</b> from $35 for delivery, <b>Blob Storage</b> for the library</li>
+      <li><b>Azure Batch</b> with GPU VMs for render jobs; the scheduler is free, the nodes are the bill</li>
+      <li><b>Communication Services</b> for interactive elements, usage priced</li>
+    </ul></div>
+    <div class="stackcol"><h4><span class="dot aws"></span>AWS</h4><ul>
+      <li><b>MediaConvert</b> from $0.0075 per minute, the deepest broadcast feature set of any cloud transcoder</li>
+      <li><b>MediaLive and MediaPackage</b> at about $1,168 to $1,606 per channel per month for live encoding and packaging</li>
+      <li><b>MediaTailor</b> at $0.25 per thousand ad insertions, with FAST channel assembly</li>
+      <li><b>IVS</b> from $0.20 per hour for interactive live, which is Twitch technology sold as an API</li>
+      <li><b>Rekognition Video</b> at $0.10 per minute, <b>CloudFront</b> for delivery, <b>S3</b> for the library</li>
+    </ul></div>
+    <div class="stackcol"><h4><span class="dot gcp"></span>Google Cloud</h4><ul>
+      <li><b>Transcoder API</b> at $0.015 per minute, three resolution buckets and the simplest price sheet in the industry</li>
+      <li><b>Live Stream API</b> at about $0.03 to $0.06 per minute est., priced per minute rather than per provisioned channel</li>
+      <li><b>Video Stitcher API</b> for ad insertion, integrated with Google Ad Manager</li>
+      <li><b>Video Intelligence API</b> at $0.10 per minute, buying only the detectors you need</li>
+      <li><b>Media CDN</b>, which is YouTube's delivery platform sold as a service, with the steepest volume discount curve</li>
+    </ul></div>
+  </div>
+  <p class="subh">Monthly price for the same work</p>
+  <div class="prices three">
+    <div class="price"><span class="plabel"><span class="dot az"></span>Azure, partner led</span><span class="amt" data-m="4900">$4,900</span><span class="per">per month, est.</span><p class="pnote">Partner encoding and live pricing sits above both first party stacks, and the platform carries two vendors contracts instead of one.</p></div>
+    <div class="price"><span class="plabel"><span class="dot aws"></span>AWS</span><span class="amt" data-m="4420">$4,420</span><span class="per">per month, est.</span><p class="pnote">Two always on MediaLive channels are about $2,800 of this total. The feature depth is unmatched and the meter runs whether anyone watches or not.</p></div>
+    <div class="price best"><span class="plabel"><span class="dot gcp"></span>Google Cloud</span><span class="flag">Lowest of the three</span><span class="amt" data-m="3860">$3,860</span><span class="per">per month, est.</span><p class="pnote">Per minute live pricing beats per channel pricing at this audience size, and Media CDN discounts bite early.</p></div>
+  </div>
+  <p class="subh">What actually differs</p>
+  <div class="diffs"><ul>
+    <li><b>One cloud left the business.</b> Azure retired Media Services in June 2024 and routes encoding to partners, so an Azure media platform is a procurement exercise before it is an architecture. AWS Elemental is the deepest media stack in any cloud, and Google sells the simplest pricing and the strongest delivery network.</li>
+    <li><b>Live pricing shape matters more than live price.</b> A provisioned MediaLive channel costs about $1,168 to $1,606 a month whether it carries ten viewers or ten thousand. Per minute pricing on Google inverts that: quiet channels are nearly free and busy ones pay their way.</li>
+    <li><b>Analysis survived where transcoding did not.</b> Azure Video Indexer outlived Media Services because it was always an AI product, and at about $0.035 per minute est. it undercuts Rekognition Video and Video Intelligence, both at $0.10 per minute, by nearly two thirds.</li>
+  </ul></div>
+  <div class="move"><span class="mt">The move · Split the pipeline at the analysis step</span>Transcode and deliver where the pipeline is strongest, then send finished assets to Azure Video Indexer for analysis at $0.035 per minute instead of $0.10. On a 10,000 minute monthly catalogue that single rerouting saves about $650 a month, and the assets cross clouds once, as finished files, instead of streaming back and forth.</div>
+</section>
+
+<!-- ============ TIER 3 ============ -->
+<div class="tierhead" id="tier3">
+  <span class="tk">Tier 3</span>
+  <h2>Heavy machinery</h2>
+  <p>Platforms where physics and history push back. Events that must cross the planet in milliseconds, workloads that refuse to leave the building, and a mainframe that still runs the business while the cloud grows around it.</p>
+</div>
+
+<section class="scenario" id="s7">
+  <div class="shead"><h3><span class="num">07</span>The Global Event Mesh</h3><span class="band">Band: $8,900 to $11,200 per month</span></div>
+  <p class="idea">An event driven platform spanning five regions on three continents: producers publish events, streams are processed as they arrive, consumers on every continent react in near real time, and the whole mesh survives the loss of any one region. Latency and egress are priced as first class lines here, because at global scale the network stops being plumbing and becomes the bill.</p>
+  <p class="subh">The stack</p>
+  <div class="stack">
+    <div class="stackcol"><h4><span class="dot az"></span>Azure</h4><ul>
+      <li><b>Event Hubs</b> from about $11, with a Kafka endpoint included and Capture archiving streams to the lake with no code</li>
+      <li><b>Event Grid</b> for fan out, with native events from 100 plus Azure services</li>
+      <li><b>Stream Analytics</b> from about $80 est., streaming queries in plain SQL</li>
+      <li><b>Cosmos DB</b> from $24, multi master writes in every region under a 99.999 percent SLA</li>
+      <li><b>Front Door</b> from $35 as the global entry point</li>
+    </ul></div>
+    <div class="stackcol"><h4><span class="dot aws"></span>AWS</h4><ul>
+      <li><b>Kinesis Data Streams</b> from about $10.95, retention out to 365 days</li>
+      <li><b>EventBridge and SNS</b> at $0 entry, with a schema registry and 100 plus first party event sources</li>
+      <li><b>Managed Service for Apache Flink</b> from about $160.60, the most powerful stream engine of the three</li>
+      <li><b>DynamoDB Global Tables</b>, multi region writes priced per replicated write</li>
+      <li><b>Global Accelerator</b> from about $18.25, static anycast IPs with near instant failover, including for non HTTP protocols</li>
+      <li><b>Wavelength and Local Zones</b> from about $36 to $39 est. for metro edge ingestion</li>
+    </ul></div>
+    <div class="stackcol"><h4><span class="dot gcp"></span>Google Cloud</h4><ul>
+      <li><b>Pub/Sub</b>, usage priced, with no partitions or shards to plan at all</li>
+      <li><b>Eventarc</b>, which can fire triggers from audit log events, turning a firewall change into a first class event</li>
+      <li><b>Dataflow</b> from about $40 est., batch and streaming in one model with exactly once processing</li>
+      <li><b>Cloud Spanner</b> from about $65, planet scale relational with external consistency and no equivalent on either rival</li>
+      <li><b>Cloud Load Balancing</b> from about $18, one global anycast IP fronting every region, on the network that fronts Search and YouTube</li>
+    </ul></div>
+  </div>
+  <p class="subh">Monthly price for the same work</p>
+  <div class="prices">
+    <div class="price"><span class="plabel"><span class="dot az"></span>Azure</span><span class="amt" data-m="9800">$9,800</span><span class="per">per month, est.</span><p class="pnote">Cosmos DB multi master replication is priced per region, and each added region multiplies the data line.</p></div>
+    <div class="price"><span class="plabel"><span class="dot aws"></span>AWS</span><span class="amt" data-m="10400">$10,400</span><span class="per">per month, est.</span><p class="pnote">Flink and per shard Kinesis pricing reward careful capacity planning and punish guessing, in both directions.</p></div>
+    <div class="price best"><span class="plabel"><span class="dot gcp"></span>Google Cloud</span><span class="flag">Lowest of the three</span><span class="amt" data-m="8900">$8,900</span><span class="per">per month, est.</span><p class="pnote">One global VPC with no peering mesh to build or pay for, and a global load balancer that is anycast by construction, remove whole lines the other two carry.</p></div>
+    <div class="price"><span class="plabel"><span class="dot mix"></span>Mixed build</span><span class="amt" data-m="11200">$11,200</span><span class="per">per month, est.</span><p class="pnote">The one scenario where mixing loses. Replicating the same event stream across three clouds pays egress on every copy, every day.</p></div>
+  </div>
+  <p class="subh">What actually differs</p>
+  <div class="diffs"><ul>
+    <li><b>Google's network is structurally different, not just priced differently.</b> A single VPC spans every region on Earth, so a global mesh on Google is one network. On Azure and AWS the same design is a mesh of regional networks joined by peering and gateways, each with its own meter.</li>
+    <li><b>Spanner has no answer.</b> If the mesh needs one globally consistent relational truth, Google sells it from about $65 and the other two sell approximations: Cosmos DB multi master on Azure, Aurora Global with single region writes on AWS. Choosing either rival means redesigning the data model, not just repricing it.</li>
+    <li><b>Edge ingestion belongs to AWS.</b> Wavelength embeds AWS inside carrier 5G cores for sub 10 millisecond latency, and neither rival has a comparable live offer; both wound their carrier edge products down.</li>
+  </ul></div>
+  <div class="move"><span class="mt">The move · Publish once, process locally, ship summaries</span>The expensive pattern is replicating raw events everywhere. The cheaper pattern keeps raw events in their home region, processes them locally, and ships only aggregates and state changes across regions. Applied here it cuts inter region traffic by roughly 80 percent in typical clickstream and telemetry shapes, worth about $1,500 to $2,000 a month at this scale on any of the three clouds.</div>
+</section>
+
+<section class="scenario" id="s8">
+  <div class="shead"><h3><span class="num">08</span>The Hybrid</h3><span class="band">Band: $12,800 to $15,200 per month</span></div>
+  <p class="idea">Cloud where it helps, metal where it matters. A latency sensitive, licence heavy workload stays on dedicated hosts and bare metal in a private facility, while the customer facing tier, analytics and burst capacity run in the cloud, joined by a dedicated circuit and governed by one control plane. This is the scenario where the catalogue's least glamorous rows, dedicated hosts, bare metal and hybrid control planes, become the whole design.</p>
+  <p class="subh">The stack</p>
+  <div class="stack">
+    <div class="stackcol"><h4><span class="dot az"></span>Azure</h4><ul>
+      <li><b>Azure Dedicated Hosts</b> from about $2,711 est. per host, with Hybrid Benefit reusing existing Windows and SQL licences for up to about 40 percent off</li>
+      <li><b>Azure Arc</b> at $0 as the control plane over servers and Kubernetes anywhere</li>
+      <li><b>ExpressRoute</b> from about $27 to $55 est. for the dedicated circuit</li>
+      <li><b>Azure Local and Stack HCI</b> at about $10 per core per month plus hardware, for cloud consistent compute on site</li>
+      <li><b>Azure VMware Solution</b> from about $15,795 est. if the estate lifts intact instead</li>
+    </ul></div>
+    <div class="stackcol"><h4><span class="dot aws"></span>AWS</h4><ul>
+      <li><b>EC2 Dedicated Hosts</b> from the $1,000s est. per host, and <b>EC2 Bare Metal</b> from the $1,000s est. for legacy databases</li>
+      <li><b>Outposts</b> from about $1,500 est., actual AWS hardware running actual AWS APIs in your facility</li>
+      <li><b>Direct Connect</b> from about $36.50, with egress over the circuit at $0.02 per GB, undercutting both rivals</li>
+      <li><b>Systems Manager</b> hybrid activations at $0 as the management plane</li>
+      <li><b>Snowball Edge</b> at $1,800 per job for bulk data seeding, noting the Snow family is winding down for new customers</li>
+    </ul></div>
+    <div class="stackcol"><h4><span class="dot gcp"></span>Google Cloud</h4><ul>
+      <li><b>Sole Tenant Nodes</b> from about $1,900 est. per node, and <b>Bare Metal Solution</b> from about $2,000 plus est., quote only, aimed at Oracle class workloads</li>
+      <li><b>GKE Enterprise</b> from about $24 per vCPU est., the original multi cloud and on prem Kubernetes control story</li>
+      <li><b>Cloud Interconnect</b> from about $36.50 to $60 est., with steeply discounted egress over the circuit</li>
+      <li><b>Google Distributed Cloud</b>, quote priced, including the only fully air gapped hyperscaler offer</li>
+      <li><b>Google Cloud VMware Engine</b> from about $15,000 est., first party and Google operated</li>
+    </ul></div>
+  </div>
+  <p class="subh">Monthly price for the same work</p>
+  <div class="prices">
+    <div class="price"><span class="plabel"><span class="dot az"></span>Azure</span><span class="amt" data-m="14500">$14,500</span><span class="per">per month, est.</span><p class="pnote">Highest host entry of the three, partly repaid by Hybrid Benefit where existing Microsoft licences can be reused.</p></div>
+    <div class="price best"><span class="plabel"><span class="dot aws"></span>AWS</span><span class="flag">Lowest single cloud</span><span class="amt" data-m="13900">$13,900</span><span class="per">per month, est.</span><p class="pnote">The widest bare metal catalogue and the cheapest circuit egress at $0.02 per GB keep the hybrid tax lowest here.</p></div>
+    <div class="price"><span class="plabel"><span class="dot gcp"></span>Google Cloud</span><span class="amt" data-m="15200">$15,200</span><span class="per">per month, est.</span><p class="pnote">Quote only bare metal and per vCPU control plane pricing make this the least predictable bill of the three.</p></div>
+    <div class="price best"><span class="plabel"><span class="dot mix"></span>Mixed build</span><span class="flag">Lowest overall</span><span class="amt" data-m="12800">$12,800</span><span class="per">per month, est.</span><p class="pnote">Metal and circuit on AWS pricing, Arc governing the estate at $0, cloud tier placed per workload. Saves about $1,100 against the best single cloud.</p></div>
+  </div>
+  <p class="subh">What actually differs</p>
+  <div class="diffs"><ul>
+    <li><b>Licences can outweigh list prices.</b> Azure Hybrid Benefit is worth up to about 40 percent on Windows and SQL Server estates, which can reverse the ranking entirely for a Microsoft heavy shop. The catalogue price is the start of the hybrid conversation, never the end of it.</li>
+    <li><b>Only one cloud ships its own hardware as a product.</b> Outposts is AWS equipment running AWS APIs on your floor. Azure Local is your hardware running an Azure consistent stack. Google Distributed Cloud goes furthest in the other direction, offering a fully air gapped cloud with no connection to Google at all.</li>
+    <li><b>Bare metal is a database story.</b> All three bare metal offers exist mainly to run legacy and licence bound databases, Oracle above all, that cannot or should not be virtualised. The compute is ordinary; the licensing position is the product.</li>
+  </ul></div>
+  <div class="move"><span class="mt">The move · Burst to cloud, anchor on metal</span>Size the on premises metal for the steady baseline, roughly 70 percent of peak, and let the cloud tier absorb the rest. The alternative, sizing metal for the peak, strands about 30 percent of the most expensive hardware in the design for most of the month. At this scenario's prices the burst pattern is worth about $2,500 to $3,500 a month.</div>
+</section>
+
+<section class="scenario" id="s9">
+  <div class="shead"><h3><span class="num">09</span>The Mainframe's New Front Door</h3><span class="band">Band: $10,200 to $12,400 per month</span></div>
+  <p class="idea">The mainframe stays. It still runs the core ledger, the batch windows and the transactions the business trusts, and nothing in this scenario proposes moving it. What changes is everything around it: modern APIs in front of mainframe transactions, events streamed off the core into cloud analytics, documents and messages integrated through managed brokers, and a strangler pattern that lets new features be built in the cloud while the core keeps its record. Each cloud surrounds a mainframe differently, and the differences are about integration depth, not compute.</p>
+  <p class="subh">The stack</p>
+  <div class="stack">
+    <div class="stackcol"><h4><span class="dot az"></span>Azure</h4><ul>
+      <li><b>Logic Apps</b>, usage priced from about $0.025 per thousand actions, with 1,000 plus connectors including SAP, mainframe and EDI; the deepest integration bench of the three</li>
+      <li><b>API Management</b> from about $48 est. as the governed front door</li>
+      <li><b>Service Bus</b> carrying AMQP and JMS patterns the core already speaks</li>
+      <li><b>Data Factory</b> with a self hosted integration runtime inside the datacentre</li>
+      <li><b>ExpressRoute</b> from about $27 to $55 est., <b>Azure Migrate</b> free for the surrounding estate</li>
+      <li><b>Azure SQL Ledger</b> from $4.90, tamper evident tables riding inside the relational database</li>
+    </ul></div>
+    <div class="stackcol"><h4><span class="dot aws"></span>AWS</h4><ul>
+      <li><b>Amazon MQ</b> from about $20 est., managed ActiveMQ and RabbitMQ so JMS and AMQP estates connect without replatforming</li>
+      <li><b>API Gateway</b> at $1 per million HTTP requests as the front door</li>
+      <li><b>EventBridge</b> at $0 entry, fanning core events out to cloud consumers</li>
+      <li><b>Database Migration Service</b> and change data capture patterns feeding <b>Kinesis</b> from about $10.95</li>
+      <li><b>Direct Connect</b> from about $36.50 with $0.02 per GB circuit egress</li>
+      <li><b>Application Migration Service</b>, free, for the surrounding x86 estate; note QLDB, the old ledger answer, was retired and audit patterns now live on Aurora</li>
+    </ul></div>
+    <div class="stackcol"><h4><span class="dot gcp"></span>Google Cloud</h4><ul>
+      <li><b>Apigee</b> from about $20 est. at the simple end, the enterprise API management benchmark, with a hybrid runtime that can sit beside the mainframe</li>
+      <li><b>Pub/Sub</b> for event fan out and <b>Dataflow</b> from about $40 est. for stream transformation</li>
+      <li><span class="gap">No first party managed broker.</span> AMQP and JMS estates run partner brokers on GKE, which is an operational cost the other two absorb</li>
+      <li><b>Cloud Interconnect</b> from about $36.50 to $60 est.</li>
+      <li><b>BigQuery</b> as the analytical destination for core data, usage priced</li>
+      <li><b>Migration Center</b>, free, with TCO assessment across on prem and rival clouds</li>
+    </ul></div>
+  </div>
+  <p class="subh">Monthly price for the same work</p>
+  <div class="prices">
+    <div class="price best"><span class="plabel"><span class="dot az"></span>Azure</span><span class="flag">Lowest single cloud</span><span class="amt" data-m="10900">$10,900</span><span class="per">per month, est.</span><p class="pnote">The connector bench does work the other two price as custom code. Mainframe and EDI integration is a product here, not a project.</p></div>
+    <div class="price"><span class="plabel"><span class="dot aws"></span>AWS</span><span class="amt" data-m="11700">$11,700</span><span class="per">per month, est.</span><p class="pnote">Strong brokers and the cheapest circuit egress, offset by more assembly: the integration layer is built from parts.</p></div>
+    <div class="price"><span class="plabel"><span class="dot gcp"></span>Google Cloud</span><span class="amt" data-m="12400">$12,400</span><span class="per">per month, est.</span><p class="pnote">Apigee is excellent and the analytics destination is the best of the three, but the missing managed broker adds partner or self run cost.</p></div>
+    <div class="price best"><span class="plabel"><span class="dot mix"></span>Mixed build</span><span class="flag">Lowest overall</span><span class="amt" data-m="10200">$10,200</span><span class="per">per month, est.</span><p class="pnote">Logic Apps at the core boundary, Direct Connect pricing on the circuit, BigQuery for analysis. Saves about $700 against the best single cloud.</p></div>
+  </div>
+  <p class="subh">What actually differs</p>
+  <div class="diffs"><ul>
+    <li><b>Integration depth is the whole contest.</b> Azure sells mainframe connectivity as connectors inside a product the integration team already uses. AWS sells excellent parts, brokers, gateways and migration tooling, and expects assembly. Google sells the best API management and analytics, and leaves the broker layer to partners.</li>
+    <li><b>The mainframe itself never appears on the bill.</b> Every dollar in this scenario is the surround: circuits, gateways, integration runs, event streams and analytics. That is the honest economics of modernisation in place; the savings case rests on deferring or avoiding a core replacement, not on cloud unit prices.</li>
+    <li><b>Retirements shape the design.</b> AWS retired QLDB, so tamper evident audit moves to patterns on Aurora, while Azure SQL Ledger still ships the feature inside the database. Small catalogue facts like this decide real architectures.</li>
+  </ul></div>
+  <div class="move"><span class="mt">The move · Stream off the core, never query it twice</span>Change data capture turns core transactions into an event stream once, and every cloud consumer reads the stream instead of querying the mainframe. Mainframe MIPS are among the most expensive compute cycles in any estate, so moving read traffic off the core and onto Kinesis, Event Hubs or Pub/Sub is routinely worth more than the entire cloud bill in this scenario.</div>
+</section>
+
+<figure class="cp-break"><img src="/images/approved/333.webp" alt="Cloud infrastructure diagram" loading="lazy" decoding="async" /></figure>
+<!-- ============ TIER 4 ============ -->
+<div class="tierhead" id="tier4">
+  <span class="tk">Tier 4</span>
+  <h2>The ceiling</h2>
+  <p>Platforms built without asking one vendor to be best at everything. One system deliberately split across all three clouds, a classical platform with a quantum sidecar for its hardest problems, and finally the most comprehensive build the catalogue supports, obscure families included.</p>
+</div>
+
+<section class="scenario" id="s10">
+  <div class="shead"><h3><span class="num">10</span>The Three-Cloud Organism</h3><span class="band">Band: about $21,500 per month as one system</span></div>
+  <p class="idea">One system, deliberately split across all three clouds by strength rather than by accident or acquisition. Identity and the Microsoft estate live on Azure, the transactional core and the widest service bench live on AWS, and analytics, planet scale data and AI training live on Google Cloud. Dedicated interconnects join the three, and the egress between them is priced as a named line, because in a multi cloud design the connections are not overhead; they are architecture.</p>
+  <p class="subh">The stack, one system in three homes</p>
+  <div class="stack">
+    <div class="stackcol"><h4><span class="dot az"></span>Azure slice</h4><ul>
+      <li><b>Entra ID</b> from $6 per user as the single workforce identity for all three clouds</li>
+      <li><b>Defender for Cloud</b>, one policy plane spanning Azure, AWS, Google and on prem; Microsoft sells security for its rivals clouds too</li>
+      <li><b>Cost Management</b>, free, ingesting all three bills</li>
+      <li><b>AKS</b> free control plane for the Microsoft facing services, <b>Azure OpenAI</b> for governed model access</li>
+    </ul></div>
+    <div class="stackcol"><h4><span class="dot aws"></span>AWS slice</h4><ul>
+      <li><b>Aurora and DynamoDB</b> for the transactional core, the most proven decoupled storage design of the three</li>
+      <li><b>EKS</b> at $73 per cluster for the main service fleet</li>
+      <li><b>Ground Station</b> and the media bench held in reserve for Scenarios 06 and 12 workloads</li>
+      <li><b>Direct Connect</b> egress at $0.02 per GB anchoring the interconnect pricing</li>
+    </ul></div>
+    <div class="stackcol"><h4><span class="dot gcp"></span>Google slice</h4><ul>
+      <li><b>BigQuery</b> as the analytical centre, plus <b>BigQuery Omni</b>, which runs BigQuery against data sitting in S3 or Blob in place; no reciprocal feature exists at either rival</li>
+      <li><b>Cloud Spanner</b> from about $65 for the data that must be globally consistent</li>
+      <li><b>Cloud TPU</b> at $876 per chip per month for training bursts</li>
+      <li><b>Vertex AI</b> for the models that need long context and native multimodal input</li>
+    </ul></div>
+  </div>
+  <p class="subh">Monthly price, whole system</p>
+  <div class="prices">
+    <div class="price"><span class="plabel"><span class="dot az"></span>All on Azure</span><span class="amt" data-m="19800">$19,800</span><span class="per">per month, est.</span><p class="pnote">The same capabilities assembled inside one cloud. Cheaper than the organism, with weaker analytics and no Spanner or TPU equivalent.</p></div>
+    <div class="price"><span class="plabel"><span class="dot aws"></span>All on AWS</span><span class="amt" data-m="20600">$20,600</span><span class="per">per month, est.</span><p class="pnote">The broadest single home, and the identity and cross cloud governance layers end up assembled from parts.</p></div>
+    <div class="price"><span class="plabel"><span class="dot gcp"></span>All on Google</span><span class="amt" data-m="21900">$21,900</span><span class="per">per month, est.</span><p class="pnote">Best analytics and data story, priced up by the gaps: no first party media stack depth, no device management, partner led communications.</p></div>
+    <div class="price best"><span class="plabel"><span class="dot mix"></span>The organism</span><span class="flag">Best capability, mid price</span><span class="amt" data-m="21500">$21,500</span><span class="per">per month, est.</span><p class="pnote">Azure slice $6,800 est., AWS slice $7,400 est., Google slice $4,400 est., plus about $2,900 est. for interconnects and cross cloud egress. That $2,900 is the honest price of best of breed.</p></div>
+  </div>
+  <p class="subh">What actually differs</p>
+  <div class="diffs"><ul>
+    <li><b>The organism is not the cheapest option and does not pretend to be.</b> It costs about $1,700 a month more than the same system built entirely on Azure. What the premium buys is capability no single cloud sells: Spanner consistency, TPU training, Omni queries over data that never moves, and one identity and security plane across all of it.</li>
+    <li><b>Resilience changes category.</b> A single cloud design survives a region failure. The organism survives a provider failure, a provider pricing change, or a provider retiring a service the business depends on, which the media and XR sections of the catalogue show is a real risk and not a theoretical one.</li>
+    <li><b>Gravity still rules.</b> Every slice keeps its data beside its compute. The organism works because the boundaries were drawn along data gravity lines, with summaries and events crossing between clouds rather than raw datasets.</li>
+  </ul></div>
+  <div class="move"><span class="mt">The move · Query in place before you copy</span>BigQuery Omni runs analysis against data stored in S3 or Azure Blob without moving it, and Azure OneLake shortcuts virtualise rival storage the same way. Using query in place for cross cloud analytics instead of nightly copies removes both the duplicate storage bill and the egress on every copy, worth about $900 a month at this scale, and it keeps one version of the truth.</div>
+</section>
+
+<section class="scenario" id="s11">
+  <div class="shead"><h3><span class="num">11</span>The Quantum Sidecar</h3><span class="band">Band: $24,200 to $25,900 per month</span></div>
+  <p class="idea">A substantial classical platform, optimisation heavy by nature: logistics routing, portfolio and risk simulation, scheduling and materials modelling running on HPC clusters and GPU nodes. Bolted to its side is a quantum sidecar. A routing service inspects each hard problem, sends the tractable majority to classical solvers, and dispatches the genuinely hard optimisation and simulation cases to quantum processors, comparing results before either is trusted. The classical platform is most of the bill. The quantum part is small, strange and priced unlike anything else in the catalogue.</p>
+  <p class="subh">The stack</p>
+  <div class="stack">
+    <div class="stackcol"><h4><span class="dot az"></span>Azure</h4><ul>
+      <li><b>Azure Quantum</b>, usage priced with a free $500 credit per provider, and the widest hardware choice behind one workspace: IonQ, Rigetti, Pasqal and Quantinuum</li>
+      <li><b>CycleCloud and Batch</b> for the classical HPC fleet; CycleCloud is free, Spot nodes start from about $4</li>
+      <li><b>Azure Machine Learning</b> from about $50 est. orchestrating solvers and evaluation</li>
+      <li>Billing warning from the catalogue: Quantinuum subscription tiers are reported at $125,000 to $175,000 per month, which is a research programme, not a line item</li>
+    </ul></div>
+    <div class="stackcol"><h4><span class="dot aws"></span>AWS</h4><ul>
+      <li><b>Amazon Braket</b>, the most flexible pricing in quantum: $0.30 per task plus per shot rates from $0.000425 on Rigetti to $0.08 on IonQ Forte, across IonQ, Rigetti, IQM, QuEra and others</li>
+      <li><b>Braket simulators</b> from $0.075 per minute, with one free hour monthly in the first year, so development need not touch real hardware</li>
+      <li><b>ParallelCluster</b>, free tooling, with HPC instances from about $1,229 per node per month</li>
+      <li>Ceiling warning from the catalogue: Braket Direct reserved access runs to $7,000 per hour for IonQ Forte and $2,500 per hour for QuEra</li>
+    </ul></div>
+    <div class="stackcol"><h4><span class="dot gcp"></span>Google Cloud</h4><ul>
+      <li><span class="gap">Google sells no commercial quantum cloud.</span> Quantum AI and Cirq are research access at $0 self serve; the machines are not a SKU at any price</li>
+      <li><b>HPC on Compute Engine</b> from about $500 est. for a small Slurm cluster carries the classical side</li>
+      <li><b>Cloud TPU</b> at $876 per chip per month absorbs some simulation workloads classically</li>
+      <li>The asymmetry is the finding: the company with arguably the leading quantum hardware programme is the one cloud where this scenario cannot be bought</li>
+    </ul></div>
+  </div>
+  <p class="subh">Monthly price for the same work</p>
+  <div class="prices">
+    <div class="price"><span class="plabel"><span class="dot az"></span>Azure</span><span class="amt" data-m="25900">$25,900</span><span class="per">per month, est.</span><p class="pnote">Classical base about $18,400 est. plus about $7,500 est. of per shot quantum work at moderate volume.</p></div>
+    <div class="price best"><span class="plabel"><span class="dot aws"></span>AWS</span><span class="flag">Lowest complete build</span><span class="amt" data-m="24700">$24,700</span><span class="per">per month, est.</span><p class="pnote">Same classical base, with Braket per task and per shot pricing keeping quantum usage granular and auditable.</p></div>
+    <div class="price"><span class="plabel"><span class="dot gcp"></span>Google Cloud</span><span class="amt" data-m="18400">$18,400</span><span class="per">per month, est., classical only</span><p class="pnote">Cheapest number on the page and not the same product: the quantum sidecar cannot be purchased here at all.</p></div>
+    <div class="price best"><span class="plabel"><span class="dot mix"></span>Mixed build</span><span class="flag">Lowest overall</span><span class="amt" data-m="24200">$24,200</span><span class="per">per month, est.</span><p class="pnote">Classical solvers split between Google HPC and TPU capacity, quantum dispatched to Braket, with Azure Quantum held for the hardware only it offers.</p></div>
+  </div>
+  <p class="subh">What actually differs</p>
+  <div class="diffs"><ul>
+    <li><b>Quantum pricing has no t-shirt sizes.</b> It is per task, per shot, per minute of simulator, or per hour of reserved hardware, and the spread inside one service runs from $0.000425 per shot to $7,000 per reserved hour. Modelling this cost means modelling the workload's shot count, not picking a tier.</li>
+    <li><b>The sidecar pattern is the honest pattern.</b> Quantum processors in this catalogue era accelerate narrow problem shapes and lose to classical HPC on everything else. The routing and comparison layer is not scaffolding around the product; it is the product.</li>
+    <li><b>Access models diverge completely.</b> AWS sells granular self serve access, Azure sells a marketplace of providers with wildly different billing models behind one workspace, and Google sells nothing. Any quantum strategy written today is, in practice, an AWS and Azure strategy.</li>
+  </ul></div>
+  <div class="move"><span class="mt">The move · Simulate first, shoot last</span>Develop and debug on simulators at $0.075 per minute, validate the circuit at small shot counts on the cheapest hardware that runs it, and reserve premium QPU time only for runs that have already earned it. Teams that start on reserved IonQ Forte access at $7,000 per hour are buying the most expensive debugging environment in the catalogue. Discipline here is the difference between a $6,000 quantum line and a $60,000 one.</div>
+</section>
+
+<section class="scenario" id="s12">
+  <div class="shead"><h3><span class="num">12</span>The Everything Platform</h3><span class="band">Band: $58,000 to $71,000 per month</span></div>
+  <p class="idea">The most comprehensive platform the catalogue supports, built to hold robust applications with dozens of external connections and genuinely complex work: a global application core, planet scale data, AI training and inference, a live media operation, fleets of connected devices with digital twins, satellite data coming down from orbit, HPC bursts, tamper evident records, and immersive experiences. Every obscure family in Head in the Clouds is put to work here, including the ones whose honest status is a retirement notice.</p>
+  <p class="subh">The stack, highlights per cloud</p>
+  <div class="stack">
+    <div class="stackcol"><h4><span class="dot az"></span>Azure strengths used</h4><ul>
+      <li><b>Azure Digital Twins</b>, usage priced est., built on the open DTDL standard with a 3D visual layer; the most complete twin platform of the three</li>
+      <li><b>IoT Hub</b> from $10 with per device identity and device twins, <b>Defender for IoT</b> for operational technology security</li>
+      <li><b>Azure SQL Ledger</b> for tamper evident records, <b>Cosmos DB</b> multi master for the global core</li>
+      <li><b>CycleCloud HPC</b> with InfiniBand H100 clusters, whose catalogue ceiling passes $1,000,000 est. at full stretch</li>
+      <li><b>Entra ID, Sentinel and Defender for Cloud</b> as the identity and security plane across everything, including the other clouds</li>
+    </ul></div>
+    <div class="stackcol"><h4><span class="dot aws"></span>AWS strengths used</h4><ul>
+      <li><b>Ground Station</b> at about $3 per reserved narrowband minute to $25 per on demand wideband minute, now the only hyperscaler selling satellite ground stations at all; Azure Orbital is retired and Google never entered</li>
+      <li><b>IoT SiteWise</b> from about $11 est. for industrial assets, <b>IoT Core</b> from about $1 to $5 at fleet entry</li>
+      <li><b>Neptune</b> from about $72 est. for graph relationships, <b>Personalize</b> from about $389 est. for recommendations</li>
+      <li><b>Wavelength</b> edge, the full <b>Elemental media bench</b>, and <b>Braket</b> access for the optimisation edge cases</li>
+      <li><span class="gap">Robotics is a gap everywhere:</span> RoboMaker was discontinued September 10, 2025, and neither rival sells a first party robotics service, so robot fleets are simulated on HPC and Batch and run on partner tooling</li>
+    </ul></div>
+    <div class="stackcol"><h4><span class="dot gcp"></span>Google strengths used</h4><ul>
+      <li><b>Cloud Spanner</b> from about $65 for globally consistent data, <b>BigQuery</b> and <b>BigQuery Omni</b> for analytics across all three clouds storage</li>
+      <li><b>Cloud TPU pods</b> at $876 per chip per month for training at a scale whose catalogue ceiling reaches $3M plus est.</li>
+      <li><b>ARCore Geospatial API</b>, usage priced est., anchoring AR content to the real world through Street View derived positioning; the one XR capability still standing</li>
+      <li><span class="gap">No digital twin platform:</span> Supply Chain Twin was discontinued and Cloud IoT Core retired in August 2023, so twins on Google are assembled from Pub/Sub, Bigtable and BigQuery, with the live graph layer hand built</li>
+      <li><b>Earth scale geospatial analysis</b> through BigQuery GIS patterns over satellite imagery landed from AWS Ground Station</li>
+    </ul></div>
+  </div>
+  <p class="subh">Monthly price for the same ambition</p>
+  <div class="prices">
+    <div class="price"><span class="plabel"><span class="dot az"></span>Azure</span><span class="amt" data-m="68000">$68,000</span><span class="per">per month, est.</span><p class="pnote">Strongest twins and IoT story of the three. Media and satellite layers arrive through partners, at partner prices.</p></div>
+    <div class="price best"><span class="plabel"><span class="dot aws"></span>AWS</span><span class="flag">Lowest single cloud</span><span class="amt" data-m="64500">$64,500</span><span class="per">per month, est.</span><p class="pnote">The only single home that natively covers media, satellite and industrial IoT in one catalogue. Twins are a data integration play rather than a modelling platform.</p></div>
+    <div class="price"><span class="plabel"><span class="dot gcp"></span>Google Cloud</span><span class="amt" data-m="71000">$71,000</span><span class="per">per month, est.</span><p class="pnote">Best data, AI and geospatial core, priced up by assembled substitutes for twins, device management and ground stations that do not exist as products.</p></div>
+    <div class="price best"><span class="plabel"><span class="dot mix"></span>Mixed build</span><span class="flag">Lowest overall</span><span class="amt" data-m="58000">$58,000</span><span class="per">per month, est.</span><p class="pnote">Each exotic layer placed where it actually exists as a product. Saves about $6,500 against the best single cloud, and removes three assembled substitutes from the design.</p></div>
+  </div>
+  <p class="subh">What actually differs</p>
+  <div class="diffs"><ul>
+    <li><b>XR is a graveyard on all three clouds, and the design has to say so.</b> Azure Spatial Anchors retired in November 2024, Azure Remote Rendering retired in September 2025, AWS Sumerian was discontinued in March 2023, and Google Immersive Stream for XR was withdrawn around 2024. What survives is ARCore Geospatial anchoring, GPU instances with open source streaming, and partner tooling. Any platform promising managed cloud XR in 2026 is selling retired products.</li>
+    <li><b>Archive storage is where the clouds agree.</b> At the cold end of this platform, petabytes of media masters, telemetry and satellite data sit in archive tiers that are a three way tie at about $0.00099 to $0.0012 per GB per month. Google Archive is a hair more per GB and returns data in milliseconds; Azure Archive and S3 Glacier Deep Archive are cheapest and return it in hours. At petabyte scale that retrieval difference, not the storage price, is the decision.</li>
+    <li><b>Blockchain anchoring survives as a database feature, not a platform.</b> There is no thriving managed blockchain row in the catalogue. What exists is tamper evidence: Azure SQL Ledger still ships it inside the database from $4.90, AWS retired QLDB and points to audit patterns on Aurora, and Google never shipped a ledger product. The Everything Platform anchors its records accordingly, with periodic hashes exported to the other clouds storage as an independent witness.</li>
+    <li><b>Exotic layers are cheap; the core is the bill.</b> Ground station minutes, quantum shots, twin messages and geospatial queries together are a small fraction of this total. Compute, data movement and always on services are the cost, here as everywhere else on this page.</li>
+  </ul></div>
+  <div class="move"><span class="mt">The move · Tier the data before it tiers you</span>Hot data on standard object storage costs about $0.020 to $0.023 per GB per month. The same data in archive costs about $0.001. Lifecycle rules that push media masters, raw telemetry and satellite scenes to archive after 30 to 90 days, keeping only derived products hot, cut the storage line of this platform by roughly 70 percent, worth about $4,000 a month at petabyte adjacency. No negotiation achieves what a lifecycle policy achieves.</div>
+</section>
+
+<!-- ============ LESSONS ============ -->
+<section class="closing" id="lessons">
+  <h2>What the twelve scenarios teach together</h2>
+  <h3>Where each cloud is structurally cheapest</h3>
+  <ul>
+    <li><b>Google Cloud wins on data gravity and network shape.</b> One global VPC, an anycast load balancer with nothing extra to buy, the cheapest small database entry, billing export into a real warehouse, and TPU economics nobody else can quote. Scenarios 01, 05 and 07 all land lowest on Google for structural reasons, not promotional ones.</li>
+    <li><b>AWS wins on entry prices and breadth.</b> The most $0 entry services, the cheapest cache through Valkey, $1 per million HTTP APIs, $0.02 per GB circuit egress, and the only complete media and satellite benches. When a workload is assembled from many small services, AWS's floor is usually the lowest, as Scenarios 04, 08 and 12 show.</li>
+    <li><b>Azure wins where Microsoft incumbency compounds.</b> A free Kubernetes control plane, licence reuse through Hybrid Benefit worth up to about 40 percent, the deepest integration and mainframe connector bench, the strongest digital twin platform, and a FinOps tool that reads everyone's bills. Scenarios 08 and 09 turn on these advantages rather than on unit prices.</li>
+  </ul>
+  <h3>Where egress punishes mixing</h3>
+  <p>Mixing saved money in Scenarios 02, 04, 05, 08, 09, 10 and 12, and lost money in Scenario 07. The pattern is consistent: mixing stateless, read heavy or batch shaped layers pays, because they move little data or move it once. Mixing chatty, replicated, always on data layers costs, because egress is charged on every crossing, forever. The shuffle question is never whether another cloud is cheaper. It is how many gigabytes a month the boundary between the clouds will carry, multiplied by the egress rate, compared against the saving.</p>
+  <h3>True differentiators versus commodities</h3>
+  <ul>
+    <li><b>Commodities:</b> virtual machines, object storage, managed Postgres and MySQL, queues, CDN delivery and archive storage, which is a three way tie near $0.001 per GB per month. Buy these on price and operational fit; the functional differences are minor.</li>
+    <li><b>True differentiators:</b> Cloud Spanner and Cloud TPU pods, which have no equivalents; BigQuery Omni querying rival storage in place; Azure Digital Twins and the Logic Apps connector bench; AWS Ground Station, Wavelength and the Elemental media stack; AKS's free control plane; and Entra ID's position as the identity standard other clouds federate to. A platform should be designed around its differentiators and treat everything else as negotiable.</li>
+    <li><b>Gaps are differentiators too.</b> Google has no commercial quantum cloud, no digital twin platform and no device management since 2023. Azure has no first party media encoding since 2024. XR managed services are retired across all three. Knowing what a cloud stopped selling is part of comparing it, which is why the source catalogue keeps retired services in the table.</li>
+  </ul>
+  <h3>The habit underneath all of it</h3>
+  <p>Every named move on this page is the same habit in different clothing: ask where a resource lives, what it costs there, what it costs somewhere else, and what the journey between the two positions costs. Stop and start schedules, scale to zero shapes, lifecycle tiering, query in place, burst patterns and stateless shuffles each beat a vendor switch on their own. Used together, they are worth more than the difference between the three clouds on any scenario here.</p>
+</section>
+
+<section class="closing" id="coverage">
+  <h2>Coverage note</h2>
+  <p>All 23 resource families from Head in the Clouds appear in at least one scenario. The families and where they work:</p>
+  <ul class="cov">
+    <li>Virtual Machines: Scenarios 01, 08, 12</li>
+    <li>Serverless Functions and App Platforms: Scenarios 01, 03</li>
+    <li>Containers and Kubernetes: Scenarios 01, 04</li>
+    <li>Object, Block and File Storage: Scenarios 01, 07, 12</li>
+    <li>Relational Databases: Scenarios 01, 04, 07</li>
+    <li>NoSQL, Graph, Time Series and Ledger: Scenarios 04, 09, 12</li>
+    <li>In-Memory Caching: Scenarios 01, 02</li>
+    <li>Networking and Private Connectivity: Scenarios 07, 08, 09, 10</li>
+    <li>CDN and Edge Delivery: Scenarios 01, 06, 07, 12</li>
+    <li>Analytics, Warehouses and Big Data: Scenarios 04, 05, 09, 10, 12</li>
+    <li>Streaming and Event Processing: Scenario 07, also 09</li>
+    <li>Integration, Messaging and APIs: Scenarios 01, 04, 09</li>
+    <li>AI, LLM Platforms and Model APIs: Scenario 05, also 10</li>
+    <li>AI, ML Platforms, Training and Silicon: Scenarios 05, 11, 12</li>
+    <li>AI, Vision, Speech, Language and Documents: Scenarios 05, 06</li>
+    <li>Media, Transcoding, Live and Streaming Video: Scenario 06, also 12</li>
+    <li>XR, Spatial Computing and 3D Streaming: Scenario 12, reported honestly as largely retired</li>
+    <li>IoT and Digital Twins: Scenario 12, also 07</li>
+    <li>DevOps, CI/CD and Developer Tools: Scenarios 03, 04</li>
+    <li>Observability and Management: Scenarios 01, 02, 04, 10</li>
+    <li>Security and Identity: Scenarios 01, 04, 10, 12</li>
+    <li>Hybrid, On-Prem and VMware: Scenarios 08, 09</li>
+    <li>Quantum, Satellite, Robotics and the Odd Corners: Scenarios 11 and 12, including HPC and cloud desktops patterns in the hybrid tiers</li>
+  </ul>
+  <p>The obscure families were given real work rather than honorary mentions. Quantum computing carries Scenario 11 as a priced sidecar with its access asymmetry stated. Satellite ground stations and geospatial analysis feed the Everything Platform's data intake. Robotics is reported as a discontinued category on all three clouds, with simulation placed on HPC where it actually runs today. Digital twins anchor the Everything Platform on Azure and are honestly assembled elsewhere. Blockchain appears in its surviving form, tamper evident ledger records with cross cloud hash anchoring. HPC carries the classical half of the Quantum Sidecar and the render and simulation bursts of the Everything Platform. Mainframe connectivity is the entire subject of Scenario 09.</p>
+</section>
+
+<footer>
+  <p>Cloud Platforms is a proof of concept companion to <a href="https://wavgen.ca/data/head-in-the-clouds/">Head in the Clouds</a> on wavgen.ca, prepared for review as an artifact before any page is published. All prices derive from that page's December 1, 2026 list price snapshot and are estimates for comparing architectures, not quotes. Cloud prices, service names and service availability change constantly; retired services are named with their retirement dates where the source page records them.</p>
+</footer>
+
+</div>
+</div>
+<script>
+(function(){
+  var monthly = true;
+  var btnM = document.getElementById('btnMonthly');
+  var btnA = document.getElementById('btnAnnual');
+  function fmt(n){ return '$' + n.toLocaleString('en-US'); }
+  function render(){
+    var amts = document.querySelectorAll('.amt[data-m]');
+    for (var i = 0; i < amts.length; i++){
+      var m = parseInt(amts[i].getAttribute('data-m'), 10);
+      amts[i].textContent = fmt(monthly ? m : m * 12);
+    }
+    var pers = document.querySelectorAll('.price .per');
+    for (var j = 0; j < pers.length; j++){
+      var t = pers[j].getAttribute('data-orig');
+      if (!t){ t = pers[j].textContent; pers[j].setAttribute('data-orig', t); }
+      pers[j].textContent = monthly ? t : t.replace('per month', 'per year');
+    }
+    btnM.setAttribute('aria-pressed', monthly ? 'true' : 'false');
+    btnA.setAttribute('aria-pressed', monthly ? 'false' : 'true');
+  }
+  btnM.addEventListener('click', function(){ monthly = true; render(); });
+  btnA.addEventListener('click', function(){ monthly = false; render(); });
+})();
+</script>
+{% endraw %}
