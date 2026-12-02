@@ -1,0 +1,961 @@
+---
+layout: base.njk
+domain: data
+title: Head in the Clouds
+description: Microsoft Azure, AWS and Google Cloud lined up side by side across 23 resource families and 345 services, with low-to-top monthly USD pricing, the edge each cloud holds, and a live filter.
+---
+{% set section = domain or 'data' %}
+<nav class="bg-gray-800 py-4" aria-label="Breadcrumb"><div class="container mx-auto px-4"><a href="/" class="text-wavgen-yellow">Home</a> <span aria-hidden="true"> / </span><a href="/{{ section }}/" class="text-wavgen-yellow">{{ section | capitalize }}</a> <span aria-hidden="true"> / </span><span>{{ title }}</span></div></nav>
+{% raw %}
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+      .hitc button, .hitc [role="button"], .hitc select, .hitc summary, .hitc input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      .hitc {
+        --bg: #eef3f7;
+        --bg2: #e2ebf2;
+        --surface: #ffffff;
+        --surface2: #f4f8fb;
+        --ink: #152430;
+        --ink2: #43586a;
+        --line: #c9d6df;
+        --band: #0e2233;
+        --band-ink: #eaf3fa;
+        --band-ink2: #a9c3d6;
+        --azure: #1b78c0;
+        --aws: #cf6f10;
+        --gcp: #2c9457;
+        --azure-bg: #e8f2fb;
+        --aws-bg: #fbf0e1;
+        --gcp-bg: #e7f4ec;
+        --warn-bg: #fdf3e3;
+        --warn-line: #e0b96a;
+        --warn-ink: #6d4c08;
+        --shadow: 0 1px 2px rgba(14,34,51,.07), 0 6px 18px rgba(14,34,51,.06);
+      }
+      @media (prefers-color-scheme: dark) {
+        .hitc {
+          --bg: #0a141d;
+          --bg2: #0d1a26;
+          --surface: #12222f;
+          --surface2: #162936;
+          --ink: #e7f0f6;
+          --ink2: #9db4c4;
+          --line: #2a4357;
+          --band: #081520;
+          --band-ink: #eaf3fa;
+          --band-ink2: #93b1c6;
+          --azure: #5aa9e6;
+          --aws: #eda54f;
+          --gcp: #5cc488;
+          --azure-bg: #14304a;
+          --aws-bg: #3d2c12;
+          --gcp-bg: #173a28;
+          --warn-bg: #3a2d10;
+          --warn-line: #8a6d2f;
+          --warn-ink: #ecd9a8;
+          --shadow: 0 1px 2px rgba(0,0,0,.35), 0 6px 18px rgba(0,0,0,.3);
+        }
+      }
+      .hitc, .hitc * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      .hitc {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      .hitc h1, .hitc h2, .hitc h3 { font-family: "Archivo", "Segoe UI", system-ui, sans-serif; }
+      .hitc .mono { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+      /* ---------- header band ---------- */
+      .hitc header.band {
+        background: var(--band);
+        color: var(--band-ink);
+        padding: 2.4rem 1.25rem 2rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .hitc .band-inner { max-width: 1240px; margin: 0 auto; position: relative; z-index: 2; }
+      .hitc .clouds { position: absolute; inset: 0; z-index: 1; opacity: .5; pointer-events: none; }
+      .hitc header.band h1 { font-size: clamp(2rem, 5.5vw, 3.4rem); font-weight: 800; letter-spacing: -0.02em; margin: 0 0 .5rem; }
+      .hitc header.band p.lede { max-width: 62ch; color: var(--band-ink2); font-size: 1.05rem; margin: 0 0 1.4rem; }
+      .hitc .stats { display: flex; flex-wrap: wrap; gap: .6rem; }
+      .hitc .stat {
+        background: rgba(255,255,255,.07);
+        border: 1px solid rgba(255,255,255,.16);
+        border-radius: 10px;
+        padding: .55rem .85rem;
+        font-size: .85rem;
+        color: var(--band-ink2);
+      }
+      .hitc .stat b { color: var(--band-ink); font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 1rem; display: block; }
+
+      /* ---------- toolbar ---------- */
+      .hitc .toolbar {
+        position: sticky; top: 0; z-index: 20;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+        padding: .7rem 1.25rem;
+      }
+      .hitc .toolbar-inner { max-width: 1240px; margin: 0 auto; display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+      .hitc .toolbar input[type="search"] {
+        flex: 1 1 240px; min-height: 2.75rem;
+        padding: .6rem .9rem; font-size: 1rem;
+        border: 1px solid var(--line); border-radius: 10px;
+        background: var(--surface); color: var(--ink);
+      }
+      .hitc .toolbar .count { font-size: .85rem; color: var(--ink2); font-family: "IBM Plex Mono", monospace; }
+      .hitc nav.jumps { max-width: 1240px; margin: 0 auto; padding: .8rem 1.25rem 0; display: flex; flex-wrap: wrap; gap: .45rem; }
+      .hitc nav.jumps a {
+        font-size: .82rem; text-decoration: none; color: var(--ink2);
+        border: 1px solid var(--line); background: var(--surface);
+        padding: .45rem .7rem; border-radius: 999px; min-height: 2rem;
+        display: inline-flex; align-items: center;
+      }
+      .hitc nav.jumps a:hover, .hitc nav.jumps a:focus-visible { color: var(--ink); border-color: var(--ink2); }
+
+      .hitc .hitc-main { max-width: 1240px; margin: 0 auto; padding: 1.2rem 1.25rem 3rem; }
+
+      .hitc .method {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 1rem 1.2rem; margin: 1rem 0 2rem; box-shadow: var(--shadow);
+        font-size: .92rem; color: var(--ink2);
+      }
+      .hitc .method b { color: var(--ink); }
+
+      /* ---------- sections ---------- */
+      .hitc section.cat { margin: 0 0 2.6rem; scroll-margin-top: 5.5rem; }
+      .hitc section.cat > h2 {
+        font-size: clamp(1.35rem, 3vw, 1.8rem); font-weight: 800; letter-spacing: -0.01em;
+        margin: 0 0 .35rem; display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap;
+      }
+      .hitc section.cat > h2 .num { font-family: "IBM Plex Mono", monospace; font-size: .85rem; color: var(--ink2); font-weight: 500; }
+      .hitc section.cat > p.what { max-width: 78ch; color: var(--ink2); margin: 0 0 1rem; }
+      .hitc section.cat > p.what b { color: var(--ink); }
+
+      .hitc .tbl { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+      .hitc .thead, .hitc .trow { display: grid; grid-template-columns: 0.85fr 1.05fr 1.05fr 1.05fr; }
+      .hitc .thead { background: var(--surface2); border-bottom: 2px solid var(--line); font-family: "Archivo", sans-serif; font-weight: 700; font-size: .9rem; }
+      .hitc .thead > div { padding: .65rem .9rem; }
+      .hitc .thead .c-az { color: var(--azure); } .hitc .thead .c-aws { color: var(--aws); } .hitc .thead .c-gcp { color: var(--gcp); }
+      .hitc .trow { border-bottom: 1px solid var(--line); }
+      .hitc .trow:last-child { border-bottom: none; }
+      .hitc .trow > div { padding: .8rem .9rem; min-width: 0; }
+      .hitc .trow .rname { font-weight: 700; font-family: "Archivo", sans-serif; font-size: .95rem; background: var(--surface2); }
+      .hitc .trow .rname small { display: block; font-weight: 500; font-family: inherit; color: var(--ink2); font-size: .8rem; margin-top: .25rem; }
+      .hitc .cell .svc { font-weight: 700; font-size: .95rem; }
+      .hitc .cell .svc .tag {
+        font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: .68rem;
+        border: 1px solid currentColor; border-radius: 4px; padding: .05rem .35rem; margin-left: .4rem;
+        vertical-align: .12em; white-space: nowrap;
+      }
+      .hitc .tag.retired { color: #b3452e; } .hitc .tag.gap { color: var(--ink2); } .hitc .tag.none { color: var(--ink2); }
+      .hitc .prices { margin: .45rem 0 .5rem; display: grid; gap: .3rem; }
+      .hitc .price { display: flex; justify-content: space-between; gap: .6rem; align-items: baseline; font-size: .85rem; }
+      .hitc .price .sku { color: var(--ink2); }
+      .hitc .price .amt { font-family: "IBM Plex Mono", monospace; font-weight: 600; white-space: nowrap; }
+      .hitc .price .lbl { font-family: "IBM Plex Mono", monospace; font-size: .66rem; text-transform: uppercase; letter-spacing: .06em; color: var(--ink2); display: block; }
+      .hitc .cell .edge { font-size: .83rem; color: var(--ink2); border-top: 1px dashed var(--line); padding-top: .45rem; }
+      .hitc .cell .edge b { color: var(--ink); font-weight: 600; }
+      .hitc .cell.empty { color: var(--ink2); font-size: .88rem; }
+      .hitc .cell.c-az { box-shadow: inset 3px 0 0 var(--azure); }
+      .hitc .cell.c-aws { box-shadow: inset 3px 0 0 var(--aws); }
+      .hitc .cell.c-gcp { box-shadow: inset 3px 0 0 var(--gcp); }
+
+      .hitc .callout {
+        background: var(--warn-bg); border: 1px solid var(--warn-line); color: var(--warn-ink);
+        border-radius: 12px; padding: .9rem 1.1rem; margin-top: 1rem; font-size: .92rem;
+      }
+      .hitc .callout b { font-family: "Archivo", sans-serif; }
+      .hitc .verdict {
+        margin-top: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: .9rem 1.1rem; font-size: .92rem; color: var(--ink2); box-shadow: var(--shadow);
+      }
+      .hitc .verdict b { color: var(--ink); }
+
+      .hitc footer { max-width: 1240px; margin: 0 auto; padding: 0 1.25rem 3rem; color: var(--ink2); font-size: .85rem; }
+      .hitc .noresults { display: none; padding: 2rem 1rem; text-align: center; color: var(--ink2); }
+
+      @media (max-width: 860px) {
+        .hitc .thead { display: none; }
+        .hitc .trow { grid-template-columns: 1fr; }
+        .hitc .trow .rname { border-bottom: 1px solid var(--line); }
+        .hitc .cell { position: relative; padding-left: 1rem; }
+        .hitc .cell::before {
+          content: attr(data-cloud); display: block;
+          font-family: "Archivo", sans-serif; font-weight: 700; font-size: .72rem;
+          text-transform: uppercase; letter-spacing: .08em; margin-bottom: .3rem;
+        }
+        .hitc .cell.c-az::before { color: var(--azure); }
+        .hitc .cell.c-aws::before { color: var(--aws); }
+        .hitc .cell.c-gcp::before { color: var(--gcp); }
+        .hitc .trow > div { border-bottom: 1px solid var(--line); }
+        .hitc .trow > div:last-child { border-bottom: none; }
+      }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    </style>
+<div class="hitc">
+    <header class="band">
+      <svg class="clouds" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1200 220" aria-hidden="true">
+        <g fill="#ffffff" opacity="0.06">
+          <ellipse cx="150" cy="60" rx="150" ry="34"/><ellipse cx="230" cy="44" rx="90" ry="26"/>
+          <ellipse cx="700" cy="150" rx="190" ry="38"/><ellipse cx="800" cy="132" rx="110" ry="28"/>
+          <ellipse cx="1080" cy="52" rx="140" ry="30"/><ellipse cx="450" cy="196" rx="120" ry="24"/>
+        </g>
+      </svg>
+      <div class="band-inner">
+        <h1>Head in the Clouds</h1>
+        <p class="lede">Every major service family on Microsoft Azure, Amazon Web Services and Google Cloud, lined up side by side by what it is for. Each cell runs from the smallest t-shirt size to the largest SKU, priced per month, with the edge that cloud's implementation holds over the other two.</p>
+        <div class="stats">
+          <div class="stat"><b>3</b>hyperscalers compared</div>
+          <div class="stat"><b id="stat-sections">–</b>resource families</div>
+          <div class="stat"><b id="stat-services">–</b>services lined up</div>
+          <div class="stat"><b>Dec 1, 2026</b>price snapshot date</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="toolbar-inner">
+        <input type="search" id="q" placeholder="Filter services… try “quantum”, “transcode”, “twin”, “kubernetes”" aria-label="Filter services" />
+        <span class="count" id="count"></span>
+      </div>
+    </div>
+    <nav class="jumps" id="jumps" aria-label="Jump to a section"></nav>
+
+    <div class="hitc-main" id="hitc-main">
+      <div class="method">
+        <b>How to read this.</b> Prices are published list prices in USD, pay-as-you-go, US regions (East US / us-east-1 / us-central1), a month taken as ~730 hours. “Low” is the smallest sensible SKU you would actually deploy; “Top” is the largest single SKU or a realistic estate ceiling. Figures marked <span class="mono">est.</span> are estimates built from published unit rates. Usage-priced services (tokens, requests, GB moved) show a representative small workload at the low end. Retired services are kept in the table and marked, because knowing what a cloud <i>stopped</i> selling is part of comparing it.
+      </div>
+      <div class="noresults" id="noresults">No services match that filter. Try a shorter word.</div>
+    </div>
+
+    <footer>
+      Snapshot compiled December 1, 2026 from the three vendors' public pricing pages. Cloud prices change constantly and vary by region, commitment and discount agreement; treat every figure as a list-price orientation point, not a quote. Services change names often (Cloud Functions became Cloud Run Functions; QuickSight became Amazon Quick) and retire often too; retirement dates are noted where the vendor has published them.
+    </footer>
+
+    </div>
+<script>
+      // ---------- data ----------
+      // cell: [service, lowSku, lowPrice, highSku, highPrice, edge, tag?]
+      // tag: "" | "retired" | "gap" | "none"
+      var SECTIONS = [
+      {
+        id: "vms", title: "Virtual Machines",
+        what: "The original cloud resource: a rented server with a chosen CPU, memory and disk, billed by the hour. Everything else in this document is, in some sense, a reaction to the VM: abstract it away, chop it smaller, or rent it by the millisecond. All three clouds sell functionally the same thing, so the fight is over silicon choice, discount mechanics and licence treatment.",
+        rows: [
+          { name: "General-purpose VMs", note: "The default server",
+            az: ["Azure Virtual Machines", "B1ls (1 vCPU, 0.5 GiB)", "$3.80", "ND/M-series GPU VMs", "$30,000+", "Hybrid Benefit reuses existing Windows and SQL Server licences, worth up to ~40% off; the main reason Windows estates land here."],
+            aws: ["Amazon EC2", "t3.nano (2 vCPU, 0.5 GiB)", "$3.80", "p5.48xlarge, 8× H100 (p5en to ~$46,206)", "$40,179+", "The widest instance catalogue anywhere, plus Spot capacity and the Graviton Arm line for price/performance."],
+            gcp: ["Compute Engine", "e2-micro (free tier in 3 US regions)", "$6.11", "a3-highgpu-8g, 8× H100", "~$64,600 est.", "Custom machine types sized to the exact vCPU/RAM you need, and automatic sustained-use discounts with no commitment paperwork."] },
+          { name: "Scale-out web tier VMs", note: "Cheap identical nodes behind a load balancer",
+            az: ["VM Scale Sets", "$0 service charge; VMs from", "$3.80", "Fleets behind App Gateway", "$100,000+ est.", "Deepest integration with Azure Load Balancer and Application Gateway autoscaling signals."],
+            aws: ["EC2 Auto Scaling", "$0 extra; EC2 from", "$3.80", "$0 extra at any fleet size", "Scales with fleet", "Predictive scaling from historical load, and the control plane is free."],
+            gcp: ["Managed Instance Groups", "VMs from e2-micro", "$6.11", "Regional multi-zone groups", "$100,000+ est.", "A single group can span zones in a region natively, no per-zone group juggling."] },
+          { name: "Simple bundled VPS", note: "One flat price: server, disk, transfer included",
+            az: ["(via Azure VMs / App Service)", "No true Lightsail twin", "—", "—", "—", "Azure never built a flat-bundle VPS; the entry ramp is a B-series VM or App Service.", "gap"],
+            aws: ["Lightsail", "Nano, IPv6-only (IPv4 $5)", "$3.50", "Memory-Optimized 16Xlarge", "$2,344 est.", "Flat bundled transfer and SSD in one number; the simplest on-ramp AWS sells."],
+            gcp: ["(via Compute Engine)", "No true Lightsail twin", "—", "—", "—", "Google steers beginners to e2-micro or Cloud Run instead of a bundled VPS.", "gap"] },
+          { name: "Dedicated hosts", note: "A whole physical server, for licence and compliance reasons",
+            az: ["Azure Dedicated Hosts", "Per host, from", "~$2,711 est.", "Host groups at estate scale", "$50,000+ est.", "Host-level licence compliance reporting built for Microsoft software audits."],
+            aws: ["EC2 Dedicated Hosts", "Per host, varies by family", "$1,000s est.", "Host fleets", "$50,000+ est.", "BYOL for Windows/SQL per-core licensing with host affinity controls."],
+            gcp: ["Sole-Tenant Nodes", "Per node, from", "~$1,900 est.", "Node groups", "$50,000+ est.", "Per-core licensing with explicit isolation guarantees and live migration within the group."] },
+          { name: "Bare metal for legacy databases", note: "Certified hardware for Oracle and friends",
+            az: ["(via Azure VMware / partner bare metal)", "Quote-based", "—", "—", "—", "No first-party Oracle-certified bare metal; the answer is usually AVS or a database migration.", "gap"],
+            aws: ["EC2 Bare Metal (.metal types)", "i3.metal class", "$1,000s est.", "u-24tb1.metal class", "$30,000+ est.", "Bare metal inside the same VPC/API fabric as every other EC2 type."],
+            gcp: ["Bare Metal Solution", "2-socket node, quote-only", "~$2,000+ est.", "Oracle RAC clusters", "$50,000+ est.", "Oracle-certified bare metal sitting under 2 ms from GCP services; built specifically to land Oracle estates."] }
+        ],
+        verdict: "<b>The honest summary:</b> a vCPU is a vCPU. Azure wins when the workload is Windows or SQL Server and licences already exist. AWS wins on sheer catalogue breadth and Spot depth. Google wins on not over-buying: custom shapes and automatic discounts mean the meter bends toward what you actually used."
+      },
+      {
+        id: "serverless", title: "Serverless Functions & App Platforms",
+        what: "Code without a server to patch: upload a function or a small app, and the cloud runs it per request, scaling to zero when idle. This is where the three clouds' philosophies diverge most visibly: AWS meters everything separately, Azure bundles orchestration into the platform, and Google unified functions and containers into one product.",
+        rows: [
+          { name: "Functions (FaaS)", note: "Run a function per event or HTTP call",
+            az: ["Azure Functions", "Consumption, $0.20 per million executions", "Usage-based", "Premium plans, dedicated and warm", "$5,000+ est.", "Durable Functions adds stateful orchestration (fan-out, human approval, long-running workflows) that neither rival matches natively."],
+            aws: ["Lambda", "Free tier 1M requests; then $0.20/1M + GB-seconds", "$0 idle", "High-volume estates (1B requests example)", "$1,860+ est.", "The largest event-source ecosystem of the three, per-millisecond billing and an Arm price discount."],
+            gcp: ["Cloud Run Functions", "Free tier 2M invocations (renamed from Cloud Functions, Aug 2024)", "$0 idle", "100M invocations", "~$526", "Twice the free invocations of rivals, and it is literally Cloud Run underneath, so a function can graduate to a container unchanged."] },
+          { name: "Classic PaaS app hosting", note: "Push code, get a URL, no infrastructure",
+            az: ["App Service", "Basic B1", "$13.14", "Premium v4 ~$2,668/instance; Isolated estates", "$10,000+ est.", "The best .NET and Windows hosting of the three, with deployment slots (staging swaps) built into every tier."],
+            aws: ["Elastic Beanstalk", "$0 extra over the EC2 it provisions", "$3.80+", "$0 extra at any scale", "Scales on usage", "A free PaaS layer that still leaves you full control of the underlying resources it creates."],
+            gcp: ["App Engine", "Standard F1 instances", "~$0–15 est.", "Flexible environment estates", "$5,000+ est.", "The original zero-ops PaaS (2008); still the simplest deploy-to-URL on GCP."] },
+          { name: "Static sites & JAMstack", note: "Static front ends with API back ends",
+            az: ["Static Web Apps", "Free tier; Standard", "~$9 est.", "High-traffic estates", "~$100 est.", "GitHub Actions CI/CD and preview environments are included, not bolted on."],
+            aws: ["Amplify Hosting", "Build minutes + hosting, from", "~$1 est.", "High-traffic estates", "$1,000+ est.", "Full-stack framework tooling (auth, data) attached to the hosting, aimed at solo builders."],
+            gcp: ["Firebase Hosting", "Spark plan", "$0", "Blaze, CDN-backed at scale", "$100s est.", "Sits on Google's CDN with instant rollbacks; pairs with Firestore for the classic Firebase stack."] }
+        ],
+        verdict: "<b>The honest summary:</b> Lambda is the default answer for event plumbing because everything emits events to it. Azure Functions wins the moment a workflow needs to wait, branch and remember state. Google's unification is the cleanest model: functions and containers are one product, so nothing needs re-platforming as it grows."
+      },
+      {
+        id: "containers", title: "Containers & Kubernetes",
+        what: "Containers package an app and its dependencies into one portable unit; Kubernetes orchestrates fleets of them. The clouds sell this three ways: run one container with no cluster (serverless containers), run a managed cluster, or run a scheduler for batch jobs. Control-plane pricing is a tell: Azure gives it away, AWS charges per cluster, Google charges then hands the money back as a credit.",
+        rows: [
+          { name: "Serverless containers", note: "Give it an image; it runs and scales",
+            az: ["Container Apps", "Consumption, scale-to-zero", "~$0 idle", "Dedicated profiles incl. serverless GPU", "$20,000+ est.", "KEDA event scaling and the Dapr microservice toolkit are built in, not add-ons."],
+            aws: ["Fargate (on ECS or EKS)", "0.25 vCPU / 0.5 GiB task", "~$9.01 est.", "16 vCPU task ~$860; fleets", "$10,000+ est.", "One serverless container engine that runs under both ECS and EKS, billed per second with no nodes to size."],
+            gcp: ["Cloud Run", "Free tier 2M requests; ~$23 per 10M-request API", "$0 idle", "Always-on large instances", "$10,000+ est.", "Per-vCPU-second billing and 80+ concurrent requests per instance make it the cheapest serious container runtime at spiky loads."] },
+          { name: "Run a single container, nothing else", note: "The simplest possible container primitive",
+            az: ["Container Instances", "Per vCPU-month, normalized", "~$29.57", "Burst fleets", "$10,000+ est.", "The fastest simple container start of the three; doubles as AKS burst capacity."],
+            aws: ["(via Fargate)", "Smallest Fargate task", "~$9.01 est.", "—", "—", "AWS has no separate single-container product; Fargate is the answer at every size.", "none"],
+            gcp: ["(via Cloud Run jobs / GCE containers)", "Cloud Run job, per run", "Usage-based", "—", "—", "Google folds one-off containers into Cloud Run jobs rather than a standalone product.", "none"] },
+          { name: "Managed Kubernetes", note: "A hosted control plane for your clusters",
+            az: ["AKS", "Free control-plane tier; nodes from", "$0 + nodes", "Premium LTS ~$438/mo + nodes", "$50,000+ est.", "The only genuinely free Kubernetes control plane of the three; EKS and GKE both meter theirs."],
+            aws: ["EKS", "Standard support, per cluster", "$73", "Extended support $438; Provisioned Control Plane", "$10,147+ est.", "Deepest IAM and load-balancer integration, plus Auto Mode (Karpenter) that provisions nodes for you."],
+            gcp: ["GKE", "$74.40/cluster, offset by a $74.40 monthly credit for one cluster", "$74.40", "Multi-cluster fleets", "$100,000+ est.", "The credit makes the first cluster's control plane effectively free, and Autopilot is the most hands-off Kubernetes any of the three sells. Google wrote Kubernetes; it shows."] },
+          { name: "Container registry", note: "Store and scan container images",
+            az: ["Container Registry", "Basic", "~$5", "Premium, per region replica", "~$50", "Geo-replication plus OCI artifacts (Helm charts, signatures) in the same registry."],
+            aws: ["ECR", "Per GB stored", "~$0.10/GB", "High-volume estates", "$1,000+ est.", "Cross-region and cross-account replication wired into the IAM model everything else uses."],
+            gcp: ["Artifact Registry", "Per GB stored", "~$0.10/GB", "Multi-format estates", "$10,000+ est.", "One registry for containers, Maven, npm, Python and OS packages, not just images."] },
+          { name: "Batch job scheduling", note: "Queue thousands of short jobs, run them cheap",
+            az: ["Azure Batch", "$0 service charge; Spot nodes from", "~$4", "HPC-scale pools", "$100,000+ est.", "A free scheduler with native Spot pools; you pay only for the VMs it starts."],
+            aws: ["AWS Batch", "$0 extra over EC2/Fargate", "$3.80+", "$0 extra at any scale", "Scales with capacity", "A free scheduler that is unusually good at placing jobs on Spot capacity."],
+            gcp: ["Cloud Batch", "Free; pay only the VMs", "~$1 est.", "Spot fleets", "$50,000+ est.", "Same deal: orchestration free, compute is the bill. The youngest of the three but fully managed."] }
+        ],
+        verdict: "<b>The honest summary:</b> if you want containers without thinking about clusters, Cloud Run is the benchmark and Container Apps is closest behind it. If you want Kubernetes itself, GKE Autopilot asks the least of you, AKS asks the least money, and EKS integrates with the widest surrounding estate."
+      },
+      {
+        id: "storage", title: "Object, Block & File Storage",
+        what: "The three shapes of stored data: objects (files in buckets, infinitely scalable, accessed over HTTP), blocks (virtual disks attached to one VM), and files (shared filesystems many machines mount at once). Object storage pricing is where the clouds are closest; archive tiers across all three have converged to within a whisker of a tenth of a cent per gigabyte.",
+        rows: [
+          { name: "Object storage, hot tier", note: "Buckets for files, media, backups, data lakes",
+            az: ["Blob Storage (Hot)", "Per GB-month", "$0.0208/GB", "Premium tier $0.18/GB; PB estates", "$100,000+", "Four access tiers including a Cold tier at $0.0036/GB, more granular than rivals' ladders."],
+            aws: ["S3 Standard", "Per GB-month (1 TB ≈ $23.55)", "$0.023/GB", "1 PB Standard; S3 Express One Zone at ~$0.16/GB", "$23,000+", "The most storage classes and the most mature lifecycle automation; S3 is the API everyone else imitates."],
+            gcp: ["Cloud Storage Standard", "Per GB-month, regional (5 GB free)", "$0.020/GB", "Multi-region $0.026/GB", "$26,000+/PB", "One global API with strong consistency on every class, including archive; no eventual-consistency footnotes."] },
+          { name: "Archive storage", note: "Write once, retrieve rarely, pay almost nothing",
+            az: ["Archive Storage", "Per GB-month", "$0.00099/GB", "Per PB", "~$1,000+/PB", "Tied for cheapest archive per GB of the three."],
+            aws: ["S3 Glacier Deep Archive", "Per GB-month (1 TB ≈ $1.01)", "$0.00099/GB", "Per PB", "~$1,010/PB", "Tied for cheapest; retrieval takes hours, which is the trade you are making."],
+            gcp: ["Cloud Storage Archive", "Per GB-month, regional", "$0.0012/GB", "Per PB", "$1,200+/PB", "A hair more per GB, but the data stays online with millisecond access; no restore-hours wait, which neither rival offers at this price."] },
+          { name: "Hierarchical data-lake storage", note: "Object storage with real folders, for analytics",
+            az: ["Data Lake Storage Gen2", "Per GB-month", "$0.0208/GB", "PB-scale lakes", "$50,000+ est.", "A true hierarchical namespace layered on Blob; the only first-party lake store with real directory semantics."],
+            aws: ["(S3 with lake tooling)", "S3 rates apply", "$0.023/GB", "—", "—", "AWS answers with plain S3 plus Lake Formation governance rather than a separate filesystem layer.", "none"],
+            gcp: ["(Cloud Storage with Dataplex)", "GCS rates apply", "$0.020/GB", "—", "—", "Google likewise: flat buckets, governance from Dataplex on top.", "none"] },
+          { name: "Block storage (VM disks)", note: "The disk your VM boots from and writes to",
+            az: ["Managed Disks", "Standard HDD 32 GiB", "~$2.43 est.", "Ultra Disk 64 TiB", "$15,000+ est.", "Ultra Disk tunes IOPS and throughput independently of size, up to 400k IOPS on one disk."],
+            aws: ["EBS (gp3 / io2)", "gp3, 10 GB", "$0.80", "io2 Block Express volumes", "$10,000+ est.", "gp3 decoupled IOPS and throughput from capacity years ago, which quietly killed the old provisioned-IOPS premium for most workloads."],
+            gcp: ["Persistent Disk / Hyperdisk", "pd-standard $0.04/GB; balanced $0.10; SSD $0.17", "$0.04/GB", "Hyperdisk Extreme estates", "$100,000+ est.", "Live-resize without detaching, and Hyperdisk decouples IOPS from size entirely."] },
+          { name: "Shared file storage (NFS/SMB)", note: "One filesystem, many machines",
+            az: ["Azure Files", "Hot tier, per GiB-month", "$0.0276/GiB", "Premium 100 TiB", "~$18,000+ est.", "True SMB 3.x with NTFS ACLs and Active Directory integration; the natural home for lifted Windows file shares."],
+            aws: ["EFS", "Archive/IA tiers, 100 GB", "~$0.80–2.50 est.", "Standard 1 TB ~$300; scales linearly", "$300/TB", "Fully elastic NFS: you pay for what is stored, with no provisioned capacity floor."],
+            gcp: ["Filestore", "Basic HDD 1 TiB (minimum size)", "$164–204", "Enterprise/SSD tiers", "$10,000+ est.", "Managed NFS with zonal and regional HA tiers; the 1 TiB minimum is the catch at the small end."] },
+          { name: "High-end NAS (NetApp ONTAP)", note: "Enterprise NAS features, cloud-billed",
+            az: ["Azure NetApp Files", "2 TiB minimum capacity pool", "~$300 est.", "Ultra tier, multi-PB", "$100,000+ est.", "Bare-metal ONTAP performance as a first-party Azure service; the deepest NetApp integration of the three."],
+            aws: ["FSx for NetApp ONTAP", "Within the FSx family, per GB", "~$0.15/GB est.", "Multi-AZ SSD estates", "$10,000+ est.", "Part of a family that also covers Lustre, Windows and OpenZFS under one console."],
+            gcp: ["Google Cloud NetApp Volumes", "Standard, 1 TiB", "~$150 est.", "Premium/Extreme PB scale", "$50,000+ est.", "Native ONTAP (SnapMirror, multiprotocol) inside GCP billing; the newest of the three partnerships."] },
+          { name: "Offline data transfer (ship a box)", note: "Move petabytes by truck instead of network",
+            az: ["Data Box", "80 TB device, per order", "~$250/order", "Data Box Heavy, 1 PB, per order", "~$2,500/order", "A ruggedised petabyte-scale device; the heavy end of the range is Azure's."],
+            aws: ["Snowball Edge", "210 TB device, per job", "$1,800/job", "Per job + $250/day after day 15", "$3,200/job", "The established rugged fleet, now winding down: Snowcone discontinued Nov 2024, Snowmobile retired 2024, Snowball closed to new customers Nov 2025."],
+            gcp: ["Transfer Appliance", "100 TB device, lease (quote)", "Quote est.", "480 TB device", "Quote est.", "Ships data straight into Cloud Storage with the least ceremony; pricing is quote-based."] },
+          { name: "Backup & disaster recovery", note: "Copies of everything, and a second home for it",
+            az: ["Azure Backup / Site Recovery", "Per protected instance, from", "~$5 est.", "Enterprise estates", "$50,000+ est.", "One pane for VM, SQL and SAP backup plus replication; unusually unified."],
+            aws: ["AWS Backup / Elastic DR", "Per GB-month of backup storage", "Usage-based", "Enterprise estates", "$50,000+ est.", "Policy-driven backup across nearly every AWS storage and database service from one console."],
+            gcp: ["Backup and DR Service", "Per resource / GB protected", "Usage-based est.", "Enterprise estates", "$50,000+ est.", "Built on the Actifio acquisition; strongest for Compute Engine and VMware estates."] }
+        ],
+        callout: "<b>A three-way tie worth noticing:</b> archive storage has converged. Azure Archive and S3 Glacier Deep Archive both sit at $0.00099/GB-month and Google's Archive at $0.0012, and Google's slightly higher number buys instant retrieval instead of hours. At petabyte scale the difference between the three is a rounding error next to the egress bill for ever leaving.",
+        verdict: "<b>The honest summary:</b> S3 remains the centre of gravity because everything integrates with it first. Azure's storage ladder is the most finely graded, and its SMB story is unmatched for Windows estates. Google's single-API, always-consistent model is the one with the fewest surprises in the fine print."
+      },
+      {
+        id: "databases", title: "Relational Databases",
+        what: "Managed SQL databases: Postgres, MySQL and SQL Server with backups, patching and failover handled by the cloud. The interesting divergence is at the top end, where each cloud built a different answer to 'relational, but planetary': AWS decoupled storage from compute, Azure bet on SQL Server compatibility, and Google built Spanner, which has no equivalent anywhere.",
+        rows: [
+          { name: "Managed SQL Server", note: "For estates that live on Microsoft's engine",
+            az: ["Azure SQL Database", "Basic 5 DTU; serverless from ~$15", "$4.90", "Hyperscale / Business Critical 128 vCore", "$30,000+ est.", "Always the latest SQL Server engine, and serverless tiers auto-pause to near-zero when idle. SQL Managed Instance (~$900 for 4 vCore GP, to $40,000+ at 128 vCore BC) adds near-100% on-prem compatibility."],
+            aws: ["RDS for SQL Server", "db.t3.micro class", "~$12–13", "r6g.16xlarge class; Multi-AZ multiplies", "$5,600+ est.", "One RDS control plane also covers Oracle and IBM Db2, the widest commercial-engine choice of the three."],
+            gcp: ["(Cloud SQL, no SQL Server flagship)", "Cloud SQL does offer SQL Server editions", "~$10 est.", "Enterprise Plus 128 vCPU", "~$25,000 est.", "SQL Server exists on Cloud SQL but is a guest, not the headline; Google's energy goes to Postgres (AlloyDB) and Spanner.", "none"] },
+          { name: "Managed Postgres & MySQL", note: "The open-source relational workhorses",
+            az: ["PostgreSQL / MySQL Flexible Server", "Burstable B1ms (PG) / B1s (MySQL)", "~$10–13 est.", "96 vCore tiers", "$12,000–15,000+ est.", "Zone-redundant HA plus a genuine stop/start button, which makes dev databases nearly free overnight."],
+            aws: ["RDS for PostgreSQL / MySQL", "db.t3.micro", "~$12–13", "r6g.16xlarge class", "$5,600+ est.", "The default choice by volume; Aurora (below) is the upgrade path when RDS runs out of road."],
+            gcp: ["Cloud SQL (PG / MySQL)", "db-f1-micro shared core", "~$8–10", "Enterprise Plus 128 vCPU", "~$25,000 est.", "Gemini-assisted operations and near-zero-downtime maintenance upgrades are the current differentiators."] },
+          { name: "Cloud-native relational (decoupled storage)", note: "Relational databases rebuilt for cloud storage",
+            az: ["Azure SQL Hyperscale", "Serverless / provisioned from", "~$15+", "128 vCore estates", "$30,000+ est.", "Hyperscale scales storage independently and restores huge databases in minutes via page servers."],
+            aws: ["Aurora (MySQL / Postgres)", "Serverless v2, 0.5 ACU ~$44; provisioned t3.medium ~$60", "~$44 est.", "Full clusters", "$6,000+ est.", "Storage auto-scales to 128 TiB behind up to 15 low-latency read replicas, with failover measured in seconds. The most proven of the three designs."],
+            gcp: ["AlloyDB for PostgreSQL", "2 vCPU cluster", "~$250 est.", "96 vCPU HA cluster", "~$24,977", "A columnar engine is built into the same database, so analytical queries run on the OLTP copy; Google claims ~4× standard Postgres OLTP throughput."] },
+          { name: "Planet-scale relational", note: "SQL semantics, global distribution, real consistency",
+            az: ["(Cosmos DB is the global answer)", "See NoSQL section", "—", "—", "—", "Azure's global play is Cosmos DB, a multi-model NoSQL store, not a relational one.", "none"],
+            aws: ["(Aurora Global Database)", "Per-region Aurora pricing", "—", "—", "—", "Aurora Global replicates across regions with typical lag under a second, but writes stay single-region; it is not Spanner.", "none"],
+            gcp: ["Cloud Spanner", "100 processing units, regional", "~$65", "Multi-region, per node from ~$650; estates", "$1M+ est.", "No rival equivalent. External consistency at planet scale, made possible by TrueTime (GPS and atomic clocks in every datacentre). If a workload truly needs global transactions, this section has one entry."] },
+          { name: "Database migration", note: "Move databases between engines and clouds",
+            az: ["Database Migration Service", "Standard tier", "Free", "Premium ~$0.365/hr", "~$1,000s/project est.", "Free near-zero-downtime migrations into Azure SQL; the free tier is the hook."],
+            aws: ["DMS", "dms.t3.micro; free 6 months to select targets", "~$14", "r5.4xlarge class", "~$1,030 est.", "Heterogeneous conversion (Oracle to Postgres and the like) with the widest target list."],
+            gcp: ["Database Migration Service", "Free for many native-engine paths", "Free est.", "Replication fleets (plus Datastream CDC at ~$0.50/GB)", "$5,000+ est.", "Serverless: there are no migration VMs to size, feed or decommission."] }
+        ],
+        verdict: "<b>The honest summary:</b> for ordinary Postgres and MySQL the three are interchangeable and priced within a few dollars of each other. The decisions that matter are at the edges: SQL Server estates belong on Azure, Aurora is the safest scale-up on AWS, AlloyDB is the interesting Postgres, and Spanner stands alone."
+      },
+      {
+        id: "nosql", title: "NoSQL, Graph, Time-Series & Ledger",
+        what: "Databases that give up some relational structure to buy scale, speed or a specialised data shape: key-value at planetary scale, documents, wide-column, graph relationships, time-series and append-only ledgers. This is the category with the most genuine architectural difference between the clouds, and the most discontinued products.",
+        rows: [
+          { name: "Key-value / document at scale", note: "The serverless NoSQL flagships",
+            az: ["Cosmos DB", "Serverless $0.25/M RU; 400 RU/s provisioned ~$24", "$24", "Autoscale to millions of RU/s", "$100,000+", "Multi-master writes in every region, a 99.999% SLA, and five tunable consistency levels. The most globally ambitious database here."],
+            aws: ["DynamoDB", "On-demand, ~$0 idle; 10M writes + 50M reads", "~$25 est.", "1B writes alone", "$1,250+", "True scale-to-zero with no minimum unit to provision, plus Global Tables. The simplest cost curve of the three: you pay for reads and writes, full stop."],
+            gcp: ["Firestore", "Free tier; then ~$0.18 per 100k reads", "Usage-based", "Enterprise edition estates", "$50,000+ est.", "Built for apps, not just storage: realtime listeners and the best offline mobile sync of the three. Bigtable (from ~$475/node) covers the wide-column, PB-scale end."] },
+          { name: "Graph databases", note: "Relationships as first-class data",
+            az: ["(Cosmos DB Gremlin API)", "Cosmos RU pricing applies", "$24+", "Cosmos autoscale", "$100,000+ est.", "Graph is one API among several on Cosmos rather than a dedicated engine.", "none"],
+            aws: ["Neptune", "db.t3.medium ~$72; r7g.large ~$201", "~$72 est.", "Large clusters", "$8,000+ est.", "Purpose-built graph with Gremlin, openCypher and SPARQL in one engine. The clear category leader of the three."],
+            gcp: ["(No first-party graph database)", "—", "—", "—", "—", "A genuine gap: Google points graph users to partners or to Spanner Graph, a younger feature on the relational engine.", "gap"] },
+          { name: "MongoDB / Cassandra compatible", note: "Familiar APIs, managed operations",
+            az: ["Cosmos DB (Mongo / Cassandra APIs)", "Cosmos RU pricing applies", "$24+", "Cosmos autoscale", "$100,000+ est.", "One operational model covers document, key-value, Cassandra, Mongo, Gremlin and table APIs."],
+            aws: ["DocumentDB / Keyspaces", "DocumentDB db.t3.medium ~$51; Keyspaces on-demand ~$0 idle", "~$51 est.", "DocumentDB clusters $6,400+; Keyspaces ~$6,235 per ~4.3B write units", "$6,400+ est.", "Two separate services, each faithful to one API: DocumentDB for Mongo workloads, Keyspaces as fully serverless Cassandra."],
+            gcp: ["(MongoDB Atlas / partner path)", "—", "—", "—", "—", "Google hosts MongoDB Atlas as a partner service rather than a first-party compatible engine.", "gap"] },
+          { name: "Time-series databases", note: "Metrics, sensors and telemetry over time",
+            az: ["Azure Data Explorer (Kusto)", "Dev tier", "~$100 est.", "Large clusters", "$100,000+ est.", "KQL is the fastest ad-hoc log and telemetry query experience of the three; doubles as an analytics engine (see Analytics)."],
+            aws: ["Timestream", "LiveAnalytics entry", "~$0–10 est.", "InfluxDB 2xlarge example $737.88; estates", "$5,000+ est.", "Two engines under one name: the native serverless store and managed InfluxDB, so existing Influx workloads land without a rewrite."],
+            gcp: ["(Bigtable / BigQuery pattern)", "Bigtable node", "~$475", "Bigtable clusters", "$100,000+ est.", "No dedicated time-series SKU; the pattern is Bigtable for hot telemetry and BigQuery for analysis.", "none"] },
+          { name: "Ledger databases", note: "Append-only, cryptographically verifiable history",
+            az: ["Azure SQL Ledger", "Included with Azure SQL", "From $4.90", "—", "—", "Ledger tables ride inside the relational database you already run; it survived while its rivals did not."],
+            aws: ["QLDB", "Discontinued; end of support Jul 31, 2025", "—", "—", "—", "Amazon retired its ledger database outright and steered users to Aurora with audit patterns.", "retired"],
+            gcp: ["(No ledger product)", "—", "—", "—", "—", "Google never shipped a first-party ledger database.", "gap"] }
+        ],
+        verdict: "<b>The honest summary:</b> DynamoDB is the cheapest way to start and the hardest to outgrow accidentally; Cosmos DB is the most capable global database and charges accordingly; Firestore wins when the client is a phone. Neptune owns graph. And the ledger row is a small graveyard that says a lot about how the market actually voted."
+      },
+      {
+        id: "cache", title: "In-Memory Caching",
+        what: "RAM-resident data stores, almost always Redis or its open-source fork Valkey, used to take read pressure off databases and hold sessions, leaderboards and hot data at microsecond latency. A small category, but one where licencing drama (Redis's licence change and the Valkey fork) visibly reshaped all three clouds' line-ups.",
+        rows: [
+          { name: "Managed Redis / Valkey", note: "Cache, sessions, queues, pub/sub",
+            az: ["Azure Managed Redis", "Basic C0, 250 MB", "~$16", "Enterprise Flash tiers", "$20,000+ est.", "Ships Redis modules and active geo-replication under a 99.999% SLA; the most enterprise-featured of the three."],
+            aws: ["ElastiCache (Valkey / Redis / Memcached)", "cache.t4g.micro Valkey node", "~$9.34", "r7g.4xlarge node ~$1,274; clusters", "$10,000+ est.", "Valkey pricing runs ~20% below Redis OSS, and a serverless option removes node sizing entirely."],
+            gcp: ["Memorystore (Redis / Valkey)", "Basic 1 GiB", "$35.77", "100 GiB+ HA clusters", "$10,000+ est.", "Zero-downtime scaling and first-party Valkey support; the 1 GiB entry size makes it the priciest way in of the three."] }
+        ],
+        verdict: "<b>The honest summary:</b> functionally near-identical, so choose on ecosystem gravity. ElastiCache is cheapest at the door, Azure's is the one with the enterprise replication features, Memorystore's premium buys operational smoothness inside GCP."
+      },
+      {
+        id: "networking", title: "Networking, Load Balancing & Private Connectivity",
+        what: "The plumbing everything else stands on: private networks, load balancers that spread traffic across servers, private links that keep traffic off the public internet, and dedicated circuits into your own datacentres. Much of it is free or nearly so at small scale; the bills appear at the WAN and firewall layer.",
+        rows: [
+          { name: "Virtual networks", note: "Your private address space in the cloud",
+            az: ["Virtual Network", "Free, including in-region peering", "$0", "Free at any scale", "$0", "Core networking is simply free, which makes Azure's network bill start later than the others'."],
+            aws: ["VPC", "Core free; NAT Gateway ~$32.85/mo + $0.045/GB", "$0 core", "NAT and endpoint fleets", "$1,000+ est.", "Free gateway endpoints to S3 and DynamoDB, and the deepest feature set; the NAT Gateway meter is the famous gotcha."],
+            gcp: ["VPC", "Free", "$0", "Free; costs live in attached resources", "$0", "One VPC spans every region on Earth with no peering mesh to design. A structural advantage nobody else has matched."] },
+          { name: "Load balancing", note: "Spread traffic; survive a zone failure",
+            az: ["Load Balancer / Application Gateway", "Basic LB free; Standard ~$18; App Gateway v2 small", "~$18–140 est.", "WAF v2 at scale", "$5,000+ est.", "Application Gateway fuses L7 load balancing, autoscaling and WAF into one SKU."],
+            aws: ["ALB / NLB / GWLB", "ALB or NLB base", "~$16.43", "~1,000 LCU/NLCU", "$4,300–5,800+ est.", "Three specialised balancers, including Gateway Load Balancer for transparently inserting third-party appliances over GENEVE, which has no rival equivalent."],
+            gcp: ["Cloud Load Balancing", "Global HTTP(S), forwarding rules + data", "~$18", "Global anycast fleets", "$100,000+ est.", "A single global anycast IP fronts every region at once; it is the same infrastructure that fronts Google Search and YouTube."] },
+          { name: "Private connectivity to PaaS", note: "Reach cloud services without the public internet",
+            az: ["Private Link", "Per endpoint", "~$7.30 est.", "Endpoint estates", "$1,000s est.", "The broadest catalogue of PaaS services reachable by private endpoint."],
+            aws: ["PrivateLink", "Per AZ per endpoint + $0.01/GB", "~$7.30", "100 endpoints", "$730+ est.", "The largest PrivateLink-ready service catalogue, and you can publish your own service for other accounts to consume."],
+            gcp: ["Private Service Connect", "Per endpoint", "~$7.30 est.", "Estates", "$10,000+ est.", "Lets you publish your own service privately, SaaS-style, to consumers in other organisations."] },
+          { name: "Dedicated circuits & VPN", note: "Private pipes between your buildings and the cloud",
+            az: ["ExpressRoute / VPN Gateway", "ExpressRoute 50 Mbps ~$55; VPN Basic", "~$27–55 est.", "100 Gbps ExpressRoute; VpnGw5AZ ~$1,400", "$15,000+ est.", "Global Reach and the deepest WAN partner ecosystem; the enterprise network team's default."],
+            aws: ["Direct Connect / Site-to-Site VPN", "Dedicated 1 Gbps port ~$219 + $0.02/GB out; VPN per connection", "~$36.50", "100 Gbps ports", "~$16,000 est.", "The most connection locations globally, and $0.02/GB egress over the circuit undercuts both rivals."],
+            gcp: ["Cloud Interconnect / Cloud VPN", "Partner 50 Mbps ~$60; VPN per tunnel $36.50", "~$36.50–60 est.", "Dedicated 100 Gbps", "$17,000+ est.", "Egress over Interconnect is steeply discounted, which matters more than the port price at volume."] },
+          { name: "Managed firewalls & DDoS", note: "Central traffic inspection and attack absorption",
+            az: ["Azure Firewall / DDoS Protection", "Firewall Basic ~$290; DDoS per subscription", "~$290–2,944 est.", "Firewall Premium ~$1,750; DDoS flat across 100 VNets", "Flat", "Premium adds TLS inspection and IDPS under one central policy; DDoS tuning comes from Microsoft's own attack telemetry."],
+            aws: ["Network Firewall / Shield", "WAF from ~$6 (see Security); Shield Advanced per org", "$3,000", "Shield Advanced, 1-yr commitment", "$3,000 flat", "Shield Advanced bundles a 24/7 DDoS response team and cost protection: if an attack inflates your bill, AWS eats it."],
+            gcp: ["Cloud Armor / Cloud NAT", "Armor Standard ~$5/policy + $0.75/M requests; NAT gateway cap", "~$5–33 est.", "Managed Protection Plus", "~$3,000 est.", "ML-based DDoS defence trained on attacks at Google scale; the standard tier is nearly free to switch on."] },
+          { name: "Hub-and-spoke WAN", note: "One hub instead of a mesh of peerings",
+            az: ["Virtual WAN", "Basic hub", "~$180 est.", "Multi-hub global estates", "$20,000+ est.", "A managed global transit fabric with 170+ SD-WAN partners plugged in."],
+            aws: ["Transit Gateway", "Per attachment ~$36.50 + $0.02/GB", "~$36.50", "100 attachments", "$3,650+ est.", "The most mature hub product; one gateway replaces a full mesh of VPC peerings."],
+            gcp: ["Network Connectivity Center", "Small deployments", "~$0 est.", "Multi-cloud hub estates", "$5,000+ est.", "One hub spanning VPCs, on-prem sites and other clouds, all riding Google's backbone."] },
+          { name: "DNS", note: "The phone book, hosted",
+            az: ["Azure DNS", "$0.50/zone + $0.40/M queries", "~$0.50 est.", "High-query estates", "$100s est.", "Anycast DNS with alias records that track Azure resources automatically."],
+            aws: ["Route 53", "$0.50/zone + $0.40/M queries; Traffic Flow $50/policy", "~$0.50 est.", "1B queries", "$400+ est.", "A 100% availability SLA (nobody else offers one on DNS) and the widest set of routing policies."],
+            gcp: ["Cloud DNS", "$0.20/zone + $0.40/M queries", "~$0.20 est.", "High-query estates", "$1,000+ est.", "Cheapest zone price of the three, on Google's anycast network, with a 100% uptime SLA."] },
+          { name: "Secure admin access", note: "Reach VMs without exposing SSH/RDP to the internet",
+            az: ["Azure Bastion", "Basic", "~$140 est.", "Premium", "~$1,000 est.", "Browser-based RDP/SSH with zero public IPs on the target VMs; neither rival sells a true native equivalent."],
+            aws: ["(Systems Manager Session Manager)", "Included with Systems Manager", "$0", "—", "—", "AWS answers with agent-based shell access inside Systems Manager rather than a bastion product; arguably cleaner, definitely cheaper.", "none"],
+            gcp: ["(Identity-Aware Proxy TCP)", "IAP with load balancers", "$0", "—", "—", "Google folds admin tunnelling into IAP, free with its load balancers.", "none"] }
+        ],
+        verdict: "<b>The honest summary:</b> Google's global VPC and anycast load balancer are structural advantages the others route around rather than match. Azure prices the core network at zero and sells the enterprise WAN story best. AWS has the most complete toolbox, including two products (Gateway Load Balancer, Shield Advanced's cost protection) with no counterpart anywhere."
+      },
+      {
+        id: "cdn", title: "CDN & Edge Delivery",
+        what: "Push content and compute physically close to users: caches in hundreds of cities, anycast IPs, and increasingly small functions that run at the edge. The clouds all rent you their own consumer-grade networks here: Microsoft's backbone, Amazon's retail-grade edge, and the network that serves YouTube.",
+        rows: [
+          { name: "Content delivery network", note: "Cache static and dynamic content near users",
+            az: ["Front Door (CDN + global LB + WAF)", "Standard, per profile + usage", "$35", "Premium $330/profile; PB-scale estates", "$50,000+ est.", "One product fuses global load balancing, CDN and WAF on Microsoft's backbone; Azure's standalone CDN has largely folded into it."],
+            aws: ["CloudFront", "$0 fixed; $0.085/GB for the first 10 TB (1 TB free tier)", "Usage-based", "$0.05/GB beyond 150 TB tiers", "$100,000+ est.", "The largest edge footprint of the three (600+ points of presence, est.) plus Lambda@Edge and CloudFront Functions for edge logic."],
+            gcp: ["Cloud CDN / Media CDN", "$0.08/GiB for the first 10 TiB", "Usage-based", "$0.02/GiB over 1,000 TiB; Media CDN to $0.01–0.02", "$100,000+ est.", "The steepest volume discount curve, and Media CDN is literally YouTube's delivery platform, QUIC and HTTP/3 included, sold as a service."] },
+          { name: "Global anycast acceleration", note: "Route users onto the backbone at the nearest city",
+            az: ["(Front Door covers this)", "Included in Front Door", "$35+", "—", "—", "Azure treats acceleration as a property of Front Door rather than a separate SKU.", "none"],
+            aws: ["Global Accelerator", "Fixed hourly ~$18.25 + $0.015–0.035/GB premium", "~$18.25", "100 TB accelerated", "$1,500+ est.", "Static anycast IPs with near-instant failover for non-HTTP protocols too; the only standalone product of its kind here."],
+            gcp: ["(Load Balancing covers this)", "Included in global LB", "~$18", "—", "—", "Google's global load balancer is anycast by construction, so there is nothing separate to buy.", "none"] },
+          { name: "5G & metro edge compute", note: "Cloud capacity inside carrier networks and big cities",
+            az: ["(Azure Edge Zones, largely wound down)", "—", "—", "—", "—", "Microsoft quietly shrank its carrier-edge ambitions; the current answer is Azure Local / Stack HCI at the site itself.", "gap"],
+            aws: ["Wavelength / Local Zones", "Wavelength t3.medium ~$39; Local Zones t3.medium (LA)", "~$36–39 est.", "Large types at a 15–30% premium", "$3,800+ est.", "Wavelength embeds AWS inside Verizon, Vodafone, KDDI and SKT 5G cores for sub-10 ms latency; 30+ Local Zones extend regions into metros. Nobody else is close in this row."],
+            gcp: ["(Google Distributed Cloud Edge, wound down)", "—", "—", "—", "—", "Google's telco-edge product was folded into Distributed Cloud offerings; no Wavelength-style SKU remains.", "gap"] }
+        ],
+        verdict: "<b>The honest summary:</b> for plain content delivery, pick by egress math at your volume; all three are excellent. The real differences are at the margins: AWS alone still sells carrier-edge compute, and Google alone will rent you the actual YouTube delivery stack."
+      },
+      {
+        id: "analytics", title: "Analytics, Warehouses & Big Data",
+        what: "Where stored data gets asked questions: SQL warehouses, Spark clusters, ETL pipelines and business intelligence. This is Google's home turf (BigQuery effectively invented the serverless warehouse), Microsoft's bundle play (Fabric folds a half-dozen products into one capacity bill), and AWS's widest-but-most-assembly-required catalogue.",
+        rows: [
+          { name: "Data warehouse", note: "SQL analytics over terabytes to petabytes",
+            az: ["Synapse / Microsoft Fabric", "Fabric F2 ~$263; Synapse serverless SQL $5/TB scanned", "~$263", "Fabric F2048 ~$269,000; Synapse DW30000c", "~$330,690", "Fabric's single capacity meter covers warehouse, Spark, pipelines and Power BI in one bill; Synapse pairs dedicated and serverless SQL with Spark in one workspace."],
+            aws: ["Redshift", "dc2.large ~$183; Serverless $0.375/RPU-hour", "~$183", "ra3.16xlarge ~$9,519/node; 10-node clusters", "~$95,000 est.", "RA3 nodes decouple managed storage from compute, and Spectrum queries the S3 lake without loading it."],
+            gcp: ["BigQuery", "On-demand $6.25/TB scanned (1 TB queries + 10 GB storage free monthly)", "Usage-based", "Editions reserved-slot estates", "$1M+ est.", "The category-defining product: zero infrastructure, petabyte queries in seconds, and BigQuery ML runs models in SQL where the data already lives."] },
+          { name: "Serverless SQL on the lake", note: "Query files in object storage, no cluster",
+            az: ["Synapse Serverless SQL / Fabric", "$5 per TB processed", "$5/TB", "Estate scale", "$50,000+ est.", "Serverless SQL shares one workspace and security model with the dedicated warehouse beside it."],
+            aws: ["Athena", "$5 per TB scanned", "$5/TB", "1 PB scanned", "$5,000+", "Serverless SQL straight onto S3 with the Glue catalog; the purest pay-per-question model of the three."],
+            gcp: ["(BigQuery covers this)", "BigQuery on-demand rates", "$6.25/TB", "—", "—", "BigQuery reads external tables in GCS natively, so no second product exists or needs to.", "none"] },
+          { name: "Managed Spark / Hadoop", note: "Big data processing clusters",
+            az: ["HDInsight / Azure Databricks", "Small clusters", "~$300–500 est.", "Enterprise estates", "$100,000–500,000+ est.", "The broadest managed open-source cluster menu (HDInsight) plus first-party Databricks with the Photon engine."],
+            aws: ["EMR", "m5.xlarge node", "~$175.20", "Large clusters", "$50,000+ est.", "The deepest choice of instance types and Spot integration for Spark and Hadoop; you assemble more, you control more."],
+            gcp: ["Dataproc / Dataflow", "Ephemeral cluster ~$50; Dataflow light use", "~$40–50 est.", "Streaming fleets", "$100,000+ est.", "Dataproc clusters start in ~90 seconds with per-second billing; Dataflow (Apache Beam) unifies batch and streaming in one model with exactly-once processing."] },
+          { name: "ETL & data pipelines", note: "Move and transform data on a schedule",
+            az: ["Data Factory", "~$1 per 1,000 activity runs", "Usage-based", "Enterprise estates", "$50,000+ est.", "100+ connectors including an on-prem integration runtime; the enterprise ETL default on Azure."],
+            aws: ["Glue", "Light use (2 DPU, 1 hr/day)", "~$26.40 est.", "100 DPU continuous", "$32,120+", "One data catalog shared by Athena, EMR and Redshift, so the ETL and the query engines agree on what the data is."],
+            gcp: ["Data Fusion / Cloud Composer", "Data Fusion Basic ~$25; Composer small env", "~$25–450", "Composer estates; Data Fusion Enterprise ~$1,300+", "$5,000+ est.", "Composer is managed Airflow on GKE Autopilot; Data Fusion compiles drag-and-drop pipelines to Dataflow or Spark."] },
+          { name: "Log & telemetry analytics", note: "Billions of log lines, ad-hoc questions",
+            az: ["Azure Data Explorer (Kusto)", "Dev tier", "~$100 est.", "Large clusters", "$100,000+ est.", "KQL over streaming-ingested data is the fastest ad-hoc log analytics experience here; it also powers Azure Monitor under the hood."],
+            aws: ["OpenSearch Service", "t3.small.search", "~$26.28", "Clusters; Serverless floor ~$350–700", "$10,000+ est.", "Managed OpenSearch with k-NN vector search and UltraWarm tiers; also the search engine in the AI section below."],
+            gcp: ["(BigQuery / Log Analytics)", "Log Analytics on Cloud Logging", "Usage-based", "Estate scale", "$100,000+ est.", "Logs are queryable with full SQL via the BigQuery engine, so log analytics inherits warehouse scale.", "none"] },
+          { name: "Business intelligence", note: "Dashboards and semantic models",
+            az: ["Power BI (inside Fabric)", "Covered by Fabric capacity from F2", "~$263", "F2048 capacity", "~$269,000 est.", "Power BI is the most widely deployed BI tool on Earth, and Fabric makes its capacity the same meter as the warehouse."],
+            aws: ["Amazon Quick (formerly QuickSight)", "Reader $3/user-mo; Author $9–12", "$3/user", "Author Pro $40/user; 1,000 authors", "~$24,000 est.", "Per-reader pricing undercuts per-seat BI at scale; renamed from QuickSight as it absorbed the Amazon Q business features."],
+            gcp: ["Looker / Looker Studio", "Looker Studio free; Pro $9/user/project", "$0–9", "Looker Standard $5,000/mo list; Enterprise Plus consumption", "$15,000+", "Looker's LookML defines metrics once in a semantic layer and reuses them everywhere; Looker Studio's free tier is genuinely full-featured."] },
+          { name: "Data governance", note: "Catalogue, lineage and policy across estates",
+            az: ["Microsoft Purview", "From", "~$100 est.", "Enterprise estates", "$50,000+ est.", "Governs Azure, on-prem and SaaS data from one plane; the compliance team's product."],
+            aws: ["Lake Formation", "Permissions layer over S3", "$0", "Free at any scale", "$0", "Column, row, cell and tag-based sharing across accounts, charged at nothing."],
+            gcp: ["Dataplex", "Per asset-month", "~$0.07/asset", "Enterprise estates", "$50,000+ est.", "Governs BigQuery, Cloud Storage and third-party lakes from one plane, with automated data-quality checks."] }
+        ],
+        verdict: "<b>The honest summary:</b> BigQuery is the single most defensible 'best in category' pick in this entire document. Fabric is the best bundle if your organisation already lives in Microsoft 365 and Power BI. AWS gives you the most parts and the most control, and charges you in assembly time."
+      },
+      {
+        id: "streaming", title: "Streaming & Event Processing",
+        what: "Data in motion: event streams from apps, sensors and clickstreams, processed as they arrive rather than in overnight batches. Every cloud has a Kafka story and a native story; the native ones differ in how much partitioning and shard arithmetic they make you do.",
+        rows: [
+          { name: "Event streaming (native)", note: "Ingest millions of events per second",
+            az: ["Event Hubs", "Basic ~$11/TU-month + $0.028/M events", "~$11", "Dedicated ~$5,000/CU-month", "$100,000+ est.", "Ships with a Kafka endpoint included, and Capture auto-archives streams into the data lake with no code."],
+            aws: ["Kinesis Data Streams", "Per shard ~$10.95 + PUT units", "~$10.95", "1,000 shards", "$10,950+", "Native consumers in Lambda, Flink and Firehose, and retention out to 365 days."],
+            gcp: ["Pub/Sub", "First 10 GiB free; then $40/TiB published + $40/TiB per delivery", "Usage-based", "Estate scale", "$100,000+ est.", "No partitions or shards to plan at all, and export subscriptions land data in BigQuery or Bigtable with zero pipeline code."] },
+          { name: "Managed Kafka", note: "The open-source standard, hosted",
+            az: ["(Event Hubs Kafka endpoint / HDInsight Kafka)", "Event Hubs TU pricing applies", "~$11+", "Dedicated Event Hubs", "$100,000+ est.", "Azure's answer is protocol compatibility on Event Hubs rather than a separately named Kafka fleet.", "none"],
+            aws: ["MSK", "kafka.m5.large broker (~$460 for 3)", "~$153.30/broker", "3× m5.24xlarge", "~$22,000+ est.", "Stock open-source Kafka with Express and Serverless tiers at both ends of the operational spectrum."],
+            gcp: ["Managed Service for Apache Kafka", "Small cluster", "~$500 est.", "Large clusters", "$50,000+ est.", "The Kafka API with Google operations behind it; roughly half Pub/Sub's cost at steady load, for teams already committed to Kafka."] },
+          { name: "Stream processing", note: "Compute over data while it moves",
+            az: ["Stream Analytics", "Per streaming unit", "~$80 est.", "Large jobs", "$20,000+ est.", "Streaming queries written in plain SQL, and the same job can be deployed out to IoT Edge devices."],
+            aws: ["Managed Service for Apache Flink", "2 KPU", "~$160.60", "64 KPU", "$5,200+ est.", "Fully managed Flink wired directly into Kinesis and MSK; the most powerful engine of the three."],
+            gcp: ["Dataflow", "Light streaming use", "~$40 est.", "Streaming fleets", "$100,000+ est.", "Beam pipelines run batch and streaming through one model with exactly-once semantics; see Analytics."] },
+          { name: "Streaming delivery to storage", note: "Land streams in lakes and warehouses, no code",
+            az: ["Event Hubs Capture", "Included pattern via Capture to ADLS", "Usage-based", "—", "—", "Capture is a checkbox on the stream rather than a separate service.", "none"],
+            aws: ["Data Firehose", "Per TB delivered (1 TB ≈ $29.70)", "$29.70/TB", "500 TB", "$14,500+", "Zero-code delivery with in-stream conversion to Parquet and Iceberg; the simplest ingestion pipe AWS sells."],
+            gcp: ["(Pub/Sub export subscriptions / Datastream)", "Pub/Sub delivery rates apply", "Usage-based", "—", "—", "Export subscriptions and Datastream CDC (~$0.50/GB) cover the pattern without a distinct delivery SKU.", "none"] }
+        ],
+        verdict: "<b>The honest summary:</b> Pub/Sub is the least operational work per event. Event Hubs is the pragmatic pick when Kafka compatibility and automatic lake archival both matter. AWS offers the most complete streaming toolkit, and correspondingly the most pieces to wire together."
+      },
+      {
+        id: "integration", title: "Integration, Messaging & APIs",
+        what: "The connective tissue between applications: queues that decouple producers from consumers, pub/sub fan-out, workflow engines that coordinate steps across services, and API gateways that publish and protect interfaces. Prices here are per million operations, so the low end is effectively free and the top end is a rounding error next to compute, until it very suddenly is not.",
+        rows: [
+          { name: "Message queues", note: "Decouple services; absorb bursts",
+            az: ["Service Bus", "Basic $0.05/M operations", "Usage-based", "Premium ~$677/MU-month × 16", "~$10,832", "The enterprise broker: JMS 2.0 and AMQP, ordering, sessions and duplicate detection. Logic Apps (from ~$0.025 per 1,000 actions) is the iPaaS layer above it."],
+            aws: ["SQS", "First 1M requests free; Standard $0.40/M", "$0 entry", "FIFO $0.50/M; 1B requests", "$400+ est.", "Effectively unlimited throughput with no capacity to provision, ever. The queue all other queues are compared to."],
+            gcp: ["Cloud Tasks", "$0.40/M operations", "Usage-based", "Estate scale", "$10,000+ est.", "A task queue with per-task HTTP targeting plus rate and de-duplication controls; Google's queue is task-shaped rather than message-shaped."] },
+          { name: "Pub/sub & event buses", note: "One event, many subscribers",
+            az: ["Event Grid", "$0.60/M operations", "Usage-based", "Estate scale", "$10,000+ est.", "Native events from 100+ Azure services with no polling anywhere."],
+            aws: ["SNS / EventBridge", "SNS 1M publishes free; EventBridge custom events $1/M (AWS events on the default bus free)", "$0 entry", "1B events", "$1,000+ est.", "A schema registry and 100+ first-party event sources built in; EventBridge is the connective tissue of the whole AWS estate."],
+            gcp: ["Eventarc", "Many Google-source events $0; custom $0.30/M", "Usage-based", "Estate scale", "$10,000+ est.", "Can fire triggers from audit-log events, which turns 'someone changed a firewall rule' into a first-class event with no polling."] },
+          { name: "Workflow orchestration", note: "State machines across services and time",
+            az: ["Durable Functions / Logic Apps", "Logic Apps ~$0.025 per 1,000 actions", "Usage-based", "Standard plans", "$20,000+ est.", "Logic Apps brings 1,000+ connectors including SAP, mainframe and EDI; the deepest iPaaS bench of the three."],
+            aws: ["Step Functions", "First 4,000 transitions free; Standard $0.025 per 1,000", "$0 entry", "10M transitions", "$250+ est.", "Visual state machines with retries, waits and human-approval steps built into the language."],
+            gcp: ["Workflows", "First 5,000 steps free; $0.01 per 1,000 steps", "Usage-based", "Estate scale", "$10,000+ est.", "YAML-defined workflows with sub-second step latency; the cheapest per-step price of the three."] },
+          { name: "API management & gateways", note: "Publish, secure, meter and version APIs",
+            az: ["API Management", "Consumption ~$3.50/M calls; Developer tier", "~$48 est.", "Premium multi-region ~$2,800/unit", "$30,000+ est.", "Full lifecycle management with a developer portal; the enterprise-governance end of the market."],
+            aws: ["API Gateway", "HTTP APIs $1/M calls; REST APIs $3.50/M", "$1/M", "1B REST calls", "$3,500+ est.", "A deliberate two-tier choice: cheap HTTP APIs for most things, full-feature REST APIs when you need them. AppSync (GraphQL at $4/M queries) sits alongside."],
+            gcp: ["Apigee / API Gateway", "API Gateway $3/M calls; Apigee pay-as-you-go evaluation", "~$20 est.", "Apigee Enterprise, commonly", "$100,000+/yr est.", "Apigee is the enterprise API-management benchmark (analytics, monetisation, hybrid runtime); the plain Gateway covers the simple end."] },
+          { name: "Managed brokers (AMQP/JMS/MQTT)", note: "Lift-and-shift broker workloads unchanged",
+            az: ["(Service Bus covers AMQP/JMS)", "Service Bus rates apply", "Usage-based", "—", "—", "Azure folds broker duties into Service Bus rather than running open-source brokers for you.", "none"],
+            aws: ["Amazon MQ", "mq.t3.micro broker", "~$20 est.", "HA pairs and larger instances", "$3,000+ est.", "Managed ActiveMQ and RabbitMQ so JMS/AMQP/MQTT estates move without re-platforming."],
+            gcp: ["(Partner brokers on GKE)", "—", "—", "—", "—", "No first-party managed broker; Pub/Sub is the intended destination.", "gap"] },
+          { name: "Real-time messaging for apps", note: "WebSockets and live updates at scale",
+            az: ["Web PubSub", "Free tier; Standard", "~$49 est.", "Multi-unit estates", "Scales with units", "A managed real-time messaging service with the Azure identity model attached."],
+            aws: ["(API Gateway WebSockets / AppSync)", "Per connection-minute + messages", "Usage-based", "—", "—", "Real-time is assembled from API Gateway WebSockets or AppSync subscriptions rather than one named product.", "none"],
+            gcp: ["(Firestore listeners / Firebase)", "Firestore usage rates apply", "Usage-based", "—", "—", "Realtime sync is a property of Firestore and Firebase Realtime Database rather than a messaging SKU.", "none"] },
+          { name: "Managed cron", note: "Run things on a schedule",
+            az: ["(Logic Apps / Functions timers)", "Usage rates apply", "Usage-based", "—", "—", "Scheduling lives inside Logic Apps and Functions rather than a standalone product.", "none"],
+            aws: ["(EventBridge Scheduler)", "Priced within EventBridge", "Usage-based", "—", "—", "EventBridge absorbed scheduling; millions of schedules with flexible time windows.", "none"],
+            gcp: ["Cloud Scheduler", "$0.10/job-month (3 jobs free)", "$0.10", "Large job fleets", "$1,000+ est.", "The cheapest managed cron of the three, and the only one sold as its own tiny product."] }
+        ],
+        verdict: "<b>The honest summary:</b> SQS and EventBridge are why AWS architectures feel event-driven by default. Azure's integration bench is the deepest for enterprise systems (SAP, EDI, mainframes) because that is Microsoft's installed base. Google's pieces are smaller, cheaper per operation, and shaped around HTTP and audit logs."
+      },
+      {
+        id: "ai-llm", title: "AI: LLM Platforms & Model APIs",
+        what: "Rent frontier language models by the token, or provision guaranteed throughput for them. All three clouds now aggregate many vendors' models behind one API and one bill; they differ in whose models anchor the catalogue (OpenAI at Microsoft, Anthropic and its own Nova at Amazon, Gemini at Google) and in how much surrounding platform (agents, evaluation, guardrails) is included.",
+        rows: [
+          { name: "Multi-model LLM platform", note: "One API, many model vendors, enterprise controls",
+            az: ["Azure OpenAI (in AI Foundry)", "GPT-4.1 ~$2 per 1M input tokens; small apps", "~$10", "Provisioned Throughput estates", "$1,000,000+ est.", "OpenAI's models with Azure compliance, private networking and content filters; AI Foundry wraps them in a 1,800+ model catalogue under one governance plane."],
+            aws: ["Amazon Bedrock", "Nova Micro $0.035 in / $0.14 out per 1M tokens", "~$0.18 per 1M+1M", "Claude Opus $5/$25 per 1M; Provisioned Throughput ~$49.50/hr/unit", "Scales with usage", "The broadest multi-vendor choice in one API (Claude, Nova, Llama, Mistral, OpenAI), with guardrails and knowledge bases attached."],
+            gcp: ["Vertex AI + Gemini API", "Gemini 3 Flash $0.50 in / $3.00 out per 1M; Flash-Lite $0.25/$1.50", "Usage-based", "Gemini 3.1 Pro $2/$12 per 1M (to 200k context; $4/$18 above)", "$1M+ est.", "A 1M-token context window is standard, models natively understand video and audio, and AI Studio is the fastest prompt-to-API-key path of any frontier lab. Vertex hosts 200+ models including Claude and Llama."] },
+          { name: "AI search / RAG retrieval", note: "Search your own documents; ground model answers",
+            az: ["AI Search", "Basic unit", "$73.73", "L2 unit $5,604 × 36 units", "~$200,000 est.", "Hybrid vector + keyword retrieval with a semantic ranker; the native RAG backbone for Azure AI apps."],
+            aws: ["Bedrock Knowledge Bases (Kendra closing)", "Knowledge Bases: pay for embeddings + vector store", "Usage-based", "Enterprise estates", "$50,000+ est.", "Kendra, the previous flagship, is closing (maintenance Jun 2026, closed to new customers Jul 2026); new builds are steered to Bedrock Knowledge Bases. OpenSearch Serverless (~$350–700 floor) is the common vector store beneath."],
+            gcp: ["Vertex AI Search / Vector Search", "Streaming index", "~$50 est.", "Billion-scale indexes", "$50,000+ est.", "Vector Search is built on ScaNN from Google Research; billion-scale approximate-nearest-neighbour is home turf for the company that indexes the web."] },
+          { name: "AI assistants for work & code", note: "Per-seat AI products riding on the platforms",
+            az: ["GitHub Copilot / Microsoft 365 Copilot", "GitHub Team $4/user-mo; Copilot seats via M365", "$4/user", "GitHub Enterprise $21/user-mo; enterprise estates", "$100,000+ est.", "Copilot's ecosystem and the fact that Azure is the first-party deploy target for the code it writes."],
+            aws: ["Amazon Quick / Kiro (successors to Amazon Q)", "Q Business Lite $3/user-mo; Q Developer Pro $19/user-mo", "$3/user", "Quick Enterprise $40/user-mo; Quick Max", "~$125/user est.", "Amazon Q Business and Developer are closing to new customers in 2026; the successors are Quick for business users and Kiro for developers."],
+            gcp: ["Gemini for Workspace / Code Assist", "Per-user add-on to Workspace / GCP", "Per-user est.", "Enterprise estates", "$100,000+ est.", "Gemini is woven through Workspace and the Google Cloud console itself, not just sold as an API."] }
+        ],
+        verdict: "<b>The honest summary:</b> choose by model first, cloud second. If the model is OpenAI's, Azure is its most enterprise-ready home. If you want model choice itself, Bedrock's catalogue is the widest. If the workload is long-context or multimodal (video in, answer out), Gemini's architecture is doing something the others are still bolting on."
+      },
+      {
+        id: "ai-ml", title: "AI: ML Platforms, Training & Silicon",
+        what: "The machinery for training and serving your own models: managed notebooks, training clusters, model registries, endpoints, and the accelerators underneath. This is where the clouds' hardware strategies diverge hardest: AWS builds its own training chips, Google builds TPUs, and Microsoft rents the largest NVIDIA fleets and resells OpenAI's research stack.",
+        rows: [
+          { name: "End-to-end ML platform", note: "Notebooks to production endpoints",
+            az: ["Azure Machine Learning", "Small GPU jobs", "~$50 est.", "Enterprise estates", "$500,000+ est.", "Managed endpoints with responsible-AI tooling (fairness, explainability) and Spark/Ray built into the same workspace."],
+            aws: ["SageMaker", "Notebook instance ml.t3.medium", "~$36.50", "p4d.24xlarge ~$27,500+; HyperPod clusters", "Higher", "The most complete MLOps surface of the three, and the only one backed by a full custom-silicon stack (below)."],
+            gcp: ["Vertex AI (custom ML)", "Custom training jobs", "~$20/job est.", "Dedicated endpoints + Provisioned Throughput", "$1M+ est.", "One platform spans Gemini APIs, third-party models, AutoML and fully custom training, with TPUs a first-class citizen."] },
+          { name: "GPU instances", note: "NVIDIA accelerators by the hour",
+            az: ["GPU VM series (NC/ND/NV)", "NC-series entry", "$100s est.", "ND H100/H200 clusters", "$1,000,000+ est.", "InfiniBand-connected H100/H200 clusters at the largest scales Microsoft sells; the capacity behind Azure OpenAI."],
+            aws: ["EC2 GPU (P5/G6 etc.)", "g4dn.xlarge class", "~$380 est.", "p5.48xlarge (8× H100)", "$40,179", "The deepest GPU catalogue, from a single T4 to UltraClusters, with Capacity Blocks for reserving training windows."],
+            gcp: ["Cloud GPUs", "T4 ~$256; L4", "~$511", "A3 Mega, 8× H100", "~$24,800", "GPUs co-located with TPUs inside GKE, with GPUDirect fabrics; strong for mixed fleets."] },
+          { name: "Custom AI silicon", note: "Non-NVIDIA accelerators, cloud-designed",
+            az: ["Azure Maia (internal)", "Not sold as a customer SKU", "—", "—", "—", "Microsoft's Maia accelerators run its own workloads; customers rent NVIDIA. An honest gap in the catalogue.", "gap"],
+            aws: ["Trainium / Inferentia", "trn1 / inf2 instances, priced below GPU equivalents", "Instance rates", "UltraServer clusters", "$100,000+ est.", "AWS designs its own training (Trainium) and inference (Inferentia) chips and prices them to undercut GPUs on its own platform."],
+            gcp: ["Cloud TPU", "v5e, per chip-hour $1.20", "$876/chip-mo", "v5p pods", "$3M+ est.", "The only first-party TPU pods anywhere; for JAX/TensorFlow transformer training, often the best dollars-per-FLOP of any row in this document."] },
+          { name: "No-code / AutoML", note: "Models without writing model code",
+            az: ["(AML automated ML / AI Foundry)", "Within AML compute", "Usage-based", "—", "—", "AutoML lives inside Azure Machine Learning rather than as its own brand.", "none"],
+            aws: ["SageMaker Canvas", "Per-session + model charges", "Usage-based", "—", "—", "Canvas is also AWS's suggested landing spot for Forecast users after that service closed to new customers (Jul 2024)."],
+            gcp: ["Vertex AI AutoML", "Training, per hour", "~$20/hr est.", "Enterprise estates", "$50,000+ est.", "AutoML was invented at Google; its tabular and image no-code models remain the strongest of the three."] }
+        ],
+        verdict: "<b>The honest summary:</b> SageMaker is the most complete professional toolkit. Vertex AI is the most unified, and TPUs give Google a cost weapon for transformer training that the others answer only with NVIDIA supply. Azure's ML story is inseparable from OpenAI's: less about training your own frontier model, more about standing closest to someone else's."
+      },
+      {
+        id: "ai-services", title: "AI: Vision, Speech, Language & Documents",
+        what: "Pre-trained AI sold by the API call: see images, hear speech, read documents, translate text, moderate content. No training required; you pay per thousand images, per audio minute, per page. Quality differences are real but narrow; the deciding factors are usually one standout capability per cloud and how the meter runs.",
+        rows: [
+          { name: "Image & video understanding", note: "Labels, faces, OCR, moderation in images",
+            az: ["AI Vision", "Per 1,000 transactions", "~$1 est.", "Enterprise volume", "$50,000+ est.", "Florence-model captioning and tagging; the same stack feeds Video Indexer (see Media)."],
+            aws: ["Rekognition", "First 1M images at $1.00 per 1,000", "$1/1k", "100M-image tiers; stored video $0.10/min", "Tiered", "The most mature face, liveness and moderation tooling, wired straight into Kinesis Video Streams."],
+            gcp: ["Vision AI", "Per 1,000 units (first 1,000 free)", "$1.50", "Enterprise volume", "$10,000+ est.", "A 10,000+ label taxonomy and the best image-OCR heritage of the three; it is Google's index-the-world technology, productised."] },
+          { name: "Speech-to-text & text-to-speech", note: "Transcription and synthetic voices",
+            az: ["AI Speech", "STT ~$1 per audio hour", "Usage-based", "Enterprise volume", "$50,000+ est.", "Custom neural voices and real-time diarisation are the standouts."],
+            aws: ["Transcribe / Polly", "Transcribe $0.024/min (~$1.44/hr), volume tier $0.0078/min; Polly from $4 per 1M chars", "Usage-based", "Polly Long-Form $100 per 1M chars; 1B chars", "$100,000+ est.", "Call Analytics and Medical transcription variants, plus three Polly voice tiers (Standard, Neural, Generative/Long-Form) in one API."],
+            gcp: ["Speech-to-Text / Text-to-Speech", "STT V2 batch $0.003/min; standard $0.016/min; TTS from $4 per 1M chars (4M free)", "Usage-based", "Chirp 3 streaming estates", "$100,000+ est.", "The cheapest batch transcription of the three by a wide margin, the Chirp universal speech model, and the widest language coverage in TTS."] },
+          { name: "Language understanding", note: "Sentiment, entities, PII, classification",
+            az: ["AI Language", "Per 1,000 records", "~$1 est.", "Enterprise volume", "$30,000+ est.", "Prebuilt PII detection and redaction is the feature enterprises actually buy."],
+            aws: ["Comprehend", "Per 10k short documents", "~$3 est.", "50M+ units, tiered", "$2,500+ est.", "Built-in PII redaction and custom classifiers with no training infrastructure to run."],
+            gcp: ["Natural Language API", "Per 1,000 units (5k free)", "~$1 est.", "Enterprise volume", "$50,000+ est.", "Content classification across 700+ categories, inherited from Search's understanding of the web."] },
+          { name: "Translation", note: "Text between languages, at scale",
+            az: ["AI Translator", "Per million characters", "~$10", "Enterprise volume", "$30,000+ est.", "100+ languages with custom training for domain terminology."],
+            aws: ["Translate", "Per million characters", "$15", "1B characters", "$15,000+", "A flat per-character price with Active Custom Translation; the simplest meter of the three."],
+            gcp: ["Translation API", "Per million characters", "~$20 est.", "Enterprise volume", "$100,000+ est.", "The largest language-pair coverage, now with LLM-adaptive translation that uses Gemini to match tone and context."] },
+          { name: "Document intelligence", note: "Invoices, receipts, IDs and forms to structured data",
+            az: ["Document Intelligence", "Per 1,000 pages", "~$10 est.", "Enterprise volume", "$50,000+ est.", "The best prebuilt invoice, receipt and ID models of the three; this is a genuine category lead."],
+            aws: ["Textract", "Detect text $1.50 per 1,000 pages; forms $0.05/page", "$1.50/1k", "1M form pages", "$50,000+", "Purpose-built APIs per document type: forms, tables, expenses, IDs and lending documents."],
+            gcp: ["Document AI", "OCR $1.50 per 1,000 pages; Form Parser $30 per 1,000", "$1.50/1k", "Enterprise volume", "$100,000+ est.", "The largest library of pre-trained processors, increasingly Gemini-powered."] },
+          { name: "Chatbots & contact centres", note: "Conversational agents for customers",
+            az: ["Bot Service", "Free tier; ~$0.50 per 1,000 messages", "Usage-based", "Omnichannel estates", "$10,000+ est.", "Distribution into Teams and Microsoft's omnichannel contact-centre stack is the edge."],
+            aws: ["Lex V2 (+ Connect)", "Text $0.00075/request; ~$7.50 per 10k", "Usage-based", "10M speech requests", "$40,000+", "Alexa's own recognition technology, natively wired into Amazon Connect, the cloud contact centre with the largest deployment base."],
+            gcp: ["Contact Center AI / Dialogflow CX", "Per session", "~$0.07 est.", "Enterprise estates", "$100,000+ est.", "Dialogflow CX's state-machine design suits complex flows, and Gemini summarisation is built into the agent-assist story."] },
+          { name: "Content safety & moderation", note: "Screen text and images for harm categories",
+            az: ["AI Content Safety", "Per 1,000 records", "~$0.75 est.", "Volume estates", "Scales with volume", "The same filters that guard Azure OpenAI, sold standalone; the most productised safety API of the three."],
+            aws: ["(Rekognition moderation / Bedrock Guardrails)", "Within Rekognition and Bedrock pricing", "Usage-based", "—", "—", "Moderation is a feature of Rekognition and Bedrock Guardrails rather than a standalone service.", "none"],
+            gcp: ["(Perspective API / Vertex safety filters)", "Perspective API free for research use", "$0", "—", "—", "Google's moderation surfaces as the free Perspective API and built-in Gemini safety filters, not a metered enterprise SKU.", "none"] },
+          { name: "Recommendations & forecasting", note: "Personalisation and demand prediction",
+            az: ["Azure Personalizer — RETIRED", "Was usage-based per reward call", "—", "—", "—", "Microsoft retired Personalizer as it consolidated on LLM-based patterns; treat this row as a gap in the current catalogue.", "retired"],
+            aws: ["Personalize (Forecast closed)", "Minimum campaign", "~$389 est.", "50M recommendation requests", "$7,500+", "Personalize survives, built on Amazon.com's own recommendation recipes. Forecast closed to new customers in Jul 2024; new forecasting goes through SageMaker Canvas."],
+            gcp: ["Recommendations AI", "Usage-based", "Usage-based est.", "Enterprise estates", "$50,000+ est.", "Built on the research behind Google Shopping and YouTube recommendations; the strongest pedigree in the row."] }
+        ],
+        verdict: "<b>The honest summary:</b> these APIs are commodities with three exceptions worth paying attention to: Azure's document models, Google's speech pricing and language breadth, and AWS's contact-centre integration via Connect. Everything else should be chosen by which cloud your data already sits in, because per-call prices differ by less than the egress bill for moving the data."
+      },
+      {
+        id: "media", title: "Media: Transcoding, Live & Streaming Video",
+        what: "The broadcast pipeline as cloud services: encode uploaded video into every format players need, run live channels, package streams, insert ads, and analyse the result. This category has the starkest strategic split of all: AWS bought Elemental and owns the deepest stack, Google sells the pieces of YouTube's pipeline individually, and Microsoft exited first-party media encoding entirely in 2024.",
+        rows: [
+          { name: "Video transcoding (VOD)", note: "Convert uploads into adaptive streaming formats",
+            az: ["Media Services — RETIRED Jun 2024", "Partner-led encoding (MediaKind, Bitmovin et al.)", "Partner pricing", "—", "—", "Microsoft retired Azure Media Services and routes encoding to partners. PlayReady, Microsoft's own DRM, still licences widely.", "retired"],
+            aws: ["MediaConvert", "Basic SD AVC $0.0075/min (~$7.50 per 1,000 min)", "$0.0075/min", "Pro HD HEVC/AV1 ~$0.084–0.12/min; 100k min", "$8,400+", "The deepest broadcast feature set of any cloud transcoder: Pro tier, QVBR quality tuning, AV1."],
+            gcp: ["Transcoder API", "Audio $0.005/min; SD $0.015/min", "$0.015/min", "UHD $0.060/min; 4-rendition ladder ~$0.135 per input-min", "$50,000+ est.", "The simplest price sheet in the industry: three resolution buckets, no feature-tier maze."] },
+          { name: "Live streaming channels", note: "Broadcast live events and 24/7 channels",
+            az: ["(Partner-led live)", "MediaKind / Harmonic on Azure", "Partner pricing", "—", "—", "An honest gap: Azure exited first-party live encoding along with Media Services.", "gap"],
+            aws: ["MediaLive + MediaPackage", "SD single-pipeline ~$1.60–2.20/hr", "~$1,168–1,606/mo", "4K HEVC dual-pipeline 24/7 channel", "~$23,000+/mo", "The full Elemental broadcast pipeline: live encoding plus just-in-time packaging (HLS/DASH/CMAF) coupled to CloudFront. No rival depth."],
+            gcp: ["Live Stream API", "Per channel-minute", "~$0.03–0.06/min est.", "24/7 multi-channel estates", "$10,000+ est.", "A fully managed live pipeline riding Google's backbone, priced per minute rather than per provisioned channel."] },
+          { name: "Interactive live streaming", note: "Low-latency streams with chat and participation",
+            az: ["(Communication Services + partner players)", "Assembled from parts", "Usage-based", "—", "—", "No turnkey interactive-streaming product; the pieces exist, the package does not.", "gap"],
+            aws: ["IVS (Interactive Video Service)", "Basic input $0.20/hr (~$146/mo) + SD output $0.036 per viewer-hour", "$0.20/hr", "Standard input $2/hr + FHD output $0.144 per viewer-hour; 100k viewer-hours", "$14,400+", "Twitch's technology sold as an API: turnkey player, chat and WebRTC stages. No rival equivalent in this row."],
+            gcp: ["(Live Stream API + WebRTC partners)", "Assembled from parts", "Usage-based", "—", "—", "Google covers broadcast live well and interactive live by assembly.", "none"] },
+          { name: "Ad insertion (SSAI) & FAST channels", note: "Stitch ads into streams; assemble linear channels",
+            az: ["(Partner-led)", "Partner SSAI products", "Partner pricing", "—", "—", "Another media gap left by the Media Services retirement.", "gap"],
+            aws: ["MediaTailor", "VOD insertion $0.25 per 1,000 (~$2.50 per 10k)", "$0.25/1k", "Live $0.50 per 1,000 + Channel Assembly ~$256/mo/channel; 10M insertions", "$5,000+", "Mature server-side ad insertion plus FAST channel assembly, with Amazon Ads demand attached."],
+            gcp: ["Video Stitcher API", "Per session / ad", "Usage-based", "Broadcast SSAI estates", "$50,000+ est.", "SSAI integrated with Google Ad Manager, which is where much of the industry's ad demand already lives."] },
+          { name: "Video analysis", note: "AI over video: faces, topics, OCR, sentiment",
+            az: ["Video Indexer", "Per minute analysed", "~$0.035/min est.", "Archive-scale estates", "$50,000+ est.", "The deepest single-pass video AI here: faces, topics, OCR, brands and sentiment in one job. It survived the Media Services retirement because it was always an AI product wearing a media hat."],
+            aws: ["Rekognition Video", "Stored video analysis", "$0.10/min", "Archive-scale estates", "Tiered", "Strong on faces, labels and moderation; pairs with Kinesis Video Streams ($8.70 per TB ingested) for live camera feeds, a combination with no rival equivalent."],
+            gcp: ["Video Intelligence API", "Label detection (first 1,000 min free per feature)", "$0.10/min", "Archive-scale estates", "$50,000+ est.", "Per-feature pricing lets you buy only the detectors you need; shot-change and logo detection are standouts."] },
+          { name: "Communications (voice, SMS, chat)", note: "Telephony and messaging APIs for apps",
+            az: ["Communication Services", "PSTN ~$0.013/min; SMS ~$0.0075/msg", "Usage-based", "Enterprise estates", "$100,000+ est.", "Literally the platform Teams runs on, including direct routing into Teams Phone; no rival can sell you its own meeting stack's plumbing."],
+            aws: ["Connect / Pinpoint / Chime SDK", "Per-minute and per-message rates", "Usage-based", "Enterprise estates", "$100,000+ est.", "Amazon Connect is the heavyweight: a full cloud contact centre, not just telephony APIs."],
+            gcp: ["(Partner-led: Twilio et al. on GCP)", "—", "—", "—", "—", "Google has no first-party CPaaS; communications is a partner category on GCP.", "gap"] },
+          { name: "Content creation studios", note: "Cloud workstations and render pipelines for media",
+            az: ["(Azure HPC + partner studios)", "Assembled from GPU VMs + Batch", "Usage-based", "—", "—", "Rendering assembles from Batch and GPU VMs; no packaged studio product.", "none"],
+            aws: ["Nimble Studio — END OF LIFE Oct 2024", "Was ~$11,000/mo for a 25-user studio", "—", "—", "—", "Was the only hyperscaler-native VFX studio; AWS ended it and the category went partner-led there too.", "retired"],
+            gcp: ["(Zync — retired; partner render on GCP)", "Assembled from GPU VMs + Batch", "Usage-based", "—", "—", "Google's own render service was retired years ago; studios assemble from Compute Engine and OpenCue.", "none"] }
+        ],
+        verdict: "<b>The honest summary:</b> if media is your business, AWS is the only cloud still fully in the business; the Elemental stack has no peer. Google sells excellent individual parts (and the best delivery network) but expects you to assemble the pipeline. Azure's 2024 exit is the single biggest catalogue retreat any of the three has made, and any comparison that hides it is not being straight with you."
+      },
+      {
+        id: "xr", title: "XR, Spatial Computing & 3D Streaming",
+        what: "Cloud services for augmented and virtual reality: anchoring virtual objects to real places, rendering heavy 3D in the cloud and streaming it to light headsets. This is the section the request insisted on, and it is a graveyard. Between 2023 and 2025 all three hyperscalers retired their managed XR services. What survives is on-device platforms (ARCore, Android XR) and do-it-yourself rendering on GPU VMs.",
+        rows: [
+          { name: "Spatial anchors", note: "Pin shared AR content to real-world locations",
+            az: ["Spatial Anchors — RETIRED Nov 20, 2024", "Was usage-based per anchor operation", "—", "—", "—", "Was genuinely unique: cross-platform (HoloLens, iOS, Android) persistent anchors. Retired with no named successor.", "retired"],
+            aws: ["Sumerian — DISCONTINUED Mar 2023", "Was usage-based scene hosting", "—", "—", "—", "Amazon's AR/VR scene builder was the first of the three to go; the migration path pointed at Babylon.js on Amplify.", "retired"],
+            gcp: ["ARCore Geospatial API", "ARCore free; Geospatial billed via Maps Platform usage", "Usage-based est.", "Location-scale estates", "$10,000+ est.", "The survivor: anchors AR content to the real world using Street View-derived visual positioning. No rival equivalent, because it is built on Google's map of everything."] },
+          { name: "Cloud 3D rendering to headsets", note: "Render in the cloud, stream pixels to the device",
+            az: ["Remote Rendering — RETIRED Sep 30, 2025", "Was per-session rendering capacity", "—", "—", "—", "Was the only hyperscale cloud-render streaming service for HoloLens-class devices. Retired 2025.", "retired"],
+            aws: ["(DIY: GPU EC2 + open-source streaming)", "GPU instance hours", "$1,000+ est.", "Dedicated render fleets", "Scales with fleet", "No managed product; the practical AWS answer is GPU EC2 with Babylon.js/Three.js front ends, typically under $25/mo at hobby scale for the web parts."],
+            gcp: ["Immersive Stream for XR — DISCONTINUED ~2024", "Last archived price: $2.50 per T4 capacity-unit-hour (~$1,825/mo always-on)", "—", "—", "—", "Google withdrew it as its XR bet moved to Android XR on headsets plus Gemini, not cloud rendering.", "retired"] },
+          { name: "Object anchors & digital content twins", note: "Recognise and align to physical objects",
+            az: ["Object Anchors — RETIRED with Mixed Reality services", "Was per-conversion pricing", "—", "—", "—", "Aligned CAD models to physical objects for HoloLens guidance; retired alongside the rest of the Mixed Reality line.", "retired"],
+            aws: ["Lookout for Vision — DISCONTINUED Oct 2025", "Was per-image inference", "—", "—", "—", "Industrial visual inspection rather than XR proper; AWS steers users to custom SageMaker models.", "retired"],
+            gcp: ["(Vertex AI Vision pattern)", "Vision AI rates apply", "$1.50/1k", "—", "—", "Object recognition lives in the general vision APIs; no dedicated anchors product.", "none"] }
+        ],
+        callout: "<b>The whole category is a graveyard, and that is the finding.</b> In 2021 all three clouds sold managed XR services. By the end of 2025 every one of them had been retired, discontinued or withdrawn. The industry's XR centre of gravity moved to devices (Quest, Vision Pro, Android XR) and game engines, and the hyperscalers' role shrank back to renting GPU VMs and object storage to whoever builds on top.",
+        verdict: "<b>The honest summary:</b> the only managed spatial service left standing in this entire section is Google's ARCore Geospatial API, and it survives precisely because it is a Maps product, not an XR product. Budget accordingly: XR in the cloud today means your own rendering pipeline on rented GPUs."
+      },
+      {
+        id: "iot-twins", title: "IoT & Digital Twins",
+        what: "Connect physical things (sensors, machines, vehicles, buildings) to the cloud, keep a live digital model of each one, and act on the data. Azure invested deepest here, AWS built the widest industrial bench, and Google retired its device-management service in 2023 and left the category to partners, the boldest exit in this document after Azure's media retreat.",
+        rows: [
+          { name: "Digital twin platform", note: "Live graph models of buildings, plants, cities",
+            az: ["Azure Digital Twins", "~$1 per 1M operations + $2.50 per unit-month", "Usage-based est.", "City/plant-scale estates", "$50,000+ est.", "Built on DTDL, an open modelling standard, with a 3D Scenes Studio visual layer. The most complete twin platform of the three."],
+            aws: ["IoT TwinMaker", "~100 entities + 1M data calls", "~$6.50 est.", "10,000+ entities, 100M+ calls", "$5,000+ est.", "Binds natively to SiteWise, Timestream and Kinesis data and renders 3D scenes in Grafana; a data-integration play rather than a graph-modelling one."],
+            gcp: ["Supply Chain Twin — DISCONTINUED; no twin platform", "DIY pattern: Pub/Sub + BigQuery + Vertex + Looker", "~$100 est.", "DIY estates", "$100,000+ est.", "A genuine gap: Google launched a supply-chain twin in 2021 and withdrew it. The analytical half of a twin is cheap on BigQuery; the live graph/state half is hand-built.", "gap"] },
+          { name: "Device management & messaging", note: "Registry, identity and telemetry for fleets",
+            az: ["IoT Hub", "Free tier $0; Basic B1 $10/unit", "$10", "Standard S3 $2,500/unit; multi-unit estates", "$250,000+ est.", "A per-device identity registry with device twins at serious scale; IoT Central (from ~$0.40/device-month at volume) wraps it into the fastest sensor-to-dashboard path of the three."],
+            aws: ["IoT Core", "Small fleet: $1 per 1M messages + $0.08 per 1M connection-minutes", "~$1–5", "Tiered to $0.70 per 1M messages beyond 5B; 10B messages", "$7,000+", "Pure per-message pricing with no provisioned unit to buy or strand; the fleet-economics winner at both tiny and enormous scale."],
+            gcp: ["Cloud IoT Core — RETIRED Aug 16, 2023", "Partner pattern: EMQX/HiveMQ on GKE + Pub/Sub", "~$50 est.", "Partner HA clusters", "$10,000+ est.", "Google exited managed device management entirely. Once data lands, Pub/Sub plus Bigtable/BigQuery remains a best-in-class back end; getting it there is now your problem or a partner's.", "retired"] },
+          { name: "Edge runtimes", note: "Run cloud code on gateways and devices, offline-tolerant",
+            az: ["IoT Edge", "Runtime free; pay for modules' backing services", "$0", "Fleet scale", "Scales with modules", "Deploys ML models and Functions as containers from one control plane. Azure Sphere (~$10/device one-time) adds a secured hardware-to-cloud stack with 10+ years of OS updates."],
+            aws: ["IoT Greengrass", "$0.16 per device-month (first 3 free for 12 months)", "$0.16/device", "10,000 devices", "$1,600", "An open-source edge runtime that runs Lambda and containers offline; FreeRTOS (free at any fleet size) covers the microcontroller end."],
+            gcp: ["(Edge TPU / Coral hardware; no IoT edge runtime)", "Hardware purchase", "Est.", "Fleet hardware", "Est.", "Google's edge story is silicon (Edge TPU/Coral for on-device inference), which survived IoT Core's retirement; fleet software is partner territory.", "none"] },
+          { name: "Industrial IoT", note: "Factories: OPC-UA, asset models, plant historians",
+            az: ["(IoT Hub + Digital Twins + partner historians)", "Assembled from IoT SKUs", "Usage-based", "—", "—", "Azure assembles industrial solutions from its general IoT bench plus a deep partner bench (AVEVA, PTC).", "none"],
+            aws: ["IoT SiteWise", "Entry deployments", "~$11 est.", "Plant examples $778–7,776/mo ingestion; Edge pack $200/gateway-month", "$7,776+", "Purpose-built industrial asset modelling with an OPC-UA gateway; the most factory-specific product in this section. IoT Analytics (~$2 per 10 GB processed) covers the pipeline side."],
+            gcp: ["(Partner-led)", "—", "—", "—", "—", "No first-party industrial IoT product; Litmus and other partners on GKE are the route.", "gap"] },
+          { name: "IoT security", note: "Audit fleets, detect compromised devices",
+            az: ["Defender for IoT", "Per-device / per-site pricing", "Usage-based est.", "Enterprise estates", "$50,000+ est.", "Agentless network monitoring for OT environments, from the CyberX acquisition; aimed at plants, not just cloud fleets."],
+            aws: ["IoT Device Defender", "Audit ~$0.11 per 100 devices", "Usage-based", "ML Detect at fleet scale", "$1,000+ est.", "Audit, ML-based anomaly detection and mitigation actions inside IoT Core itself."],
+            gcp: ["(Partner-led)", "—", "—", "—", "—", "No first-party IoT security product since IoT Core's retirement.", "gap"] }
+        ],
+        verdict: "<b>The honest summary:</b> Azure owns the twin category (DTDL is a real standard with real tooling) and the most complete device platform. AWS owns the factory floor and the cheapest fleet messaging. Google's 2023 exit means a GCP-centred IoT architecture starts with a partner decision the other two do not force on you."
+      },
+      {
+        id: "devops", title: "DevOps, CI/CD & Developer Tools",
+        what: "The machinery that turns code into running software: source control, build pipelines, deployment automation, infrastructure as code and load testing. Microsoft owns the world's default code host (GitHub) outright, which warps this whole category; AWS gives most of its pipeline tools away to sell compute; Google's are quiet, competent and increasingly steered toward GitHub anyway.",
+        rows: [
+          { name: "Source control & collaboration", note: "Where the code lives",
+            az: ["GitHub (Microsoft) / Azure DevOps", "GitHub Free; Azure DevOps free for 5 users", "$0", "GitHub Enterprise $21/user-mo; Azure DevOps ~$6/user-mo", "$10,000+ est.", "GitHub is the industry's centre of gravity and Azure is its first-party deploy target; Azure DevOps adds the tightest Entra ID integration for regulated shops."],
+            aws: ["CodeCommit", "Free tier 5 users; $1 per active user beyond", "$0", "100-user estates", "~$95+ est.", "IAM-native Git. Closed to new customers in Jul 2024, then returned to general availability in Nov 2025; a small parable about AWS's dev-tools commitment."],
+            gcp: ["Cloud Source Repositories", "Free up to 5 users", "$0", "Feature-frozen, maintenance mode", "—", "Google steers new users to GitHub or GitLab and keeps CSR alive for existing ones.", "none"] },
+          { name: "CI builds", note: "Compile, test and package on every commit",
+            az: ["GitHub Actions / Managed DevOps Pools", "Actions minutes bundled with GitHub tiers", "Usage-based", "Private pools at concurrency", "$10,000+ est.", "Managed DevOps Pools run hosted CI agents inside your own virtual network, which neither rival offers as a managed product."],
+            aws: ["CodeBuild", "general1.small $0.005/min (100 min free monthly)", "Usage-based", "general1.2xlarge $0.20/min; continuous builds", "~$146+ est.", "Per-minute billing with Lambda-compute fast starts; CodePipeline (first V1 pipeline free, then $1/pipeline) chains the Code* family together."],
+            gcp: ["Cloud Build", "120 free build-minutes daily; then $0.003/build-minute", "~$10 est.", "Private pools", "$10,000+ est.", "The most generous daily free allowance of the three, with SLSA build provenance generated automatically."] },
+          { name: "Deployment automation", note: "Ship progressively; roll back safely",
+            az: ["(GitHub Actions / Azure Pipelines + Bicep)", "Included patterns", "Usage-based", "—", "—", "Deployment is a pipeline concern on Azure rather than a named service; Bicep and ARM templates carry the infrastructure side.", "none"],
+            aws: ["CodeDeploy / CloudFormation / CDK", "CodeDeploy free in-AWS; CloudFormation free for native resources", "$0", "Third-party handler operations $0.0009/op", "$90 per 100k ops est.", "CodeDeploy, CloudFormation and the multi-language CDK are all effectively free; AWS monetises what you deploy, not the deploying."],
+            gcp: ["Cloud Deploy", "Per delivery", "~$0.15 est.", "Estate scale", "$5,000+ est.", "Managed progressive delivery (canary, rollback) aimed squarely at GKE release pipelines."] },
+          { name: "Load & chaos testing", note: "Break it on purpose before users do",
+            az: ["Load Testing / Chaos Studio", "Load ~$0.15 per virtual-user-hour; Chaos per experiment-minute", "Usage-based", "Large test programmes", "$10,000+ est.", "Chaos Studio injects service-direct faults into AKS, VMs and Cosmos DB; JMeter-native load tests report straight into Azure Monitor."],
+            aws: ["Fault Injection Service / DevOps Guru", "Per action-minute", "Usage-based", "Estate scale", "$1,000+ est.", "FIS runs controlled fault experiments against real AWS resources; the chaos category's most established product."],
+            gcp: ["(Partner / open-source on GKE)", "k6, Locust, Chaos Mesh on GKE", "Compute only", "—", "—", "No first-party load or chaos product; the ecosystem runs on GKE.", "gap"] },
+          { name: "Dev/test environments", note: "Disposable labs and sandboxes",
+            az: ["DevTest Labs / Dev Box", "Labs free as a service; VMs from", "~$4", "Fleet scale", "Scales with fleet", "Auto-shutdown policies that quietly cut dev/test spend are the beloved feature; Dev Box sells the managed developer workstation beside it."],
+            aws: ["(EC2 / CloudFormation patterns)", "Instance rates apply", "$3.80+", "—", "—", "No dedicated labs product; environments are a CloudFormation template away.", "none"],
+            gcp: ["(Compute Engine patterns)", "Instance rates apply", "$6.11+", "—", "—", "Likewise assembled rather than packaged on GCP.", "none"] }
+        ],
+        verdict: "<b>The honest summary:</b> Microsoft wins this category by ownership: GitHub plus Copilot plus Azure deployment targets is one continuous surface. AWS's tools are individually fine and mostly free, and exist to remove friction from buying AWS. Google's are the most standards-friendly (SLSA, Airflow, Beam) and the least marketed."
+      },
+      {
+        id: "observability", title: "Observability & Management",
+        what: "Seeing what your systems are doing: metrics, logs, traces, alerts and the cost bill itself. Every cloud's observability stack is priced per gigabyte ingested, which creates the industry's favourite trap: the monitoring bill for a chatty system can exceed the compute bill it watches.",
+        rows: [
+          { name: "Monitoring & APM", note: "Metrics, traces, application performance",
+            az: ["Azure Monitor + Application Insights", "Log Analytics ~$2.30/GB ingested (first 5 GB free)", "Usage-based", "Enterprise telemetry estates", "$100,000+ est.", "KQL across logs, metrics and traces in one query language; the same Kusto engine as Data Explorer."],
+            aws: ["CloudWatch + X-Ray", "Free tier (10 metrics, 5 GB logs); then $0.30/metric, logs $0.50/GB; X-Ray $5 per 1M traces", "Usage-based", "Enterprise telemetry estates", "$10,000+ est.", "Native, no-agent metrics for 200+ AWS services; nothing else sees the estate as completely."],
+            gcp: ["Cloud Monitoring / Logging / Trace", "Basic metrics free; Logging 50 GiB/project free then $0.50/GiB; Trace ~$0.20/M spans", "Usage-based", "Enterprise estates", "$100,000+ est.", "Free SLO tooling, Log Analytics running full SQL on logs, and always-on production profiling (Cloud Profiler) that has no direct rival twin. Error Reporting is simply free."] },
+          { name: "Cost management (FinOps)", note: "See, allocate and govern the bill",
+            az: ["Cost Management", "Free", "$0", "Free, including AWS/GCP connectors", "$0", "Native FinOps tooling that also ingests AWS and GCP bills; the only one of the three that treats rivals' bills as first-class input."],
+            aws: ["Cost Explorer / Budgets / CUR", "Cost Explorer free; CUR to S3 at storage rates", "$0", "—", "—", "The Cost and Usage Report is the most granular billing dataset any cloud publishes; the whole FinOps tooling industry is built on it.", "none"],
+            gcp: ["Cloud Billing reports / FinOps hub", "Free", "$0", "—", "—", "Billing export into BigQuery is the standout: your entire bill as a queryable warehouse table, which suits how Google people think.", "none"] }
+        ],
+        verdict: "<b>The honest summary:</b> all three are free to start and expensive at chatty scale, by the same per-GB logic. Azure's KQL is the best query experience, AWS's raw billing data is the most complete, and Google's bill-as-BigQuery-table is the most analysable. A FinOps practice ends up exporting all three into one place anyway, which is rather the point of the exercise."
+      },
+      {
+        id: "security", title: "Security & Identity",
+        what: "Who can do what, and proof of it: identity platforms, key management, threat detection, web firewalls and SIEM. Identity is the category where incumbency compounds hardest: Microsoft's Entra ID is the directory most enterprises already run, which shapes everything downstream of it.",
+        rows: [
+          { name: "Workforce identity (IdP)", note: "Employee sign-in, MFA, conditional access",
+            az: ["Microsoft Entra ID", "Free tier; P1 $6/user-mo", "$6/user", "P2 $9/user-mo; large tenants", "$100,000+ est.", "The enterprise identity standard. Conditional Access is the benchmark every rival's policy engine is measured against."],
+            aws: ["IAM Identity Center", "Free", "$0", "Free at any scale", "$0", "Federates workforce access into AWS accounts at no charge; the identity provider itself is usually Entra or Okta in front of it.", "none"],
+            gcp: ["Cloud Identity", "Free tier", "$0", "Premium", "~$6/user-mo est.", "The same directory that underlies Google Workspace, so one identity spans office apps and cloud."] },
+          { name: "Customer identity (CIAM)", note: "Sign-up and sign-in for your app's users",
+            az: ["Entra External ID", "First 50k MAU free tier pattern", "Usage-based est.", "Large consumer estates", "$50,000+ est.", "Rides the same Entra platform and policy engine as workforce identity."],
+            aws: ["Cognito", "Lite $0.0055/MAU after 10k free", "$0 entry", "Essentials tier, 950k MAU example", "~$14,100", "Tiered feature pricing (Lite / Essentials / Plus) means you pay only for the login features you actually switch on."],
+            gcp: ["Identity Platform", "Free quotas; paid from ~$0.0055/MAU", "Usage-based est.", "Enterprise estates", "$50,000+ est.", "Google-grade abuse protection built in, with MFA at the higher tiers; Firebase Auth is its developer-facing sibling."] },
+          { name: "Key management & HSM", note: "Encryption keys, held properly",
+            az: ["Key Vault", "~$0.03 per 10k operations", "Usage-based", "Managed HSM", "~$1,460 est.", "FIPS 140-2 Level 3 HSM capacity behind the same API as the cheap software tier."],
+            aws: ["KMS / CloudHSM", "$1 per key-month + $0.03 per 10k requests", "$1/key", "CloudHSM ~$1.45/hr per HSM; estates", "$1,000+ est.", "A flat dollar per key wired into 100+ services; the most pervasively integrated KMS of the three."],
+            gcp: ["Cloud KMS", "$0.06 per key-version-month + $0.03 per 10k ops", "Usage-based", "HSM tier ~$1+ per key-month; estates", "$10,000+ est.", "External Key Manager is the differentiator: keys can live entirely outside Google, in your own HSM, while Google services use them."] },
+          { name: "Threat detection & posture (CSPM)", note: "Find misconfigurations and attacks",
+            az: ["Defender for Cloud", "Foundational CSPM free; Defender plans ~$5–15 per resource-month", "Usage-based est.", "Multi-cloud estates", "$100,000+ est.", "One policy plane spanning Azure, AWS, GCP and on-prem; Microsoft sells security for its rivals' clouds too."],
+            aws: ["GuardDuty / Security Hub / Inspector", "Small accounts", "~$10 est.", "All protection plans, large estates", "$5,000+ est.", "GuardDuty needs no agents: it analyses CloudTrail, VPC flow and DNS logs natively. Macie (from ~$1/GB scanned) adds purpose-built S3 PII discovery."],
+            gcp: ["Security Command Center", "Standard tier free", "$0", "Premium, roughly 1–5% of cloud spend", "Quote est.", "Attack-path simulation and virtual red teaming built on Mandiant technology; reCAPTCHA Enterprise (~$1 per 1,000 assessments) guards the web edge from the same stable."] },
+          { name: "SIEM / SOAR", note: "Collect every security log; hunt centrally",
+            az: ["Microsoft Sentinel", "Per GB ingested", "~$2/GB est.", "Enterprise estates", "$100,000+ est.", "100+ Microsoft security connectors ingest free, which makes the incumbent's SIEM cheapest exactly where its data already is."],
+            aws: ["(Security Lake + partner SIEMs)", "Security Lake per GB", "Usage-based", "—", "—", "AWS sells the lake (OCSF-normalised security data in S3) and lets Splunk, Sentinel and others compete on top of it.", "none"],
+            gcp: ["Google Security Operations (Chronicle)", "Per GB ingested, enterprise agreements", "Quote est.", "Enterprise estates", "$100,000+ est.", "Chronicle searches a year of telemetry at Google speed; the YARA-L detection language and Mandiant threat intel are the draws."] },
+          { name: "Web application firewall", note: "Filter attacks at the HTTP layer",
+            az: ["(WAF inside App Gateway / Front Door)", "Included in gateway SKUs", "$140+ est.", "Premium estates", "$5,000+ est.", "WAF is a property of the gateway products rather than a separate meter; see Networking.", "none"],
+            aws: ["AWS WAF", "~$5 per ACL + $1 per rule + $0.60/M requests", "~$6 entry", "Bot Control estates", "$100+ est.", "Attaches to CloudFront, ALB, API Gateway, AppSync and Cognito alike; one policy language everywhere."],
+            gcp: ["(Cloud Armor covers WAF rules)", "From ~$5 per policy", "~$5 est.", "Managed Protection Plus", "~$3,000 est.", "WAF rules live inside Cloud Armor beside the DDoS controls; see Networking.", "none"] },
+          { name: "Zero-trust access", note: "Replace the VPN with per-app identity checks",
+            az: ["Entra Private Access / Global Secure Access", "Per-user add-on to Entra suites", "Per-user est.", "Enterprise estates", "$100,000+ est.", "Extends the Conditional Access policy you already wrote to private apps and internet traffic."],
+            aws: ["Verified Access", "Per user-hour + data", "Usage-based", "Enterprise estates", "$10,000+ est.", "VPN-less, identity- and device-aware access to internal apps, priced by connected user-hours."],
+            gcp: ["BeyondCorp / Identity-Aware Proxy", "IAP free with GCP load balancers; BeyondCorp", "~$6/user-mo est.", "Enterprise estates", "Quote est.", "Google invented BeyondCorp and published the papers everyone else implemented; IAP is free where rivals charge."] }
+        ],
+        verdict: "<b>The honest summary:</b> identity gravity decides most of this section: if your people already sign in with Entra, its P2 tier and Sentinel are the path of least resistance. AWS's security tooling is the best at watching AWS itself. Google's distinctive assets are defensive depth from operating the most-attacked services on Earth (reCAPTCHA, Mandiant, Chronicle)."
+      },
+      {
+        id: "hybrid", title: "Hybrid, On-Prem & VMware",
+        what: "For everything that cannot or will not move: run cloud control planes over your own datacentre, extend the cloud onto your hardware, or lift a VMware estate intact. Strategically this is the 'graduation in reverse' category: it exists because enterprises move slowly, and all three clouds would rather manage your on-prem hardware than lose you to it.",
+        rows: [
+          { name: "Hybrid control plane", note: "Manage on-prem and other clouds from one console",
+            az: ["Azure Arc", "Core management free", "$0", "With paid add-ons (SQL, policy, monitoring)", "Scales with add-ons", "The broadest hybrid control plane: servers, Kubernetes and SQL, anywhere, under Azure policy."],
+            aws: ["(Systems Manager hybrid activations)", "Included with Systems Manager", "$0", "—", "—", "AWS manages on-prem machines through Systems Manager agents rather than a branded hybrid plane.", "none"],
+            gcp: ["GKE Enterprise (ex-Anthos)", "Attached/on-prem clusters, per vCPU-month", "~$24/vCPU est.", "Global fleets", "$500,000+ est.", "Pioneered managing Kubernetes on AWS, Azure and on-prem from one plane; the original multi-cloud control story."] },
+          { name: "Cloud on your hardware", note: "A slice of the cloud, physically in your building",
+            az: ["Azure Stack HCI / Azure Local", "~$10 per core-month + hardware", "Usage-based est.", "Estate scale", "$100,000s est.", "A full on-prem, Azure-consistent stack family, from HCI clusters to disconnected edge sites."],
+            aws: ["Outposts", "1U server ~$1,500/mo est. on 3-yr term (1U/2U discontinued for new sales in 2026)", "~$1,500 est.", "2nd-gen racks from $18,424/mo", "$200,000+/yr est.", "Actual AWS hardware running actual AWS APIs in your datacentre; the most literal interpretation of hybrid."],
+            gcp: ["Google Distributed Cloud", "Hardware + subscription, quote only", "Quote", "Air-gapped deployments", "$1M+ est.", "The only fully air-gapped hyperscaler offering: Google cloud with no connection to Google, built for governments and the disconnected edge."] },
+          { name: "VMware estates, lifted intact", note: "Move vSphere workloads without re-platforming",
+            az: ["Azure VMware Solution", "Per 3-node cluster", "~$15,795 est.", "Multi-cluster estates", "$200,000+ est.", "Microsoft-run VMware with licence portability; the natural landing zone when Broadcom pricing pushes estates off-prem."],
+            aws: ["VMware Cloud on AWS (Broadcom-run)", "Per host, via Broadcom", "Quote", "Estate scale", "Quote", "The original VMware-on-cloud product is now sold and run by Broadcom rather than AWS; listed for completeness because estates still live there.", "none"],
+            gcp: ["Google Cloud VMware Engine", "Per 3-node cluster", "~$15,000 est.", "Estate scale", "$500,000+ est.", "First-party, Google-operated VMware SDDC; the most operationally straightforward of the three current offers."] },
+          { name: "Cross-cloud data queries", note: "Query data where it sits, in another cloud",
+            az: ["(Fabric OneLake shortcuts)", "Within Fabric capacity", "~$263+", "—", "—", "OneLake shortcuts virtualise S3 and GCS data into Fabric without copying it.", "none"],
+            aws: ["(Athena federated query)", "Athena per-TB rates + connector Lambdas", "$5/TB+", "—", "—", "Athena federates to other clouds' stores and databases through connectors; workable, not flagship.", "none"],
+            gcp: ["BigQuery Omni", "Usage-based", "Usage-based est.", "Enterprise estates", "Quote est.", "Run BigQuery itself against data sitting in S3 or Blob, in place. No reciprocal feature exists at either rival."] },
+          { name: "Migration tooling", note: "Assess, replicate and cut over estates",
+            az: ["Azure Migrate", "Discovery free; replication ~$25 per VM-month", "Free", "Datacentre programmes", "$50,000+ est.", "Agentless datacentre-scale discovery is free; the business model is the landing, not the lift."],
+            aws: ["Application Migration Service / Migration Hub", "MGN free for 90 days per server; then $0.042/server-hour", "Free", "~$3,100 per 100 servers post-grace", "Scales with fleet", "Continuous block replication with automated test launches before cutover. Migration Hub itself is in maintenance, closed to new customers Nov 2025."],
+            gcp: ["Migration Center / Migrate to VMs", "Assessment free; replication free (pay target VM + disk)", "Free", "Target-infrastructure cost only", "Target cost", "A unified TCO assessment across AWS, Azure and on-prem estates, free; cutovers land with minutes of downtime."] }
+        ],
+        verdict: "<b>The honest summary:</b> Azure Arc is the strongest general answer to 'my estate is everywhere.' Outposts is the most literal cloud-in-your-building. Distributed Cloud's air-gapped tier is genuinely unique. And BigQuery Omni is the one product here that treats rival clouds' data as a feature rather than a threat."
+      },
+      {
+        id: "frontier", title: "Quantum, Satellite, Robotics & the Odd Corners",
+        what: "The far edge of the catalogues: quantum computers rented by the shot, satellite ground stations rented by the minute, robot simulation, and desktops in the cloud. Small markets, disproportionate signalling value. Every cloud wants a quantum story; only two still sell satellite time; robotics turned out to be a category none of them could keep.",
+        rows: [
+          { name: "Quantum computing", note: "Real quantum hardware, rented by the job",
+            az: ["Azure Quantum", "Free $500 credit per provider; pay-as-you-go per shot/job", "Usage-based", "Research programmes; Quantinuum subscription tiers reported at $125,000–175,000/mo", "$10,000s+", "The widest hardware choice (IonQ, Rigetti, Pasqal, Quantinuum) behind one workspace; billing models vary wildly by provider, from per-shot to six-figure monthly subscriptions."],
+            aws: ["Amazon Braket", "SV1 simulator $0.075/min (1 free hour monthly, first 12 months); a 1,000-shot Rigetti task", "~$0.73", "Braket Direct dedicated hardware: QuEra $2,500/hr; IonQ Forte", "$7,000/hr", "The most flexible pricing in quantum: $0.30 per task plus a per-shot rate ($0.000425 on Rigetti to $0.08 on IonQ Forte), across IonQ, Rigetti, IQM, QuEra and AQT in one API."],
+            gcp: ["Google Quantum AI (Cirq)", "Research access only; no commercial SKU", "$0 self-serve", "Not sold", "—", "The honest outlier: Google builds some of the world's leading quantum hardware and sells no commercial cloud access to it. Cirq is open source; the machines are for research partners.", "gap"] },
+          { name: "Satellite ground stations", note: "Talk to your satellite without building an antenna farm",
+            az: ["Azure Orbital — RETIRED", "Was ~$10 per contact-minute", "—", "—", "—", "Microsoft retired Orbital Ground Station; its spectrum and partnerships were wound down, leaving AWS alone in the row.", "retired"],
+            aws: ["Ground Station", "Reserved narrowband ~$3/min (~$30 per 10-min contact)", "~$3/min", "On-demand wideband $22–25/min (~$220–250 per contact)", "$25/min", "Antennas co-located with AWS Regions, so downlinked data lands directly in S3 and EC2. Now the only hyperscaler selling this at all."],
+            gcp: ["(No ground-station service)", "—", "—", "—", "—", "Google never entered the category.", "gap"] },
+          { name: "Robotics", note: "Simulate, train and manage robot fleets",
+            az: ["(No first-party robotics service)", "—", "—", "—", "—", "Microsoft's robotics work lives in research and the ROS ecosystem, not an Azure SKU.", "gap"],
+            aws: ["RoboMaker — DISCONTINUED Sep 10, 2025", "Was per-simulation pricing", "—", "—", "—", "AWS retired its robot simulation service and steers users to containerised simulation on Batch. The category's last hyperscaler product, gone.", "retired"],
+            gcp: ["(No first-party robotics service)", "—", "—", "—", "—", "Google's robotics bets (Intrinsic) sit in Alphabet's Other Bets, not in Google Cloud's catalogue.", "gap"] },
+          { name: "Cloud desktops (DaaS)", note: "A Windows or Linux desktop, streamed",
+            az: ["Azure Virtual Desktop", "Pay for the VMs + licensing you already own", "VM rates", "Enterprise estates", "$100,000+ est.", "The licensing home-field advantage: most enterprises' existing Microsoft agreements already cover the rights. Windows 365 sells the same thing as a flat per-user Cloud PC."],
+            aws: ["WorkSpaces", "Value Linux bundle $21/mo AlwaysOn; AutoStop from $7.25 + $0.22/hr", "$21", "GraphicsPro g4dn $959/mo; Graphics g6", "$1,353", "Flat per-desktop bundles with the widest hardware ladder, up to GPU desktops. AppStream 2.0 (WorkSpaces Applications, from ~$73/mo per always-on instance) streams single apps the same way."],
+            gcp: ["(No first-party DaaS)", "Partner VDI on Compute Engine", "—", "—", "—", "A real gap: Google relies on partners (Citrix, Workspot) for virtual desktops.", "gap"] },
+          { name: "HPC clusters", note: "Supercomputing: tightly-coupled simulation at scale",
+            az: ["CycleCloud + Batch (HPC)", "CycleCloud free; Spot nodes from", "~$4", "ND H100 InfiniBand clusters", "$1,000,000+ est.", "InfiniBand-connected H100/H200 clusters plus a free, mature cluster orchestrator (CycleCloud)."],
+            aws: ["ParallelCluster / Parallel Computing Service", "ParallelCluster free (head node ~$50–170 est.); HPC instances from Hpc7g $1.6832/hr", "~$1,229/node-mo", "Hpc7a.96xlarge ~$5,256/node-mo; UltraCluster estates", "$100,000s", "Free open-source Slurm tooling, Graviton3E HPC instances with 200–300 Gbps EFA fabric, and a managed PCS tier on top."],
+            gcp: ["HPC on Compute Engine", "Small Slurm cluster", "~$500 est.", "RDMA fleets", "$500,000+ est.", "Placement policies and Titanium offload keep tightly-coupled jobs honest; Slurm via the open-source toolkit."] }
+        ],
+        callout: "<b>Pattern across the odd corners:</b> the more exotic the category, the more likely exactly one cloud still sells it. Ground stations: AWS alone. Air-gapped cloud: Google alone. Robotics: nobody, as of September 2025. Exotic services are where catalogue breadth goes to die, and any 'we are fully multi-cloud portable' claim should be tested against rows like these.",
+        verdict: "<b>The honest summary:</b> Braket is the most usable quantum product (pay per shot, five hardware vendors, no subscription). Azure Quantum has the premium hardware (Quantinuum) at premium prices. Google's quantum absence from commerce is a deliberate research posture, not a capability gap. And if your workload involves a satellite, your cloud decision has already been made for you."
+      }
+      ];
+
+      // ---------- render ----------
+      var CLOUDS = [
+        { key: "az", label: "Microsoft Azure", cls: "c-az" },
+        { key: "aws", label: "Amazon Web Services", cls: "c-aws" },
+        { key: "gcp", label: "Google Cloud", cls: "c-gcp" }
+      ];
+      var TAGTXT = { retired: "RETIRED", gap: "NO EQUIVALENT", none: "DIFFERENT SHAPE" };
+
+      function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+      // Append "/mo" only to plain monthly dollar figures (not per-min, per-GB, per-job, etc.)
+      function fmtPrice(p) {
+        p = String(p);
+        return /^[~$][\d][\d,\.]*[MK]?\+?( est\.)?$/.test(p) ? p + "/mo" : p;
+      }
+
+      function cellHTML(cell, cloud) {
+        if (!cell) return '<div class="cell empty ' + cloud.cls + '" data-cloud="' + cloud.label + '">—</div>';
+        var tag = cell[6] || "";
+        var tagHTML = tag ? '<span class="tag ' + tag + '">' + TAGTXT[tag] + "</span>" : "";
+        var out = '<div class="cell ' + cloud.cls + '" data-cloud="' + cloud.label + '">';
+        out += '<div class="svc">' + esc(cell[0]) + tagHTML + "</div>";
+        if (cell[2] || cell[4]) {
+          out += '<div class="prices">';
+          if (cell[2]) out += '<div class="price"><span class="sku"><span class="lbl">Low t-shirt</span>' + esc(cell[1]) + '</span><span class="amt">' + esc(fmtPrice(cell[2])) + "</span></div>";
+          if (cell[4]) out += '<div class="price"><span class="sku"><span class="lbl">Top SKU</span>' + esc(cell[3]) + '</span><span class="amt">' + esc(fmtPrice(cell[4])) + "</span></div>";
+          out += "</div>";
+        }
+        if (cell[5]) out += '<div class="edge"><b>Edge:</b> ' + esc(cell[5]) + "</div>";
+        out += "</div>";
+        return out;
+      }
+
+      var main = document.getElementById("hitc-main");
+      var jumps = document.getElementById("jumps");
+      var totalServices = 0;
+
+      SECTIONS.forEach(function (sec, i) {
+        var a = document.createElement("a");
+        a.href = "#" + sec.id;
+        a.textContent = sec.title;
+        jumps.appendChild(a);
+
+        var el = document.createElement("section");
+        el.className = "cat";
+        el.id = sec.id;
+        var html = '<h2><span class="num">' + String(i + 1).padStart(2, "0") + "</span>" + esc(sec.title) + "</h2>";
+        html += '<p class="what">' + sec.what + "</p>";
+        html += '<div class="tbl"><div class="thead"><div>Resource</div><div class="c-az">Microsoft Azure</div><div class="c-aws">Amazon Web Services</div><div class="c-gcp">Google Cloud</div></div>';
+        sec.rows.forEach(function (row) {
+          totalServices += 3;
+          html += '<div class="trow" data-search="' + esc((row.name + " " + (row.az ? row.az[0] : "") + " " + (row.aws ? row.aws[0] : "") + " " + (row.gcp ? row.gcp[0] : "")).toLowerCase()) + '">';
+          html += '<div class="rname">' + esc(row.name) + (row.note ? "<small>" + esc(row.note) + "</small>" : "") + "</div>";
+          html += cellHTML(row.az, CLOUDS[0]);
+          html += cellHTML(row.aws, CLOUDS[1]);
+          html += cellHTML(row.gcp, CLOUDS[2]);
+          html += "</div>";
+        });
+        html += "</div>";
+        if (sec.callout) html += '<div class="callout">' + sec.callout + "</div>";
+        if (sec.verdict) html += '<div class="verdict">' + sec.verdict + "</div>";
+        el.innerHTML = html;
+        main.appendChild(el);
+      });
+
+      document.getElementById("stat-sections").textContent = SECTIONS.length;
+      document.getElementById("stat-services").textContent = totalServices;
+
+      // ---------- filter ----------
+      var q = document.getElementById("q");
+      var count = document.getElementById("count");
+      var noresults = document.getElementById("noresults");
+      function applyFilter() {
+        var term = q.value.trim().toLowerCase();
+        var visible = 0;
+        SECTIONS.forEach(function (sec) {
+          var el = document.getElementById(sec.id);
+          var any = false;
+          var rows = el.querySelectorAll(".trow");
+          rows.forEach(function (r) {
+            var show = !term || r.getAttribute("data-search").indexOf(term) !== -1 || r.textContent.toLowerCase().indexOf(term) !== -1;
+            r.style.display = show ? "" : "none";
+            if (show) { any = true; visible++; }
+          });
+          el.style.display = any ? "" : "none";
+        });
+        count.textContent = term ? visible + " rows shown" : "";
+        noresults.style.display = term && visible === 0 ? "block" : "none";
+      }
+      q.addEventListener("input", applyFilter);
+    </script>
+{% endraw %}

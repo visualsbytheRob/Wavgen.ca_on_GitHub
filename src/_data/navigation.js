@@ -61,6 +61,7 @@ module.exports = {
         { title: 'Big Data',           url: '/data/big-data/',           description: 'Hadoop, Spark, Kafka, pipelines' },
         { title: 'Generative AI',      url: '/data/generative-ai/',      description: 'LLMs, transformers, prompting' },
         { title: 'Cloud Computing',    url: '/data/cloud-computing/',    description: 'AWS, Azure, GCP architectures' },
+        { title: 'Head in the Clouds', url: '/data/head-in-the-clouds/', description: 'Azure, AWS, GCP services and pricing' },
         { title: 'Quantum Computing',  url: '/data/quantum-computing/',  description: 'Qubits, gates, quantum advantage' },
         { title: 'ML & Predictive AI', url: '/data/ml-predictive-ai/',   description: 'Algorithms, training, deployment' },
         { title: 'Repo Constellation', url: '/data/repo-constellation/', description: 'The GitHub repositories behind Wavgen, mapped' }
