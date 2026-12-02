@@ -196,6 +196,52 @@ description: Microsoft Azure, AWS and Google Cloud lined up side by side across 
       }
       @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     </style>
+<style>
+  /* ---------- Wavgen hub styling (matches /data/cloud-computing/) ---------- */
+  .hitc {
+    --wg-purple: #340093; --wg-dark-purple: #2c0077; --wg-indigo: #6366f1; --wg-sky: #7dd3fc; --wg-yellow: #FEDD00;
+    --bg: #f2eefc; --bg2: #e8e1f8; --line: #d6cbef; --ink2: #4b4870;
+    --accent-ink: #340093; --accent-soft: #ece7fd;
+  }
+  @media (prefers-color-scheme: dark) {
+    .hitc { --bg: #110824; --bg2: #160c30; --surface: #1a1236; --surface2: #20163f; --line: #3a2d68; --ink2: #b9b3d9; --accent-ink: #c7c9ff; --accent-soft: #221653; }
+  }
+  .hitc header.band {
+    background: linear-gradient(135deg, #111827 0%, var(--wg-dark-purple) 55%, var(--wg-purple) 100%);
+    color: #fff; padding: 2.6rem 1.25rem 2.4rem;
+  }
+  .hitc .hitc-hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .28; z-index: 0; pointer-events: none; }
+  .hitc header.band::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgba(17,24,39,.78) 0%, rgba(44,0,119,.55) 55%, rgba(52,0,147,.25) 100%); }
+  .hitc .band-inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; align-items: center; }
+  .hitc .hitc-hero-text { background: rgba(0,0,0,.4); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 1.4rem 1.4rem 1.5rem; box-shadow: 0 20px 40px rgba(0,0,0,.25); }
+  .hitc header.band h1 { color: #fff; }
+  .hitc header.band p.lede { color: #e5e7eb; }
+  .hitc .stat { background: rgba(0,0,0,.35); border-color: rgba(255,255,255,.18); color: #d1d5db; }
+  .hitc .stat b { color: var(--wg-yellow); }
+  .hitc .hitc-hero-art { display: none; margin: 0; border: 2px solid var(--wg-purple); border-radius: 12px; overflow: hidden; background: var(--wg-dark-purple); box-shadow: 0 20px 40px rgba(0,0,0,.35); transition: border-color .2s; }
+  .hitc .hitc-hero-art:hover { border-color: var(--wg-yellow); }
+  .hitc .hitc-hero-art img { display: block; width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  @media (min-width: 960px) {
+    .hitc .band-inner { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+    .hitc .hitc-hero-art { display: block; }
+  }
+  .hitc .toolbar { background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); }
+  .hitc .toolbar input[type="search"] { border-color: color-mix(in srgb, var(--wg-indigo) 45%, var(--line)); }
+  .hitc .toolbar input[type="search"]:focus { outline: none; border-color: var(--wg-indigo); box-shadow: 0 0 0 3px color-mix(in srgb, var(--wg-indigo) 30%, transparent); }
+  .hitc nav.jumps a { color: var(--accent-ink); background: var(--accent-soft); border-color: color-mix(in srgb, var(--wg-indigo) 35%, transparent); font-weight: 500; }
+  .hitc nav.jumps a:hover, .hitc nav.jumps a:focus-visible { color: #fff; background: var(--wg-purple); border-color: var(--wg-purple); }
+  .hitc .method { border-left: 4px solid var(--wg-indigo); background: linear-gradient(135deg, var(--accent-soft) 0%, var(--surface) 65%); }
+  .hitc .method b { color: var(--accent-ink); }
+  .hitc section.cat > h2 { padding-bottom: .4rem; border-bottom: 2px solid transparent; border-image: linear-gradient(90deg, var(--wg-indigo), var(--wg-purple) 40%, transparent) 1; }
+  .hitc section.cat > h2 .num { color: #fff; background: linear-gradient(135deg, var(--wg-indigo), var(--wg-purple)); padding: .15rem .5rem; border-radius: 999px; align-self: center; }
+  .hitc .hitc-break { position: relative; margin: 0 0 2.6rem; height: clamp(150px, 24vw, 280px); border-radius: 14px; overflow: hidden; border: 2px solid var(--wg-purple);
+    background: linear-gradient(135deg, #111827 0%, var(--wg-dark-purple) 55%, var(--wg-purple) 100%); box-shadow: var(--shadow); }
+  .hitc .hitc-break img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .85; }
+  .hitc .hitc-break.is-cutout img { object-fit: contain; mix-blend-mode: screen; opacity: 1; padding: .6rem; }
+  .hitc .hitc-break::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(44,0,119,.55), rgba(52,0,147,.1) 50%, rgba(44,0,119,.55)); pointer-events: none; }
+  .hitc.is-filtering .hitc-break { display: none; }
+</style>
 <div class="hitc">
     <header class="band">
       <svg class="clouds" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1200 220" aria-hidden="true">
@@ -205,7 +251,9 @@ description: Microsoft Azure, AWS and Google Cloud lined up side by side across 
           <ellipse cx="1080" cy="52" rx="140" ry="30"/><ellipse cx="450" cy="196" rx="120" ry="24"/>
         </g>
       </svg>
+      <img class="hitc-hero-bg" src="/images/approved/262.webp" alt="" aria-hidden="true" decoding="async" />
       <div class="band-inner">
+        <div class="hitc-hero-text">
         <h1>Head in the Clouds</h1>
         <p class="lede">Every major service family on Microsoft Azure, Amazon Web Services and Google Cloud, lined up side by side by what it is for. Each cell runs from the smallest t-shirt size to the largest SKU, priced per month, with the edge that cloud's implementation holds over the other two.</p>
         <div class="stats">
@@ -214,6 +262,8 @@ description: Microsoft Azure, AWS and Google Cloud lined up side by side across 
           <div class="stat"><b id="stat-services">–</b>services lined up</div>
           <div class="stat"><b>Dec 1, 2026</b>price snapshot date</div>
         </div>
+        </div>
+        <figure class="hitc-hero-art"><img src="/images/approved/262.webp" alt="Digital data centre visualization: cloud object storage above server racks" width="1024" height="1024" decoding="async" /></figure>
       </div>
     </header>
 
@@ -958,4 +1008,25 @@ description: Microsoft Azure, AWS and Google Cloud lined up side by side across 
       }
       q.addEventListener("input", applyFilter);
     </script>
+<script>
+  // Wavgen hub styling: thematic image breaks between major parts, hidden while filtering
+  (function () {
+    var root = document.querySelector(".hitc");
+    var breaks = [
+      ["ai-llm", "/images/approved/340.webp", "Google Cloud platform services map", ""],
+      ["media", "/images/content-snapshots/data-webdev-1.svg", "Cloud media services solution diagram", ""],
+      ["frontier", "/assets/shelf/cloud-computing.webp", "Glowing 3D Wavgen cloud", "is-cutout"]
+    ];
+    breaks.forEach(function (b) {
+      var sec = document.getElementById(b[0]);
+      if (!sec) return;
+      var fig = document.createElement("figure");
+      fig.className = "hitc-break " + b[3];
+      fig.innerHTML = '<img src="' + b[1] + '" alt="' + b[2] + '" loading="lazy" decoding="async" />';
+      sec.parentNode.insertBefore(fig, sec);
+    });
+    var q = document.getElementById("q");
+    q.addEventListener("input", function () { root.classList.toggle("is-filtering", q.value.trim() !== ""); });
+  })();
+</script>
 {% endraw %}
