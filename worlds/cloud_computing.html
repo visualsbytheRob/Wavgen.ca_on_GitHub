@@ -14,22 +14,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --sky-light: #e0f2fe;
     --sky-mid: #7dd3fc;
-    --sky-deep: #0ea5e9;
-    --space-blue: #0c1445;
-    --space-deep: #060d2e;
-    --nebula: #6366f1;
+    --page-bg: #0a0e1a;
+    --surface-raised: #273449;
     --nebula-light: #a5b4fc;
-    --cloud-white: rgba(255,255,255,0.92);
     --card-bg: rgba(255,255,255,0.07);
     --card-border: rgba(255,255,255,0.15);
-    --text-primary: #f0f9ff;
-    --text-secondary: rgba(224,242,254,0.75);
-    --text-dim: rgba(186,230,253,0.55);
+    --text-primary: #f8fafc;
+    --text-secondary: #dbe2ea;
+    --text-dim: #bac6d5;
     --accent-aws: #FF9900;
-    --accent-azure: #0078D4;
-    --accent-gcp: #4285F4;
+    --accent-azure: #7dd3fc;
+    --accent-gcp: #93c5fd;
     --accent-green: #22d3ee;
     --accent-purple: #a78bfa;
     --accent-pink: #f472b6;
@@ -40,18 +36,7 @@
 
   body {
     font-family: 'Inter', sans-serif;
-    background: linear-gradient(180deg,
-      #87ceeb 0%,
-      #5bb8f5 8%,
-      #2196f3 18%,
-      #1565c0 28%,
-      #0d3b8a 38%,
-      #0c1445 52%,
-      #080f35 68%,
-      #060d2e 85%,
-      #040920 100%
-    );
-    background-attachment: fixed;
+    background: var(--page-bg);
     color: var(--text-primary);
     min-height: 100vh;
     overflow-x: hidden;
@@ -61,7 +46,7 @@
   nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
     backdrop-filter: blur(20px);
-    background: rgba(6,13,46,0.75);
+    background: #111827;
     border-bottom: 1px solid var(--card-border);
     padding: 12px 32px;
     display: flex; align-items: center; gap: 32px; flex-wrap: wrap;
@@ -72,7 +57,7 @@
     color: var(--text-secondary); text-decoration: none; padding: 5px 12px;
     border-radius: 20px; font-size: 0.82rem; font-weight: 500; transition: all 0.2s; white-space: nowrap;
   }
-  .nav-links a:hover { background: rgba(125,211,252,0.15); color: var(--sky-mid); }
+  .nav-links a:hover { background: var(--surface-raised); color: var(--sky-mid); }
 
   /* ── HERO ── */
   #hero {
@@ -87,28 +72,28 @@
   }
   .stars-layer::before {
     content: ''; position: absolute; inset: 0;
-    background-image: radial-gradient(1px 1px at 10% 20%, white 0%, transparent 100%),
-      radial-gradient(1px 1px at 25% 40%, rgba(255,255,255,0.7) 0%, transparent 100%),
-      radial-gradient(1.5px 1.5px at 50% 15%, white 0%, transparent 100%),
-      radial-gradient(1px 1px at 70% 30%, rgba(255,255,255,0.7) 0%, transparent 100%),
-      radial-gradient(1px 1px at 85% 10%, white 0%, transparent 100%),
-      radial-gradient(1px 1px at 15% 60%, rgba(255,255,255,0.5) 0%, transparent 100%),
-      radial-gradient(1.5px 1.5px at 60% 50%, rgba(255,255,255,0.7) 0%, transparent 100%),
-      radial-gradient(1px 1px at 90% 55%, rgba(255,255,255,0.6) 0%, transparent 100%),
-      radial-gradient(1px 1px at 35% 75%, rgba(255,255,255,0.4) 0%, transparent 100%),
-      radial-gradient(1px 1px at 78% 70%, rgba(255,255,255,0.6) 0%, transparent 100%),
-      radial-gradient(1px 1px at 5% 85%, rgba(255,255,255,0.7) 0%, transparent 100%),
-      radial-gradient(1px 1px at 42% 88%, rgba(255,255,255,0.5) 0%, transparent 100%),
-      radial-gradient(1.5px 1.5px at 93% 82%, white 0%, transparent 100%);
+    background-image: radial-gradient(1px 1px at 10% 20%, #273449 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 40%, #273449 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 50% 15%, #273449 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 30%, #273449 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 10%, #273449 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 60%, #273449 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 60% 50%, #273449 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 55%, #273449 0%, transparent 100%),
+      radial-gradient(1px 1px at 35% 75%, #273449 0%, transparent 100%),
+      radial-gradient(1px 1px at 78% 70%, #273449 0%, transparent 100%),
+      radial-gradient(1px 1px at 5% 85%, #273449 0%, transparent 100%),
+      radial-gradient(1px 1px at 42% 88%, #273449 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 93% 82%, #273449 0%, transparent 100%);
   }
   @keyframes fadeInStars { to { opacity: 1; } }
 
   .cloud-layer { position: absolute; inset: 0; pointer-events: none; }
   .cloud {
-    position: absolute; background: white; border-radius: 50px; opacity: 0.85;
+    position: absolute; background: #273449; border-radius: 50px; opacity: 0.85;
     animation: floatCloud linear infinite;
   }
-  .cloud::before, .cloud::after { content: ''; position: absolute; background: white; border-radius: 50%; }
+  .cloud::before, .cloud::after { content: ''; position: absolute; background: #273449; border-radius: 50%; }
   .cloud-1 { width: 140px; height: 40px; top: 18%; left: -160px; animation-duration: 28s; }
   .cloud-1::before { width: 70px; height: 60px; top: -30px; left: 20px; }
   .cloud-1::after { width: 50px; height: 45px; top: -20px; left: 60px; }
@@ -127,7 +112,7 @@
 
   .hero-badge {
     display: inline-flex; align-items: center; gap: 8px;
-    background: rgba(125,211,252,0.15); border: 1px solid rgba(125,211,252,0.3);
+    background: var(--surface-raised); border: 1px solid rgba(125,211,252,0.3);
     padding: 6px 16px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;
     color: var(--sky-mid); letter-spacing: 1px; text-transform: uppercase;
     margin-bottom: 24px; animation: fadeUp 0.8s 0.2s both;
@@ -200,15 +185,15 @@
   .cert-label { font-size: 0.72rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; font-weight: 600; }
   .cert-pills { display: flex; flex-wrap: wrap; gap: 6px; }
   .cert-pill { font-size: 0.72rem; padding: 3px 10px; border-radius: 12px; font-weight: 500; }
-  .cert-found { background: rgba(255,153,0,0.2); color: #FF9900; }
+  .cert-found { background: rgba(255,153,0,0.2); color: #ffb347; }
   .cert-assoc { background: rgba(255,153,0,0.12); color: #ffb347; }
   .cert-pro { background: rgba(255,153,0,0.08); color: #ffd700; }
-  .cert-az-found { background: rgba(0,120,212,0.25); color: #50e6ff; }
-  .cert-az-assoc { background: rgba(0,120,212,0.15); color: #7dd3fc; }
-  .cert-az-pro { background: rgba(0,120,212,0.08); color: #bae6fd; }
-  .cert-gcp-found { background: rgba(66,133,244,0.25); color: #7baaf7; }
-  .cert-gcp-assoc { background: rgba(66,133,244,0.15); color: #a8c7fa; }
-  .cert-gcp-pro { background: rgba(66,133,244,0.08); color: #c5d8ff; }
+  .cert-az-found { background: var(--surface-raised); color: #50e6ff; }
+  .cert-az-assoc { background: var(--surface-raised); color: #7dd3fc; }
+  .cert-az-pro { background: var(--surface-raised); color: #bae6fd; }
+  .cert-gcp-found { background: var(--surface-raised); color: var(--accent-gcp); }
+  .cert-gcp-assoc { background: var(--surface-raised); color: #a8c7fa; }
+  .cert-gcp-pro { background: var(--surface-raised); color: #c5d8ff; }
 
   /* ── TABS ── */
   .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; }
@@ -217,14 +202,14 @@
     background: var(--card-bg); color: var(--text-secondary); font-size: 0.88rem; font-weight: 600;
     cursor: pointer; transition: all 0.2s; font-family: inherit;
   }
-  .tab-btn.active, .tab-btn:hover { background: rgba(125,211,252,0.18); border-color: rgba(125,211,252,0.4); color: var(--sky-mid); }
+  .tab-btn.active, .tab-btn:hover { background: var(--surface-raised); border-color: rgba(125,211,252,0.4); color: var(--sky-mid); }
   .tab-content { display: none; }
   .tab-content.active { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
   .resource-card {
     background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px;
     padding: 18px; transition: all 0.2s; text-decoration: none; display: block; color: inherit;
   }
-  .resource-card:hover { background: rgba(125,211,252,0.1); border-color: rgba(125,211,252,0.3); transform: translateY(-2px); }
+  .resource-card:hover { background: var(--surface-raised); border-color: rgba(125,211,252,0.3); transform: translateY(-2px); }
   .resource-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; color: var(--text-primary); }
   .resource-why { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 10px; }
   .resource-tag { font-size: 0.7rem; padding: 2px 8px; border-radius: 8px; font-weight: 600; display: inline-block; }
@@ -273,7 +258,7 @@
     padding: 12px 14px; margin-bottom: 8px; cursor: pointer; transition: all 0.2s;
     text-align: left; color: var(--text-primary); font-family: inherit;
   }
-  .comp-btn:hover { border-color: rgba(125,211,252,0.4); background: rgba(125,211,252,0.08); }
+  .comp-btn:hover { border-color: rgba(125,211,252,0.4); background: var(--surface-raised); }
   .comp-btn.active { border-color: var(--accent-green); background: rgba(34,211,238,0.1); }
   .comp-icon { font-size: 1.4rem; flex-shrink: 0; }
   .comp-info { flex: 1; }
@@ -355,9 +340,9 @@
 
   /* ── KEY TERMS ── */
   .standards-note {
-    background: rgba(14,165,233,0.08); border: 1px solid rgba(14,165,233,0.22);
+    background: var(--surface-raised); border: 1px solid rgba(14,165,233,0.22);
     border-radius: 12px; padding: 14px 18px; margin-bottom: 32px; font-size: 0.85rem;
-    color: rgba(125,211,252,0.9); line-height: 1.6;
+    color: var(--sky-mid); line-height: 1.6;
   }
   .terms-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
   .term-card {
@@ -385,9 +370,9 @@
     border-radius: 10px; cursor: pointer; transition: all 0.2s; font-size: 0.85rem;
     color: var(--text-secondary); text-align: left; font-family: inherit; width: 100%;
   }
-  .quiz-opt:hover { background: rgba(125,211,252,0.08); border-color: rgba(125,211,252,0.3); }
+  .quiz-opt:hover { background: var(--surface-raised); border-color: rgba(125,211,252,0.3); }
   .quiz-opt.correct { background: rgba(52,211,153,0.15); border-color: rgba(52,211,153,0.6); color: #34d399; }
-  .quiz-opt.wrong { background: rgba(244,114,182,0.1); border-color: rgba(244,114,182,0.4); color: rgba(186,230,253,0.5); }
+  .quiz-opt.wrong { background: rgba(244,114,182,0.1); border-color: rgba(244,114,182,0.4); color: var(--text-secondary); }
   .opt-letter { font-weight: 700; flex-shrink: 0; width: 22px; }
   .quiz-feedback { margin-top: 14px; padding: 12px 14px; border-radius: 10px; font-size: 0.82rem; line-height: 1.55; display: none; }
   .feedback-correct { background: rgba(52,211,153,0.12); border: 1px solid rgba(52,211,153,0.3); color: #6ee7b7; }
@@ -408,17 +393,17 @@
 
   /* ── CLOUD FOUNDATIONS (new) ── */
   .nist-banner {
-    background: linear-gradient(135deg, rgba(14,165,233,0.12), rgba(99,102,241,0.12));
+    background: var(--card-bg);
     border: 1px solid rgba(14,165,233,0.3); border-radius: 20px;
     padding: 28px 32px; margin-bottom: 40px; display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap;
   }
   .nist-badge {
-    flex-shrink: 0; background: linear-gradient(135deg, var(--sky-deep), var(--nebula));
+    flex-shrink: 0; background: var(--surface-raised);
     border-radius: 14px; padding: 14px 18px; text-align: center; min-width: 120px;
   }
-  .nist-badge-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.7); }
+  .nist-badge-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--text-secondary); }
   .nist-badge-id { font-size: 1.3rem; font-weight: 900; color: #fff; margin: 4px 0; font-family: 'JetBrains Mono', monospace; }
-  .nist-badge-year { font-size: 0.75rem; color: rgba(255,255,255,0.6); }
+  .nist-badge-year { font-size: 0.75rem; color: var(--text-dim); }
   .nist-content { flex: 1; min-width: 260px; }
   .nist-def-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--sky-mid); margin-bottom: 10px; }
   .nist-def-text { font-size: 0.9rem; color: var(--text-primary); line-height: 1.7; font-style: italic; margin-bottom: 10px; }
@@ -487,11 +472,11 @@
   .quiz-score-label { font-size: 0.8rem; color: var(--text-secondary); }
   .quiz-score-val { font-size: 1.5rem; font-weight: 900; color: var(--accent-green); margin-left: auto; }
   .quiz-reset-btn {
-    background: rgba(125,211,252,0.1); border: 1px solid rgba(125,211,252,0.25); color: var(--sky-mid);
+    background: var(--surface-raised); border: 1px solid rgba(125,211,252,0.25); color: var(--sky-mid);
     padding: 8px 18px; border-radius: 20px; cursor: pointer; font-size: 0.8rem; font-weight: 600;
     transition: all 0.2s;
   }
-  .quiz-reset-btn:hover { background: rgba(125,211,252,0.2); }
+  .quiz-reset-btn:hover { background: #334155; }
   .quiz-q {
     background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px;
     padding: 22px 24px; margin-bottom: 16px; transition: border-color 0.2s;
@@ -503,7 +488,7 @@
     border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04);
     transition: all 0.18s; color: var(--text-secondary); text-align: left;
   }
-  .quiz-opt:hover:not(:disabled) { border-color: rgba(125,211,252,0.35); background: rgba(125,211,252,0.07); color: var(--text-primary); }
+  .quiz-opt:hover:not(:disabled) { border-color: rgba(125,211,252,0.35); background: var(--surface-raised); color: var(--text-primary); }
   .quiz-opt.correct { background: rgba(34,197,94,0.15); border-color: #22c55e; color: #86efac; }
   .quiz-opt.wrong { background: rgba(239,68,68,0.12); border-color: #ef4444; color: #fca5a5; }
   .quiz-opt:disabled { cursor: default; }
@@ -563,7 +548,7 @@
     background: var(--card-bg); color: var(--text-secondary); font-size: 0.82rem;
     font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: inherit;
   }
-  .cost-view-btn.active { background: rgba(6,182,212,0.2); border-color: #06B6D4; color: #06B6D4; }
+  .cost-view-btn.active { background: var(--surface-raised); border-color: #06B6D4; color: #06B6D4; }
   .cost-breakdown-panel {
     background: rgba(0,0,0,0.35); border: 1px solid rgba(6,182,212,0.2);
     border-radius: 16px; padding: 20px;
@@ -656,7 +641,7 @@
       <rect x="36" y="184" width="68" height="40" rx="3" fill="rgba(125,211,252,0.12)"/>
       <rect x="22" y="230" width="96" height="5" rx="2.5" fill="rgba(255,255,255,0.08)" stroke="rgba(125,211,252,0.2)" stroke-width="1"/>
       <text x="70" y="208" text-anchor="middle" fill="white" font-size="16">💻</text>
-      <text x="70" y="246" text-anchor="middle" fill="rgba(186,230,253,0.6)" font-size="9" font-family="Inter">Your Device</text>
+      <text x="70" y="246" text-anchor="middle" fill="var(--text-secondary)" font-size="9" font-family="Inter">Your Device</text>
 
       <!-- Phone -->
       <rect x="130" y="188" width="36" height="58" rx="6" fill="rgba(255,255,255,0.08)" stroke="rgba(165,180,252,0.4)" stroke-width="1.5"/>
@@ -673,26 +658,26 @@
 
       <!-- CLOUD -->
       <g filter="url(#glow)">
-        <ellipse cx="420" cy="100" rx="120" ry="55" fill="rgba(255,255,255,0.12)" stroke="rgba(125,211,252,0.5)" stroke-width="2"/>
-        <circle cx="368" cy="108" r="38" fill="rgba(255,255,255,0.1)" stroke="rgba(125,211,252,0.35)" stroke-width="1.5"/>
-        <circle cx="420" cy="87" r="48" fill="rgba(255,255,255,0.12)" stroke="rgba(125,211,252,0.35)" stroke-width="1.5"/>
-        <circle cx="470" cy="105" r="36" fill="rgba(255,255,255,0.1)" stroke="rgba(125,211,252,0.35)" stroke-width="1.5"/>
+        <ellipse cx="420" cy="100" rx="120" ry="55" fill="var(--surface-raised)" stroke="rgba(125,211,252,0.5)" stroke-width="2"/>
+        <circle cx="368" cy="108" r="38" fill="var(--surface-raised)" stroke="rgba(125,211,252,0.35)" stroke-width="1.5"/>
+        <circle cx="420" cy="87" r="48" fill="var(--surface-raised)" stroke="rgba(125,211,252,0.35)" stroke-width="1.5"/>
+        <circle cx="470" cy="105" r="36" fill="var(--surface-raised)" stroke="rgba(125,211,252,0.35)" stroke-width="1.5"/>
       </g>
       <text x="420" y="96" text-anchor="middle" fill="#7dd3fc" font-size="12" font-family="Inter" font-weight="700">☁️ The Cloud</text>
-      <text x="420" y="112" text-anchor="middle" fill="rgba(186,230,253,0.7)" font-size="10" font-family="Inter">AWS · Azure · GCP</text>
+      <text x="420" y="112" text-anchor="middle" fill="var(--text-secondary)" font-size="10" font-family="Inter">AWS · Azure · GCP</text>
 
       <!-- Server nodes -->
       <rect x="570" y="55" width="72" height="46" rx="8" fill="rgba(34,211,238,0.08)" stroke="rgba(34,211,238,0.5)" stroke-width="1.5"/>
       <text x="606" y="76" text-anchor="middle" fill="white" font-size="16">🖥️</text>
-      <text x="606" y="92" text-anchor="middle" fill="rgba(186,230,253,0.6)" font-size="8.5" font-family="Inter">Compute</text>
+      <text x="606" y="92" text-anchor="middle" fill="var(--text-secondary)" font-size="8.5" font-family="Inter">Compute</text>
 
       <rect x="570" y="116" width="72" height="46" rx="8" fill="rgba(167,139,250,0.08)" stroke="rgba(167,139,250,0.5)" stroke-width="1.5"/>
       <text x="606" y="137" text-anchor="middle" fill="white" font-size="16">🗄️</text>
-      <text x="606" y="153" text-anchor="middle" fill="rgba(186,230,253,0.6)" font-size="8.5" font-family="Inter">Storage</text>
+      <text x="606" y="153" text-anchor="middle" fill="var(--text-secondary)" font-size="8.5" font-family="Inter">Storage</text>
 
       <rect x="570" y="177" width="72" height="46" rx="8" fill="rgba(244,114,182,0.08)" stroke="rgba(244,114,182,0.5)" stroke-width="1.5"/>
       <text x="606" y="198" text-anchor="middle" fill="white" font-size="16">🗃️</text>
-      <text x="606" y="214" text-anchor="middle" fill="rgba(186,230,253,0.6)" font-size="8.5" font-family="Inter">Database</text>
+      <text x="606" y="214" text-anchor="middle" fill="var(--text-secondary)" font-size="8.5" font-family="Inter">Database</text>
 
       <!-- Cloud → nodes -->
       <line x1="540" y1="93" x2="570" y2="78" stroke="rgba(34,211,238,0.5)" stroke-width="1.5" stroke-dasharray="4,3">
@@ -705,7 +690,7 @@
         <animate attributeName="stroke-dashoffset" from="0" to="30" dur="2.1s" repeatCount="indefinite"/>
       </line>
 
-      <text x="278" y="172" text-anchor="middle" fill="rgba(186,230,253,0.45)" font-size="9" font-family="Inter">⚡ Internet</text>
+      <text x="278" y="172" text-anchor="middle" fill="var(--text-secondary)" font-size="9" font-family="Inter">⚡ Internet</text>
     </svg>
   </div>
 
@@ -737,25 +722,25 @@
         <text x="47" y="26" text-anchor="middle" fill="#f472b6" font-size="10" font-weight="700" font-family="Inter">IaaS</text>
         <rect x="14" y="33" width="65" height="14" rx="3" fill="rgba(244,114,182,0.45)"/><text x="47" y="44" text-anchor="middle" fill="white" font-size="8" font-family="Inter">App (you)</text>
         <rect x="14" y="50" width="65" height="14" rx="3" fill="rgba(244,114,182,0.35)"/><text x="47" y="61" text-anchor="middle" fill="white" font-size="8" font-family="Inter">Runtime (you)</text>
-        <rect x="14" y="67" width="65" height="14" rx="3" fill="rgba(255,255,255,0.07)" stroke="rgba(244,114,182,0.3)" stroke-width="1"/><text x="47" y="78" text-anchor="middle" fill="rgba(244,114,182,0.5)" font-size="8" font-family="Inter">OS ✓ cloud</text>
-        <rect x="14" y="84" width="65" height="14" rx="3" fill="rgba(255,255,255,0.07)" stroke="rgba(244,114,182,0.3)" stroke-width="1"/><text x="47" y="95" text-anchor="middle" fill="rgba(244,114,182,0.5)" font-size="8" font-family="Inter">Hardware ✓</text>
-        <text x="47" y="116" text-anchor="middle" fill="rgba(244,114,182,0.7)" font-size="7.5" font-family="Inter">You manage top 2</text>
+        <rect x="14" y="67" width="65" height="14" rx="3" fill="rgba(255,255,255,0.07)" stroke="rgba(244,114,182,0.3)" stroke-width="1"/><text x="47" y="78" text-anchor="middle" fill="#f9a8d4" font-size="8" font-family="Inter">OS ✓ cloud</text>
+        <rect x="14" y="84" width="65" height="14" rx="3" fill="rgba(255,255,255,0.07)" stroke="rgba(244,114,182,0.3)" stroke-width="1"/><text x="47" y="95" text-anchor="middle" fill="#f9a8d4" font-size="8" font-family="Inter">Hardware ✓</text>
+        <text x="47" y="116" text-anchor="middle" fill="#f9a8d4" font-size="7.5" font-family="Inter">You manage top 2</text>
         <!-- PaaS -->
         <rect x="108" y="8" width="85" height="114" rx="10" fill="rgba(99,102,241,0.1)" stroke="rgba(99,102,241,0.5)" stroke-width="1.5"/>
         <text x="150" y="26" text-anchor="middle" fill="#a78bfa" font-size="10" font-weight="700" font-family="Inter">PaaS</text>
         <rect x="117" y="33" width="65" height="14" rx="3" fill="rgba(99,102,241,0.45)"/><text x="150" y="44" text-anchor="middle" fill="white" font-size="8" font-family="Inter">App (you)</text>
-        <rect x="117" y="50" width="65" height="14" rx="3" fill="rgba(255,255,255,0.07)" stroke="rgba(99,102,241,0.3)" stroke-width="1"/><text x="150" y="61" text-anchor="middle" fill="rgba(167,139,250,0.5)" font-size="8" font-family="Inter">Runtime ✓</text>
-        <rect x="117" y="67" width="65" height="14" rx="3" fill="rgba(255,255,255,0.07)" stroke="rgba(99,102,241,0.3)" stroke-width="1"/><text x="150" y="78" text-anchor="middle" fill="rgba(167,139,250,0.5)" font-size="8" font-family="Inter">OS ✓</text>
-        <rect x="117" y="84" width="65" height="14" rx="3" fill="rgba(255,255,255,0.07)" stroke="rgba(99,102,241,0.3)" stroke-width="1"/><text x="150" y="95" text-anchor="middle" fill="rgba(167,139,250,0.5)" font-size="8" font-family="Inter">Hardware ✓</text>
-        <text x="150" y="116" text-anchor="middle" fill="rgba(167,139,250,0.7)" font-size="7.5" font-family="Inter">Cloud manages ✓ rest</text>
+        <rect x="117" y="50" width="65" height="14" rx="3" fill="rgba(255,255,255,0.07)" stroke="rgba(99,102,241,0.3)" stroke-width="1"/><text x="150" y="61" text-anchor="middle" fill="#c4b5fd" font-size="8" font-family="Inter">Runtime ✓</text>
+        <rect x="117" y="67" width="65" height="14" rx="3" fill="rgba(255,255,255,0.07)" stroke="rgba(99,102,241,0.3)" stroke-width="1"/><text x="150" y="78" text-anchor="middle" fill="#c4b5fd" font-size="8" font-family="Inter">OS ✓</text>
+        <rect x="117" y="84" width="65" height="14" rx="3" fill="rgba(255,255,255,0.07)" stroke="rgba(99,102,241,0.3)" stroke-width="1"/><text x="150" y="95" text-anchor="middle" fill="#c4b5fd" font-size="8" font-family="Inter">Hardware ✓</text>
+        <text x="150" y="116" text-anchor="middle" fill="#c4b5fd" font-size="7.5" font-family="Inter">Cloud manages ✓ rest</text>
         <!-- SaaS -->
         <rect x="211" y="8" width="85" height="114" rx="10" fill="rgba(34,211,238,0.1)" stroke="rgba(34,211,238,0.5)" stroke-width="1.5"/>
         <text x="253" y="26" text-anchor="middle" fill="#22d3ee" font-size="10" font-weight="700" font-family="Inter">SaaS</text>
         <rect x="220" y="33" width="65" height="65" rx="6" fill="rgba(34,211,238,0.2)"/>
         <text x="253" y="60" text-anchor="middle" fill="white" font-size="10" font-family="Inter">Just use it!</text>
-        <text x="253" y="76" text-anchor="middle" fill="rgba(186,230,253,0.6)" font-size="8" font-family="Inter">Gmail · Slack</text>
-        <text x="253" y="88" text-anchor="middle" fill="rgba(186,230,253,0.6)" font-size="8" font-family="Inter">Notion · Figma</text>
-        <text x="253" y="116" text-anchor="middle" fill="rgba(34,211,238,0.7)" font-size="7.5" font-family="Inter">Zero to manage</text>
+        <text x="253" y="76" text-anchor="middle" fill="var(--text-secondary)" font-size="8" font-family="Inter">Gmail · Slack</text>
+        <text x="253" y="88" text-anchor="middle" fill="var(--text-secondary)" font-size="8" font-family="Inter">Notion · Figma</text>
+        <text x="253" y="116" text-anchor="middle" fill="#67e8f9" font-size="7.5" font-family="Inter">Zero to manage</text>
       </svg>
     </div>
 
@@ -769,18 +754,18 @@
         <rect x="5" y="8" width="85" height="92" rx="10" fill="rgba(34,211,238,0.08)" stroke="rgba(34,211,238,0.4)" stroke-width="1.5"/>
         <text x="47" y="26" text-anchor="middle" fill="#22d3ee" font-size="9.5" font-weight="700" font-family="Inter">PUBLIC</text>
         <text x="47" y="55" text-anchor="middle" fill="white" font-size="22">🌐</text>
-        <text x="47" y="76" text-anchor="middle" fill="rgba(186,230,253,0.7)" font-size="8" font-family="Inter">Shared infra</text>
-        <text x="47" y="90" text-anchor="middle" fill="rgba(34,211,238,0.7)" font-size="7.5" font-family="Inter">Pay-as-you-go</text>
+        <text x="47" y="76" text-anchor="middle" fill="var(--text-secondary)" font-size="8" font-family="Inter">Shared infra</text>
+        <text x="47" y="90" text-anchor="middle" fill="#67e8f9" font-size="7.5" font-family="Inter">Pay-as-you-go</text>
         <rect x="108" y="8" width="85" height="92" rx="10" fill="rgba(244,114,182,0.08)" stroke="rgba(244,114,182,0.4)" stroke-width="1.5"/>
         <text x="150" y="26" text-anchor="middle" fill="#f472b6" font-size="9.5" font-weight="700" font-family="Inter">PRIVATE</text>
         <text x="150" y="55" text-anchor="middle" fill="white" font-size="22">🔒</text>
-        <text x="150" y="76" text-anchor="middle" fill="rgba(186,230,253,0.7)" font-size="8" font-family="Inter">Your own infra</text>
-        <text x="150" y="90" text-anchor="middle" fill="rgba(244,114,182,0.7)" font-size="7.5" font-family="Inter">Full control</text>
+        <text x="150" y="76" text-anchor="middle" fill="var(--text-secondary)" font-size="8" font-family="Inter">Your own infra</text>
+        <text x="150" y="90" text-anchor="middle" fill="#f9a8d4" font-size="7.5" font-family="Inter">Full control</text>
         <rect x="211" y="8" width="85" height="92" rx="10" fill="rgba(167,139,250,0.08)" stroke="rgba(167,139,250,0.4)" stroke-width="1.5"/>
         <text x="253" y="26" text-anchor="middle" fill="#a78bfa" font-size="9.5" font-weight="700" font-family="Inter">HYBRID</text>
         <text x="253" y="55" text-anchor="middle" fill="white" font-size="22">⚡</text>
-        <text x="253" y="76" text-anchor="middle" fill="rgba(186,230,253,0.7)" font-size="8" font-family="Inter">Best of both</text>
-        <text x="253" y="90" text-anchor="middle" fill="rgba(167,139,250,0.7)" font-size="7.5" font-family="Inter">Flexible + secure</text>
+        <text x="253" y="76" text-anchor="middle" fill="var(--text-secondary)" font-size="8" font-family="Inter">Best of both</text>
+        <text x="253" y="90" text-anchor="middle" fill="#c4b5fd" font-size="7.5" font-family="Inter">Flexible + secure</text>
         <line x1="90" y1="54" x2="108" y2="54" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" stroke-dasharray="3,2"/>
         <line x1="193" y1="54" x2="211" y2="54" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" stroke-dasharray="3,2"/>
       </svg>
@@ -797,34 +782,34 @@
         <text x="72" y="22" text-anchor="middle" fill="#34d399" font-size="9.5" font-weight="700" font-family="Inter">VIRTUAL MACHINE</text>
         <rect x="13" y="27" width="55" height="57" rx="6" fill="rgba(52,211,153,0.12)" stroke="rgba(52,211,153,0.3)" stroke-width="1"/>
         <text x="40" y="52" text-anchor="middle" fill="#34d399" font-size="9" font-family="Inter">App A</text>
-        <text x="40" y="65" text-anchor="middle" fill="rgba(186,230,253,0.5)" font-size="7.5" font-family="Inter">Full OS</text>
-        <text x="40" y="77" text-anchor="middle" fill="rgba(186,230,253,0.4)" font-size="7" font-family="Inter">~2-3 min boot</text>
+        <text x="40" y="65" text-anchor="middle" fill="var(--text-secondary)" font-size="7.5" font-family="Inter">Full OS</text>
+        <text x="40" y="77" text-anchor="middle" fill="var(--text-secondary)" font-size="7" font-family="Inter">~2-3 min boot</text>
         <rect x="74" y="27" width="55" height="57" rx="6" fill="rgba(52,211,153,0.12)" stroke="rgba(52,211,153,0.3)" stroke-width="1"/>
         <text x="101" y="52" text-anchor="middle" fill="#34d399" font-size="9" font-family="Inter">App B</text>
-        <text x="101" y="65" text-anchor="middle" fill="rgba(186,230,253,0.5)" font-size="7.5" font-family="Inter">Full OS</text>
-        <text x="101" y="77" text-anchor="middle" fill="rgba(186,230,253,0.4)" font-size="7" font-family="Inter">~2-3 min boot</text>
+        <text x="101" y="65" text-anchor="middle" fill="var(--text-secondary)" font-size="7.5" font-family="Inter">Full OS</text>
+        <text x="101" y="77" text-anchor="middle" fill="var(--text-secondary)" font-size="7" font-family="Inter">~2-3 min boot</text>
         <rect x="13" y="88" width="116" height="14" rx="4" fill="rgba(52,211,153,0.25)"/>
         <text x="71" y="99" text-anchor="middle" fill="white" font-size="8" font-family="Inter">Hypervisor</text>
         <rect x="13" y="104" width="116" height="14" rx="4" fill="rgba(52,211,153,0.12)"/>
-        <text x="71" y="115" text-anchor="middle" fill="rgba(186,230,253,0.6)" font-size="7.5" font-family="Inter">Physical Hardware</text>
+        <text x="71" y="115" text-anchor="middle" fill="var(--text-secondary)" font-size="7.5" font-family="Inter">Physical Hardware</text>
         <!-- Container side -->
         <rect x="155" y="5" width="140" height="120" rx="10" fill="rgba(34,211,238,0.06)" stroke="rgba(34,211,238,0.3)" stroke-width="1.5"/>
         <text x="225" y="22" text-anchor="middle" fill="#22d3ee" font-size="9.5" font-weight="700" font-family="Inter">CONTAINERS (Docker)</text>
         <rect x="163" y="27" width="37" height="52" rx="5" fill="rgba(34,211,238,0.15)" stroke="rgba(34,211,238,0.35)" stroke-width="1"/>
         <text x="181" y="49" text-anchor="middle" fill="#22d3ee" font-size="8" font-family="Inter">App</text>
-        <text x="181" y="62" text-anchor="middle" fill="rgba(186,230,253,0.5)" font-size="7">Libs only</text>
+        <text x="181" y="62" text-anchor="middle" fill="var(--text-secondary)" font-size="7">Libs only</text>
         <rect x="204" y="27" width="37" height="52" rx="5" fill="rgba(34,211,238,0.15)" stroke="rgba(34,211,238,0.35)" stroke-width="1"/>
         <text x="222" y="49" text-anchor="middle" fill="#22d3ee" font-size="8" font-family="Inter">App</text>
-        <text x="222" y="62" text-anchor="middle" fill="rgba(186,230,253,0.5)" font-size="7">Libs only</text>
+        <text x="222" y="62" text-anchor="middle" fill="var(--text-secondary)" font-size="7">Libs only</text>
         <rect x="245" y="27" width="37" height="52" rx="5" fill="rgba(34,211,238,0.15)" stroke="rgba(34,211,238,0.35)" stroke-width="1"/>
         <text x="263" y="49" text-anchor="middle" fill="#22d3ee" font-size="8" font-family="Inter">App</text>
-        <text x="263" y="62" text-anchor="middle" fill="rgba(186,230,253,0.5)" font-size="7">Libs only</text>
+        <text x="263" y="62" text-anchor="middle" fill="var(--text-secondary)" font-size="7">Libs only</text>
         <rect x="163" y="83" width="119" height="14" rx="4" fill="rgba(34,211,238,0.2)"/>
         <text x="222" y="94" text-anchor="middle" fill="white" font-size="8" font-family="Inter">Shared Host OS Kernel</text>
         <rect x="163" y="100" width="119" height="14" rx="4" fill="rgba(34,211,238,0.1)"/>
-        <text x="222" y="111" text-anchor="middle" fill="rgba(186,230,253,0.6)" font-size="7.5" font-family="Inter">Physical Hardware</text>
+        <text x="222" y="111" text-anchor="middle" fill="var(--text-secondary)" font-size="7.5" font-family="Inter">Physical Hardware</text>
         <!-- fast boot label -->
-        <text x="222" y="125" text-anchor="middle" fill="rgba(34,211,238,0.6)" font-size="7" font-family="Inter">⚡ Millisecond start</text>
+        <text x="222" y="125" text-anchor="middle" fill="#67e8f9" font-size="7" font-family="Inter">⚡ Millisecond start</text>
       </svg>
     </div>
 
@@ -842,7 +827,7 @@
             <stop offset="100%" stop-color="#fbbf24" stop-opacity="0.25"/>
           </linearGradient>
         </defs>
-        <text x="10" y="14" fill="rgba(186,230,253,0.5)" font-size="8" font-family="Inter">Traffic</text>
+        <text x="10" y="14" fill="var(--text-secondary)" font-size="8" font-family="Inter">Traffic</text>
         <path d="M10 75 L55 72 L85 68 L110 40 L140 22 L160 28 L190 60 L220 68 L290 72" stroke="rgba(251,191,36,0.7)" stroke-width="2" fill="none"/>
         <path d="M10 75 L55 72 L85 68 L110 40 L140 22 L160 28 L190 60 L220 68 L290 72 L290 85 L10 85 Z" fill="url(#tg)"/>
         <line x1="140" y1="14" x2="140" y2="25" stroke="#f472b6" stroke-width="1.5" stroke-dasharray="3,2"/>
@@ -850,9 +835,9 @@
         <text x="108" y="56" fill="#fbbf24" font-size="7.5" font-family="Inter">⬆ Auto-scale up</text>
         <text x="180" y="55" fill="#22d3ee" font-size="7.5" font-family="Inter">⬇ Scale in</text>
         <line x1="10" y1="85" x2="290" y2="85" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
-        <text x="10" y="95" fill="rgba(186,230,253,0.4)" font-size="7.5" font-family="Inter">Morning</text>
-        <text x="120" y="95" fill="rgba(186,230,253,0.4)" font-size="7.5" font-family="Inter">Black Friday</text>
-        <text x="255" y="95" fill="rgba(186,230,253,0.4)" font-size="7.5" font-family="Inter">Night</text>
+        <text x="10" y="95" fill="var(--text-secondary)" font-size="7.5" font-family="Inter">Morning</text>
+        <text x="120" y="95" fill="var(--text-secondary)" font-size="7.5" font-family="Inter">Black Friday</text>
+        <text x="255" y="95" fill="var(--text-secondary)" font-size="7.5" font-family="Inter">Night</text>
       </svg>
     </div>
 
@@ -883,7 +868,7 @@
         <line x1="140" y1="60" x2="95" y2="70" stroke="rgba(52,211,153,0.4)" stroke-width="1" stroke-dasharray="3,2"/>
         <line x1="160" y1="60" x2="205" y2="70" stroke="rgba(52,211,153,0.4)" stroke-width="1" stroke-dasharray="3,2"/>
         <line x1="150" y1="71" x2="150" y2="97" stroke="rgba(52,211,153,0.4)" stroke-width="1" stroke-dasharray="3,2"/>
-        <text x="150" y="13" text-anchor="middle" fill="rgba(96,165,250,0.7)" font-size="8" font-family="Inter" font-weight="600">Edge Nodes = ⚡ Fast Everywhere</text>
+        <text x="150" y="13" text-anchor="middle" fill="#93c5fd" font-size="8" font-family="Inter" font-weight="600">Edge Nodes = ⚡ Fast Everywhere</text>
       </svg>
     </div>
 
@@ -905,28 +890,28 @@
         <!-- trigger -->
         <rect x="5" y="33" width="58" height="42" rx="8" fill="rgba(167,139,250,0.15)" stroke="rgba(167,139,250,0.4)" stroke-width="1.5"/>
         <text x="34" y="52" text-anchor="middle" fill="white" font-size="14">👤</text>
-        <text x="34" y="66" text-anchor="middle" fill="rgba(186,230,253,0.6)" font-size="7.5" font-family="Inter">API Call</text>
+        <text x="34" y="66" text-anchor="middle" fill="var(--text-secondary)" font-size="7.5" font-family="Inter">API Call</text>
         <!-- arrow -->
         <path d="M65 54 L93 54" stroke="rgba(244,114,182,0.7)" stroke-width="1.5" marker-end="url(#arr1)"/>
         <!-- function -->
         <rect x="95" y="22" width="68" height="64" rx="10" fill="rgba(244,114,182,0.15)" stroke="rgba(244,114,182,0.55)" stroke-width="2"/>
         <text x="129" y="45" text-anchor="middle" fill="#f472b6" font-size="14" font-weight="700" font-family="Inter">λ</text>
-        <text x="129" y="61" text-anchor="middle" fill="rgba(186,230,253,0.8)" font-size="9" font-family="Inter">Function</text>
-        <text x="129" y="75" text-anchor="middle" fill="rgba(186,230,253,0.5)" font-size="7.5" font-family="Inter">runs &amp; dies</text>
-        <text x="129" y="16" text-anchor="middle" fill="rgba(244,114,182,0.7)" font-size="8" font-family="Inter">⚡ Spins up instantly</text>
+        <text x="129" y="61" text-anchor="middle" fill="var(--text-secondary)" font-size="9" font-family="Inter">Function</text>
+        <text x="129" y="75" text-anchor="middle" fill="var(--text-secondary)" font-size="7.5" font-family="Inter">runs &amp; dies</text>
+        <text x="129" y="16" text-anchor="middle" fill="#f9a8d4" font-size="8" font-family="Inter">⚡ Spins up instantly</text>
         <!-- arrow -->
         <path d="M165 54 L192 54" stroke="rgba(52,211,153,0.7)" stroke-width="1.5" marker-end="url(#arr2)"/>
         <!-- result -->
         <rect x="194" y="33" width="58" height="42" rx="8" fill="rgba(52,211,153,0.15)" stroke="rgba(52,211,153,0.4)" stroke-width="1.5"/>
         <text x="223" y="52" text-anchor="middle" fill="white" font-size="14">✅</text>
-        <text x="223" y="66" text-anchor="middle" fill="rgba(186,230,253,0.6)" font-size="7.5" font-family="Inter">Response</text>
+        <text x="223" y="66" text-anchor="middle" fill="var(--text-secondary)" font-size="7.5" font-family="Inter">Response</text>
         <!-- cost -->
-        <text x="260" y="46" fill="rgba(52,211,153,0.9)" font-size="8" font-family="Inter">$0.0000002</text>
-        <text x="260" y="58" fill="rgba(52,211,153,0.6)" font-size="7.5" font-family="Inter">per call</text>
+        <text x="260" y="46" fill="#6ee7b7" font-size="8" font-family="Inter">$0.0000002</text>
+        <text x="260" y="58" fill="#6ee7b7" font-size="7.5" font-family="Inter">per call</text>
         <!-- timeline -->
         <rect x="5" y="88" width="290" height="13" rx="4" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
         <rect x="95" y="89" width="68" height="11" rx="3" fill="rgba(244,114,182,0.25)"/>
-        <text x="129" y="99" text-anchor="middle" fill="rgba(186,230,253,0.7)" font-size="7.5" font-family="Inter">active (ms) — only this is billed</text>
+        <text x="129" y="99" text-anchor="middle" fill="var(--text-secondary)" font-size="7.5" font-family="Inter">active (ms) — only this is billed</text>
       </svg>
     </div>
 
@@ -985,7 +970,7 @@
           <svg id="archSvg" viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg" class="demo-arch-svg">
             <circle cx="58" cy="56" r="36" fill="rgba(125,211,252,0.1)" stroke="rgba(125,211,252,0.4)" stroke-width="1.5"/>
             <text x="58" y="52" text-anchor="middle" fill="white" font-size="18">🌍</text>
-            <text x="58" y="68" text-anchor="middle" fill="rgba(186,230,253,0.7)" font-size="9" font-family="Inter">Internet</text>
+            <text x="58" y="68" text-anchor="middle" fill="var(--text-secondary)" font-size="9" font-family="Inter">Internet</text>
             <g id="archComponents"></g>
           </svg>
         </div>
@@ -1287,7 +1272,7 @@
     <div class="roadmap-item">
       <div class="roadmap-dot dot-2">🎯</div>
       <div class="roadmap-content">
-        <div class="roadmap-level" style="color:#6366f1;">Stage 2 · First Certification</div>
+        <div class="roadmap-level" style="color:#a5b4fc;">Stage 2 · First Certification</div>
         <div class="roadmap-title">AWS Cloud Practitioner (CCP) or AZ-900</div>
         <div class="roadmap-time">⏱ 4–6 weeks</div>
         <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:12px;line-height:1.6;">Get your first cloud certification. These entry-level exams validate your fundamentals. AWS Cloud Practitioner is the most marketable entry-level cert. Start using the free tier alongside studying.</p>
@@ -1369,7 +1354,7 @@
       </div>
     </div>
     <div class="char-card">
-      <div class="char-num" style="color:#6366f1;">②</div>
+      <div class="char-num" style="color:#a5b4fc;">②</div>
       <div class="char-body">
         <div class="char-name">Broad Network Access</div>
         <div class="char-def">Capabilities are available over the network and accessed through standard mechanisms that promote use by heterogeneous thin or thick client platforms (mobile phones, tablets, laptops, workstations).</div>
@@ -1411,12 +1396,12 @@
       <div class="nist-model-def">The consumer provisions processing, storage, networks, and other fundamental computing resources. The consumer does not manage the underlying cloud infrastructure but has control over operating systems, storage, and deployed applications. <em style="color:var(--text-dim);">Examples: EC2, Azure VMs, Google Compute Engine.</em></div>
     </div>
     <div class="nist-model-card">
-      <div class="nist-model-label" style="color:#0078D4;">PaaS</div>
+      <div class="nist-model-label" style="color:#7dd3fc;">PaaS</div>
       <div class="nist-model-name">Platform as a Service</div>
       <div class="nist-model-def">The consumer deploys consumer-created or acquired applications using programming languages, libraries, services, and tools supported by the provider. The consumer does not manage underlying infrastructure but controls deployed applications. <em style="color:var(--text-dim);">Examples: Heroku, Azure App Service, Google App Engine.</em></div>
     </div>
     <div class="nist-model-card">
-      <div class="nist-model-label" style="color:#4285F4;">SaaS</div>
+      <div class="nist-model-label" style="color:#93c5fd;">SaaS</div>
       <div class="nist-model-name">Software as a Service</div>
       <div class="nist-model-def">The consumer uses the provider's applications running on a cloud infrastructure, accessible through a thin client interface such as a web browser. The consumer does not manage or control any underlying cloud infrastructure. <em style="color:var(--text-dim);">Examples: Gmail, Salesforce, Microsoft 365, Slack.</em></div>
     </div>
@@ -1435,7 +1420,7 @@
       <div class="nist-model-def">Infrastructure provisioned for exclusive use by a specific community of consumers from organizations that have shared concerns (mission, security requirements, policy, compliance). May be managed by one or more organizations or a third party.</div>
     </div>
     <div class="nist-model-card">
-      <div class="nist-model-label" style="color:#0ea5e9;">Public</div>
+      <div class="nist-model-label" style="color:#7dd3fc;">Public</div>
       <div class="nist-model-name">Public Cloud</div>
       <div class="nist-model-def">Infrastructure provisioned for open use by the general public. May be owned and operated by a business, academic, or government organization, or a combination. It exists on the premises of the cloud provider.</div>
     </div>
@@ -1794,7 +1779,7 @@
   <div class="section-tag">Featured</div>
   <h2 class="section-title">Head in the Clouds</h2>
   <p class="section-subtitle">A complete three-cloud reference that lines up Microsoft Azure, Amazon Web Services and Google Cloud side by side: 345 services across 23 resource families, matched by what each one is for. Every cell runs from the smallest t-shirt size to the top SKU with monthly USD list pricing and the edge that cloud holds, and a live filter finds any service in seconds.</p>
-  <a href="/data/head-in-the-clouds/" target="_top" style="display:inline-block;padding:12px 26px;border-radius:999px;background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;font-weight:700;text-decoration:none;">Open Head in the Clouds →</a>
+  <a href="/data/head-in-the-clouds/" target="_top" style="display:inline-block;padding:12px 26px;border-radius:999px;background:linear-gradient(135deg,#334155,#1e293b);color:#fff;font-weight:700;text-decoration:none;">Open Head in the Clouds →</a>
 </section>
 
 <footer>
@@ -1829,7 +1814,7 @@ const lagBarHeights = [lagBarHeight1, lagBarHeight2, lagBarHeight3, lagBarHeight
   // Node definitions: id, label, sublabel, x, y, w, h, color, icon
   const W = canvas.width, H = canvas.height;
   const nodes = [
-    { id:'client',  label:'Client',        sub:'Browser / App',   x:60,  y:200, w:110, h:60, color:'#e2e8f0', textColor:'#0f172a', icon:'💻' },
+    { id:'client',  label:'Client',        sub:'Browser / App',   x:60,  y:200, w:110, h:60, color:'#e2e8f0', textColor:'#f8fafc', icon:'💻' },
     { id:'cdn',     label:'CDN',           sub:'CloudFront',       x:220, y:130, w:110, h:60, color:'#f97316', textColor:'#fff',    icon:'🌐' },
     { id:'lb',      label:'Load Balancer', sub:'ALB',              x:380, y:200, w:120, h:60, color:'#3b82f6', textColor:'#fff',    icon:'⚖️' },
     { id:'app1',    label:'App Server 1',  sub:'Node.js t3.medium',x:540, y:100, w:120, h:60, color:'#22c55e', textColor:'#fff',    icon:'🖥️' },
@@ -1993,7 +1978,7 @@ const lagBarHeights = [lagBarHeight1, lagBarHeight2, lagBarHeight3, lagBarHeight
     ctx.fillText(n.label, n.x + n.w/2, n.y + 32);
     // Sub label
     ctx.font = '9px Inter, sans-serif';
-    ctx.fillStyle = 'rgba(186,230,253,0.6)';
+    ctx.fillStyle = '#dbe2ea';
     ctx.fillText(n.sub, n.x + n.w/2, n.y + 46);
     ctx.restore();
   }
@@ -2120,7 +2105,7 @@ const lagBarHeights = [lagBarHeight1, lagBarHeight2, lagBarHeight3, lagBarHeight
       const gy = PADDING_T + chartH * (1 - g/4);
       ctx.beginPath(); ctx.moveTo(PADDING_L, gy); ctx.lineTo(PADDING_L+chartW, gy); ctx.stroke();
       const val = Math.round(maxTarget * g / 4);
-      ctx.fillStyle = 'rgba(186,230,253,0.4)';
+      ctx.fillStyle = '#bac6d5';
       ctx.font = '9px Inter, sans-serif';
       ctx.textAlign = 'right';
       ctx.fillText('$'+val.toLocaleString(), PADDING_L - 6, gy + 3);
@@ -2177,7 +2162,7 @@ const lagBarHeights = [lagBarHeight1, lagBarHeight2, lagBarHeight3, lagBarHeight
       // Value label above bar
       const data = currentView==='monthly' ? monthlyData : annualData;
       ctx.save();
-      ctx.fillStyle = isHov ? colors[i] : 'rgba(186,230,253,0.6)';
+      ctx.fillStyle = isHov ? '#f8fafc' : '#dbe2ea';
       ctx.font = isHov ? 'bold 10px Inter, sans-serif' : '9px Inter, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('$'+(lagBarHeights[i].value/1000).toFixed(1)+'k', bx+barW/2, by-6);
@@ -2185,7 +2170,7 @@ const lagBarHeights = [lagBarHeight1, lagBarHeight2, lagBarHeight3, lagBarHeight
 
       // X axis label
       ctx.save();
-      ctx.fillStyle = isHov ? colors[i] : 'rgba(186,230,253,0.55)';
+      ctx.fillStyle = isHov ? '#f8fafc' : '#bac6d5';
       ctx.font = isHov ? 'bold 10px Inter, sans-serif' : '9px Inter, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(labels[i], bx+barW/2, PADDING_T + chartH + 18);
