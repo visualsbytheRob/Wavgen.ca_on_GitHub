@@ -85,6 +85,13 @@ module.exports = function(eleventyConfig) {
   
   // Home page images (hero backgrounds, featured content)
   eleventyConfig.addCollection("homeImages", createImageCollection("home", "home"));
+  // Home hero slideshows: the same 24 approved images as before, with 12 series images woven in.
+  // The series picks rotate daily (the site rebuilds every morning); all 113 are in the home atlas.
+  eleventyConfig.addCollection("homeHeroImages", () => {
+    const existing = promoteGalleryImages(require("./src/_data/approvedImages.json")).home.slice(0, 24);
+    const series = seriesImages.pools.home, offset = Math.floor(Date.now() / 864e5) % 9;
+    return promoteGalleryImages.addSeries({ home: existing }, { home: series.filter((_, i) => i % 9 === offset).slice(0, 12) }).home;
+  });
 
   // Take the first N items of an array (Nunjucks' built-in `slice` filter chunks into N equal arrays — not what we want)
   eleventyConfig.addFilter("head", (arr, n) => Array.isArray(arr) ? arr.slice(0, n) : []);

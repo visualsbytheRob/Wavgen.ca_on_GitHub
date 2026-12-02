@@ -50,3 +50,10 @@
   </div>
   {%- endfor %}
 </section>
+<script>
+/* Shuffle each ribbon on load (both copies in the same order) so every visit drifts differently. */
+(function(){var rows=document.currentScript.previousElementSibling.querySelectorAll('.series-atlas__track');
+for(var r=0;r<rows.length;r++){var lists=rows[r].querySelectorAll('.series-atlas__list'),n=lists[0].children.length,order=[];
+for(var i=0;i<n;i++)order.push(i);for(i=n-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=order[i];order[i]=order[j];order[j]=t;}
+for(var l=0;l<lists.length;l++){var items=Array.prototype.slice.call(lists[l].children);for(i=0;i<n;i++)lists[l].appendChild(items[order[i]]);}}})();
+</script>
