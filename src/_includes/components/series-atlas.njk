@@ -1,0 +1,52 @@
+{#
+  Series atlas: the Open Graph series images (src/_data/seriesImages.json) shown as drifting
+  ribbons of landscape cards, one ribbon per section, each card linking to its page.
+  - Home: `atlasSections` lists all four sections and the home image becomes the backdrop.
+  - Section hubs and listed pages: one ribbon for that section; the current page is marked.
+  Set before including: atlasSections (list of section keys), atlasHeading, atlasIntro (optional),
+  atlasBackdrop (optional item).
+#}
+{%- set _accent = {music: '#f472b6', video: '#2dd4bf', data: '#22d3ee', art: '#fbbf24', home: '#a78bfa'} -%}
+{%- set _names = {music: 'Music', video: 'Video', data: 'Data & Tech', art: 'Art', home: 'Home'} -%}
+<link rel="stylesheet" href="/assets/series-atlas.css">
+<section class="series-atlas{% if atlasBackdrop %} series-atlas--home{% endif %}" aria-labelledby="series-atlas-{{ atlasSections | join('-') }}">
+  {%- if atlasBackdrop %}
+  <img class="series-atlas__backdrop" src="{{ atlasBackdrop.url }}" alt="{{ atlasBackdrop.fileSlug }}" width="1200" height="630" loading="lazy" decoding="async">
+  {%- endif %}
+  <div class="series-atlas__head container mx-auto px-4">
+    <p class="series-atlas__eyebrow">The Wavgen Atlas</p>
+    <h2 id="series-atlas-{{ atlasSections | join('-') }}" class="series-atlas__title">{{ atlasHeading }}</h2>
+    {%- if atlasIntro %}<p class="series-atlas__intro">{{ atlasIntro }}</p>{% endif %}
+    {%- if atlasSections.length > 1 %}
+    <ul class="series-atlas__legend" aria-label="Sections">
+      {%- for key in atlasSections %}
+      <li><a href="/{{ key }}/" style="--sa-accent: {{ _accent[key] }}"><span class="series-atlas__dot" aria-hidden="true"></span>{{ _names[key] }} <span class="series-atlas__count">{{ seriesImages.sections[key].length }}</span></a></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </div>
+  {%- for key in atlasSections %}
+  {%- set _items = seriesImages.sections[key] %}
+  <div class="series-atlas__row" style="--sa-accent: {{ _accent[key] }}; --sa-duration: {{ _items.length * 5 }}s;">
+    <a class="series-atlas__label" href="/{{ key }}/">{{ _names[key] }} <span>{{ _items.length }} worlds</span></a>
+    <div class="series-atlas__viewport{% if loop.index is even %} series-atlas__viewport--reverse{% endif %}">
+      <div class="series-atlas__track">
+        {%- for copy in [0, 1] %}
+        <ul class="series-atlas__list"{% if copy %} aria-hidden="true"{% endif %}>
+          {%- for item in _items %}
+          {%- set _here = item.href == page.url %}
+          <li>
+            <a class="series-atlas__card{% if _here %} is-current{% endif %}" href="{{ item.href }}"{% if copy %} tabindex="-1"{% endif %}{% if _here and not copy %} aria-current="page"{% endif %}>
+              <img src="{{ item.thumbnail }}" alt="{{ item.fileSlug }}" width="640" height="336" loading="lazy" decoding="async">
+              <span class="series-atlas__name">{{ item.label }}</span>
+              {%- if _here %}<span class="series-atlas__here">You are here</span>{% endif %}
+            </a>
+          </li>
+          {%- endfor %}
+        </ul>
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+  {%- endfor %}
+</section>

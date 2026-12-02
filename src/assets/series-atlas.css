@@ -1,0 +1,40 @@
+/* Series atlas ribbons (src/_includes/components/series-atlas.njk). */
+.series-atlas{position:relative;overflow:hidden;padding:4.5rem 0 3.5rem;background:#0d0820;color:#f4f0ff;isolation:isolate;border-top:1px solid rgba(255,255,255,.08)}
+.series-atlas--home{padding-top:6rem}
+.series-atlas__backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;z-index:-2}
+.series-atlas--home::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,8,32,.35) 0%,rgba(13,8,32,.82) 38%,#0d0820 70%)}
+.series-atlas__head{margin-bottom:2rem}
+.series-atlas__eyebrow{margin:0 0 .5rem;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#FEDD00}
+.series-atlas__title{margin:0;font-size:clamp(1.8rem,4vw,3rem);font-weight:800;line-height:1.1;color:#fff}
+.series-atlas__intro{max-width:44rem;margin:.9rem 0 0;font-size:1.08rem;color:#d6cdee}
+.series-atlas__legend{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.5rem 0 0;padding:0;list-style:none}
+.series-atlas__legend a{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .85rem;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(0,0,0,.35);color:#fff;font-size:.9rem;font-weight:600;text-decoration:none;transition:border-color .2s}
+.series-atlas__legend a:hover,.series-atlas__legend a:focus-visible{border-color:var(--sa-accent)}
+.series-atlas__dot{width:.6rem;height:.6rem;border-radius:50%;background:var(--sa-accent);box-shadow:0 0 10px var(--sa-accent)}
+.series-atlas__count{color:#b9aedb;font-weight:500}
+.series-atlas__row{margin-top:1.4rem}
+.series-atlas__label{display:inline-flex;align-items:baseline;gap:.6rem;margin:0 0 .6rem max(1rem,calc((100vw - 1280px)/2 + 1rem));color:var(--sa-accent);font-weight:800;font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
+.series-atlas__label span{color:#b9aedb;font-size:.8rem;font-weight:600;letter-spacing:.08em}
+.series-atlas__label:hover{text-decoration:underline}
+.series-atlas__viewport{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.series-atlas__track{display:flex;width:max-content;animation:series-atlas-drift var(--sa-duration,120s) linear infinite}
+.series-atlas__viewport--reverse .series-atlas__track{animation-direction:reverse}
+.series-atlas__viewport:hover .series-atlas__track,.series-atlas__viewport:focus-within .series-atlas__track{animation-play-state:paused}
+.series-atlas__list{display:flex;gap:.9rem;margin:0;padding:.4rem .45rem;list-style:none}
+@keyframes series-atlas-drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.series-atlas__card{position:relative;display:block;width:clamp(210px,21vw,300px);aspect-ratio:40/21;overflow:hidden;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#1a1033;box-shadow:0 10px 30px rgba(0,0,0,.45);text-decoration:none;transition:transform .3s,border-color .3s,box-shadow .3s}
+.series-atlas__card img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.series-atlas__card::before{content:"";position:absolute;left:0;top:0;width:36%;height:3px;z-index:2;background:var(--sa-accent)}
+.series-atlas__card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,3,16,.88) 0%,rgba(6,3,16,.15) 48%,transparent 70%)}
+.series-atlas__card:hover,.series-atlas__card:focus-visible{transform:translateY(-4px);border-color:var(--sa-accent);box-shadow:0 14px 36px rgba(0,0,0,.55),0 0 0 1px var(--sa-accent)}
+.series-atlas__card:hover img,.series-atlas__card:focus-visible img{transform:scale(1.06)}
+.series-atlas__card:focus-visible{outline:2px solid #FEDD00;outline-offset:3px}
+.series-atlas__name{position:absolute;left:.85rem;right:.85rem;bottom:.7rem;z-index:2;color:#fff;font-weight:700;font-size:.98rem;line-height:1.25;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.series-atlas__here{position:absolute;top:.6rem;right:.6rem;z-index:2;padding:.2rem .55rem;border-radius:999px;background:#FEDD00;color:#1a0b3d;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.series-atlas__card.is-current{border-color:#FEDD00}
+@media (prefers-reduced-motion:reduce){
+  .series-atlas__viewport{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-mask-image:none;mask-image:none}
+  .series-atlas__track{animation:none}
+  .series-atlas__list[aria-hidden="true"]{display:none}
+  .series-atlas__list li{scroll-snap-align:start}
+}

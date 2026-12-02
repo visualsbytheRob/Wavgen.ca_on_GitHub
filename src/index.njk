@@ -346,6 +346,13 @@ footerTagline: Exploring the intersection of creativity and technology.
     </div>
 </section>
 
+<!-- Series atlas: all 113 page images, one ribbon per section, home image as backdrop -->
+{% set atlasSections = ['music', 'video', 'data', 'art'] %}
+{% set atlasBackdrop = seriesImages.sections.home[0] %}
+{% set atlasHeading = '113 worlds, one visual language' %}
+{% set atlasIntro = 'Every page on wavgen.ca has its own painting, made as one series. Drift through all of them, grouped by the colours of the four sections. Hover to pause, click to visit.' %}
+{% include "components/series-atlas.njk" %}
+
 <!-- About Section -->
 <section id="about" class="py-20 bg-gray-900">
   <div class="container mx-auto px-4">
