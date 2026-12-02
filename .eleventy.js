@@ -12,6 +12,7 @@ const { toPublicApp } = require('./src/_utils/apps'); // public/private rule for
 const structuredData = require('./src/_utils/structured-data'); // schema.org JSON-LD: builders + build-time validation
 const contentSnapshots = require('./src/_data/contentSnapshots.json');
 const promoteGalleryImages = require('./src/assets/gallery-variety.js');
+const seriesImages = require('./src/_data/seriesImages.json'); // Open Graph series images woven into gallery pools
 function mixContentImages(key, art) {
   if (['home','music','video','art','data'].includes(key)) return art;
   const cards = contentSnapshots[key] || [], result = [];
@@ -29,8 +30,11 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addFilter('snapshotKey', url => String(url).replace(/^\/+|\/+$/g, '') || 'home');
   eleventyConfig.addFilter("approvedForPage", (url, images) => {
     const key = String(url || "/").replace(/^\/+|\/+$/g, "") || "home";
-    const promoted = promoteGalleryImages(images);
-    return mixContentImages(key, promoted[key] || promoted[key.split("/")[0]] || []);
+    const promoted = promoteGalleryImages.addSeries(promoteGalleryImages(images), seriesImages.pools);
+    const pool = mixContentImages(key, promoted[key] || promoted[key.split("/")[0]] || []);
+    // A page whose hero only had generic section imagery leads with its own series image.
+    const lead = seriesImages.leads[key];
+    return lead ? [{ ...lead, lead: true }, ...pool.filter(img => img.url !== lead.url)] : pool;
   });
   eleventyConfig.addFilter("pageHeading", value => String(value || "").split("\u2014")[0].replace(/ World$/, "").trim());
   // Publish only runtime assets. Developer READMEs are still rendered by Eleventy;
@@ -56,7 +60,7 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addWatchTarget("src/css/"); // Watch the CSS directory
   eleventyConfig.addWatchTarget("src/input.css"); // Watch the main input.css
   
-  const approvedImages = promoteGalleryImages(require("./src/_data/approvedImages.json"));
+  const approvedImages = promoteGalleryImages.addSeries(promoteGalleryImages(require("./src/_data/approvedImages.json")), seriesImages.pools);
   eleventyConfig.addPassthroughCopy("src/js/approved-images.js");
 
   // Helper function to create image collections from a directory

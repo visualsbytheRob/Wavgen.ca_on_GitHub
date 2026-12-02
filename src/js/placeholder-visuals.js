@@ -2092,6 +2092,7 @@
         picture.alt = '';
         picture.className = 'w-full h-full object-cover';
         picture.decoding = 'async';
+        picture.loading = 'lazy';
         canvasContainer.appendChild(picture);
       }
       
@@ -2530,6 +2531,7 @@
         picture.alt = '';
         picture.className = 'w-full h-full object-cover';
         picture.decoding = 'async';
+        picture.loading = 'lazy';
         canvasContainer.appendChild(picture);
       }
       
