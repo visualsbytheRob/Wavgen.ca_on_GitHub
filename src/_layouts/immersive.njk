@@ -30,7 +30,7 @@ Layout for standalone immersive learning worlds integrated into Wavgen.ca.
   {# Open Graph #}
   {%- set baseUrl = site.url | default('https://www.wavgen.ca') -%}
   {%- set pageUrl = page.url | default('/') -%}
-  {%- set ogImagePath = ogImage or site.ogImage or '/images/home/studio.webp' -%}
+  {%- set ogImagePath = ogImages[pageUrl] or ogImage or site.ogImage or '/images/home/studio.webp' -%}
   {%- set ogImageFull = baseUrl + ogImagePath -%}
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="The Waveform Generation" />

@@ -84,6 +84,9 @@ jobs:
     - name: Build Eleventy site
       run: npm run build
 
+    - name: Check every sitemap page's og:image resolves
+      run: node scripts/check-og-images.cjs
+
     - name: Setup GitHub Pages
       uses: actions/configure-pages@v5
 

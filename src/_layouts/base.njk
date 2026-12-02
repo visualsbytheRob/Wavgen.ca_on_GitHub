@@ -33,6 +33,8 @@ This is the main layout template for all pages in the Wavgen.ca site.
 
   {#
     Open Graph Image Logic:
+    0. The page's own series image from src/_data/ogImages.json (one per sitemap page, served from
+       media.wavgen.ca/site-images/og/; scripts/check-og-images.cjs fails if any page's image does not resolve)
     1. Use page-specific ogImage if set in frontmatter
     2. Auto-detect section image based on URL path (e.g., /music/ambient/ -> /images/music/ambient/ambient.webp)
     3. Fall back to site default
@@ -58,7 +60,7 @@ This is the main layout template for all pages in the Wavgen.ca site.
   {%- endif -%}
   
   {# Determine final OG image: frontmatter > auto-detect > site default #}
-  {%- set ogImagePath = ogImage or autoImage or site.ogImage or '/images/home/studio.webp' -%}
+  {%- set ogImagePath = ogImages[pageUrl] or ogImage or autoImage or site.ogImage or '/images/home/studio.webp' -%}
   {%- set ogImageFull = baseUrl + ogImagePath -%}
   
   {# Open Graph #}
