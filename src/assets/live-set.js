@@ -97,8 +97,9 @@
   // Mic: loudness drives --level (scale/brightness), a waveform and a white flash on sudden hits.
   async function mic(on) {
     if (!on) {
-      cancelAnimationFrame(raf); stream?.getTracks().forEach(t => t.stop()); audio?.close();
+      cancelAnimationFrame(raf); raf = 0; stream?.getTracks().forEach(t => t.stop()); audio?.close();
       stream = audio = analyser = null; stage.style.setProperty('--level', 0); ctx.clearRect(0, 0, wave.width, wave.height);
+      kick();
       return true;
     }
     try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); }
@@ -107,13 +108,18 @@
     audio = new (window.AudioContext || window.webkitAudioContext)();
     analyser = audio.createAnalyser(); analyser.fftSize = 2048; analyser.smoothingTimeConstant = 0.75;
     audio.createMediaStreamSource(stream).connect(analyser);
-    freq = new Uint8Array(analyser.frequencyBinCount); time = new Uint8Array(analyser.fftSize);
-    draw();
+    cancelAnimationFrame(raf); raf = 0; kick();
     return true;
   }
+  // The site music player (assets/live-player.js) drives the stage on its own; the mic wins when on.
+  const player = () => window.wavgenLivePlayer;
+  function kick() { if (!raf) draw(); }
   function draw() {
+    const an = analyser || player()?.analyser;
+    if (!an) { raf = 0; stage.style.setProperty('--level', 0); stage.style.setProperty('--punch', 0); ctx.clearRect(0, 0, wave.width, wave.height); return; }
     raf = requestAnimationFrame(draw);
-    analyser.getByteFrequencyData(freq); analyser.getByteTimeDomainData(time);
+    if (!freq || freq.length !== an.frequencyBinCount) { freq = new Uint8Array(an.frequencyBinCount); time = new Uint8Array(an.fftSize); }
+    an.getByteFrequencyData(freq); an.getByteTimeDomainData(time);
     const k = +intensityIn.value || 1;
     let bass = 0; for (let i = 1; i < 24; i++) bass += freq[i];
     let highs = 0; for (let i = 120; i < 400; i++) highs += freq[i];
@@ -158,6 +164,7 @@
     black() { const on = stage.classList.toggle('is-black'); btn('black').setAttribute('aria-pressed', String(on)); },
     drops() { const on = btn('drops').getAttribute('aria-pressed') !== 'true'; btn('drops').setAttribute('aria-pressed', String(on)); },
     music() {
+      if (player()) { closeDock(); player().toggle(); return; }
       const dock = $('[data-ls-dock]'), f = dock.querySelector('iframe');
       const on = dock.hidden; dock.hidden = !on;
       if (on && !f.src) jbPlay(jbCur < 0 ? 0 : jbCur);
@@ -166,7 +173,7 @@
       jbStage();
     },
     // Tuck the music player out of sight; it keeps playing (the frame stays loaded where it is).
-    tuck() { const on = !$('[data-ls-dock]').classList.contains('is-tucked'); $('[data-ls-dock]').classList.toggle('is-tucked', on); btn('tuck').setAttribute('aria-pressed', String(on)); try { localStorage.setItem('wavgen:live-tuck', on ? '1' : ''); } catch {} },
+    tuck() { const on = !stage.classList.contains('is-tuck'); stage.classList.toggle('is-tuck', on); btn('tuck').setAttribute('aria-pressed', String(on)); try { localStorage.setItem('wavgen:live-tuck', on ? '1' : ''); } catch {} },
     bigvideo() { const on = btn('bigvideo').getAttribute('aria-pressed') !== 'true'; btn('bigvideo').setAttribute('aria-pressed', String(on)); jbStage(); },
   };
 
@@ -194,13 +201,32 @@
     jbMark();
   }
   function jbMark() {
-    const playingNow = !$('[data-ls-dock]').hidden;
-    jbList.querySelectorAll('[data-jb-i]').forEach(b => b.setAttribute('aria-current', String(playingNow && +b.dataset.jbI === jbCur)));
+    const playingNow = !$('[data-ls-dock]').hidden, pc = player()?.current;
+    jbList.querySelectorAll('[data-jb-i]').forEach(b => {
+      const it = jb[+b.dataset.jbI];
+      const on = pc && it.kind === 'bandcamp' ? it.title === pc.title && it.group === pc.release : playingNow && +b.dataset.jbI === jbCur;
+      b.setAttribute('aria-current', String(!!on));
+    });
   }
+  function closeDock() {
+    const dock = $('[data-ls-dock]');
+    if (dock.hidden) return;
+    dock.hidden = true; dock.querySelector('iframe').removeAttribute('src'); jbMark(); jbStage();
+  }
+  // Bandcamp picks play from the masters in the site player; anything without a master uses Bandcamp.
+  player()?.on(p => {
+    btn('music').setAttribute('aria-pressed', String(p.playing || !$('[data-ls-dock]').hidden));
+    if (p.playing) { closeDock(); markRunning(); }
+    const c = p.current;
+    if (c && p.playing) { jbNow.innerHTML = ''; jbNow.append('Now playing: ', Object.assign(document.createElement('strong'), { textContent: c.title }), ` (${c.release}, from the masters) `); jbNow.append(Object.assign(document.createElement('a'), { href: c.page, target: '_blank', rel: 'noopener', textContent: 'Open on Bandcamp ↗' })); }
+    jbMark(); kick(); send();
+  });
   function jbPlay(i) {
     if (!jb.length) return;
     jbCur = (i + jb.length) % jb.length;
     const it = jb[jbCur], dock = $('[data-ls-dock]'), f = dock.querySelector('iframe');
+    if (it.kind === 'bandcamp' && player()?.playTitle(it.title, it.group)) { if (jbTab !== 'bandcamp') { jbTab = 'bandcamp'; jbTabs(); jbRender(); } return; }
+    player()?.pause();
     dock.dataset.kind = it.kind;
     f.title = `${it.title} on ${jbName[it.kind]}`;
     if (it.kind === 'youtube') { f.src = it.src + '&controls=0&iv_load_policy=3&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin); ytWatch(f); }
@@ -282,7 +308,7 @@
   function send() {
     if (!chan || !running || idx < 0) return;
     const it = pool[idx];
-    chan.postMessage({ type: 'state', src: it.src, title: it.title, href: it.href, section: it.section, accent: it.accent, playing, music: btn('music').getAttribute('aria-pressed') === 'true', black: stage.classList.contains('is-black'), bpm: +bpmIn.value, at: Date.now() });
+    chan.postMessage({ type: 'state', src: it.src, title: it.title, href: it.href, section: it.section, accent: it.accent, playing, music: btn('music').getAttribute('aria-pressed') === 'true' || !!player()?.playing, black: stage.classList.contains('is-black'), bpm: +bpmIn.value, at: Date.now() });
   }
   setInterval(send, 1500);
   window.addEventListener('pagehide', () => chan?.postMessage({ type: 'end' }));

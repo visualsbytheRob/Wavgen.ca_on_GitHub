@@ -6,7 +6,7 @@ footerDescription: Live set mode • Toronto, Canada
 footerTagline: Lights down.
 ogImage: /images/og/video/vj-performance.webp
 ---
-<link rel="stylesheet" href="/assets/live-set.css?v=8">
+<link rel="stylesheet" href="/assets/live-set.css?v=9">
 {%- set _accent = {music: '#f472b6', video: '#2dd4bf', data: '#22d3ee', art: '#fbbf24', home: '#a78bfa'} -%}
 {%- set _names = {music: 'Music', video: 'Video', art: 'Art', data: 'Data & Tech'} -%}
 {%- set album = latestTracks.items[0] -%}
@@ -66,6 +66,12 @@ ogImage: /images/og/video/vj-performance.webp
     <div class="ls-dock" data-ls-dock data-kind="bandcamp" hidden>
       <iframe title="Wavgen jukebox" allow="autoplay; encrypted-media; fullscreen"></iframe>
     </div>
+    <div class="ls-pchip" data-pl-chip hidden>
+      <button type="button" data-pl="prev" aria-label="Previous track">⏮</button>
+      <button type="button" data-pl="play" aria-label="Play or pause">▶</button>
+      <button type="button" data-pl="next" aria-label="Next track">⏭</button>
+      <span><strong data-pl-chip-title></strong><small data-pl-chip-rel></small></span>
+    </div>
     <div class="ls-minibar" aria-label="Live set controls">
       <button type="button" class="ls-minibar__back" data-ls-mini="back"><i aria-hidden="true"></i>Live set</button>
       <button type="button" data-ls-mini="prev" aria-label="Previous world">◀</button>
@@ -77,6 +83,27 @@ ogImage: /images/og/video/vj-performance.webp
   </section>
 
   <section class="ls-panel container mx-auto px-4" aria-label="Set controls">
+    <div class="ls-group ls-player" data-pl-ui aria-label="Music player">
+      <h2>Your music</h2>
+      <div class="ls-player__bar">
+        <img class="ls-player__art" data-pl-art alt="" width="64" height="64" hidden>
+        <div class="ls-player__meta"><strong data-pl-title>Your music</strong><small data-pl-rel></small></div>
+        <div class="ls-player__ctl">
+          <button type="button" class="ls-btn" data-pl="prev" aria-label="Previous track">⏮</button>
+          <button type="button" class="ls-btn ls-player__play" data-pl="play" aria-label="Play">▶</button>
+          <button type="button" class="ls-btn" data-pl="next" aria-label="Next track">⏭</button>
+          <button type="button" class="ls-btn" data-pl="shuffle" aria-pressed="true">Shuffle</button>
+        </div>
+        <label class="ls-player__seek"><span class="sr-only">Seek</span><input type="range" min="0" max="1000" value="0" step="1" data-pl-seek></label>
+        <span class="ls-player__time" data-pl-time>0:00 / 0:00</span>
+        <div class="ls-player__vol">
+          <button type="button" class="ls-btn" data-pl="mute" aria-pressed="false" aria-label="Mute">🔊</button>
+          <label><span class="sr-only">Volume</span><input type="range" min="0" max="1" step="0.01" value="0.9" data-pl-vol></label>
+        </div>
+        <a class="ls-player__bc" data-pl-bandcamp target="_blank" rel="noopener" hidden>On Bandcamp ↗</a>
+      </div>
+      <p class="ls-help">All {{ liveAudio.tracks.length }} tracks from the masters, shuffled across every release. It keeps playing when you hide the player, go full screen or browse the site, and the visuals react to the music itself. Pick a song in the Jukebox to jump to it.</p>
+    </div>
     <div class="ls-group">
       <h2>Worlds</h2>
       <div class="ls-chips" role="group" aria-label="Which worlds">
@@ -105,7 +132,7 @@ ogImage: /images/og/video/vj-performance.webp
         <button type="button" class="ls-btn" aria-pressed="false" data-ls-toggle="play">Pause <kbd>Space</kbd></button>
         <button type="button" class="ls-btn" aria-pressed="false" data-ls-toggle="mic">React to sound <kbd>M</kbd></button>
         <button type="button" class="ls-btn" aria-pressed="true" data-ls-toggle="third">Names <kbd>L</kbd></button>
-        <button type="button" class="ls-btn" aria-pressed="false" data-ls-toggle="music">Music player <kbd>P</kbd></button>
+        <button type="button" class="ls-btn" aria-pressed="false" data-ls-toggle="music">Play music <kbd>P</kbd></button>
         <button type="button" class="ls-btn" aria-pressed="false" data-ls-toggle="tuck">Hide player <kbd>H</kbd></button>
         <button type="button" class="ls-btn" aria-pressed="true" data-ls-toggle="bigvideo">YouTube on the stage</button>
         <button type="button" class="ls-btn" aria-pressed="true" data-ls-toggle="drops">Cut on drops</button>
@@ -137,4 +164,6 @@ ogImage: /images/og/video/vj-performance.webp
 </div>
 <script type="application/json" id="ls-data">{{ live | dump | safe }}</script>
 <script type="application/json" id="ls-jukebox">{{ jb | dump | safe }}</script>
-<script src="/assets/live-set.js?v=9" defer></script>
+<script type="application/json" id="ls-tracks">{{ liveAudio.tracks | dump | safe }}</script>
+<script src="/assets/live-player.js?v=1" defer></script>
+<script src="/assets/live-set.js?v=10" defer></script>
