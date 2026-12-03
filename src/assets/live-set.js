@@ -15,6 +15,28 @@
   let analyser, freq, time, stream, audio, raf, level = 0, avg = 0, lastHit = 0, punch = 0, lastCut = 0, sinceCut = 0;
   const intensityIn = $('[data-ls-intensity]');
 
+  // YouTube frames stay invisible until they are actually playing, so its start-up and paused
+  // overlays (title, big play button) never cover the visuals.
+  function ytWatch(f) {
+    f.classList.add('ls-yt'); f.classList.remove('is-playing');
+    const hello = () => { try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*'); } catch {} };
+    f.addEventListener('load', () => { hello(); setTimeout(hello, 700); }, { once: true });
+    clearTimeout(f._ytFallback);
+    f._ytFallback = setTimeout(() => f.classList.add('is-playing'), 9000);
+  }
+  addEventListener('message', e => {
+    let host = ''; try { host = new URL(e.origin).hostname; } catch {}
+    if (!/(^|\.)youtube(-nocookie)?\.com$/.test(host)) return;
+    let d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch { return; }
+    const state = d?.event === 'onStateChange' ? d.info : d?.info?.playerState;
+    if (typeof state !== 'number') return;
+    const f = [...document.querySelectorAll('iframe.ls-yt')].find(x => x.contentWindow === e.source);
+    if (!f) return;
+    clearTimeout(f._ytFallback);
+    if (state === 1) f.classList.add('is-playing');
+    else if (state === 2 || state === 0 || state === 5) f.classList.remove('is-playing');
+  });
+
   function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
   const preload = src => { const i = new Image(); i.src = src; };
 
@@ -28,7 +50,8 @@
     next.style.backgroundImage = `url("${it.src}")`;
     // Video clips play muted as visuals (the music comes from the set's own player).
     // Series worlds play their silent atlas clip (the music comes from the set's own player).
-    next.innerHTML = !it.video && it.clip && !reduce ? `<video class="ls-clip" src="${it.clip}" muted autoplay loop playsinline disablepictureinpicture aria-hidden="true" tabindex="-1"></video>` : it.video ? `<iframe title="${it.title.replace(/"/g, '&quot;')}" tabindex="-1" allow="autoplay; encrypted-media" src="https://www.youtube-nocookie.com/embed/${it.video}?autoplay=1&mute=1&controls=0&loop=1&playlist=${it.video}&modestbranding=1&playsinline=1&rel=0&iv_load_policy=3&start=${10 + Math.floor(Math.random() * 40)}"></iframe>` : '';
+    next.innerHTML = !it.video && it.clip && !reduce ? `<video class="ls-clip" src="${it.clip}" muted autoplay loop playsinline disablepictureinpicture aria-hidden="true" tabindex="-1"></video>` : it.video ? `<iframe title="${it.title.replace(/"/g, '&quot;')}" tabindex="-1" allow="autoplay; encrypted-media" src="https://www.youtube-nocookie.com/embed/${it.video}?autoplay=1&mute=1&controls=0&loop=1&playlist=${it.video}&modestbranding=1&playsinline=1&rel=0&iv_load_policy=3&enablejsapi=1&origin=${encodeURIComponent(location.origin)}&start=${10 + Math.floor(Math.random() * 40)}"></iframe>` : '';
+    next.querySelectorAll('iframe').forEach(ytWatch);
     setTimeout(() => { if (layers[front] !== cur) cur.innerHTML = ''; }, 1800);
     next.style.setProperty('--a', it.accent);
     next.classList.remove('is-on'); void next.offsetWidth;
@@ -180,7 +203,8 @@
     const it = jb[jbCur], dock = $('[data-ls-dock]'), f = dock.querySelector('iframe');
     dock.dataset.kind = it.kind;
     f.title = `${it.title} on ${jbName[it.kind]}`;
-    f.src = it.src;
+    if (it.kind === 'youtube') { f.src = it.src + '&controls=0&iv_load_policy=3&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin); ytWatch(f); }
+    else { f.src = it.src; f.classList.remove('ls-yt', 'is-playing'); clearTimeout(f._ytFallback); }
     dock.hidden = false;
     btn('music').setAttribute('aria-pressed', 'true');
     jbNow.innerHTML = '';

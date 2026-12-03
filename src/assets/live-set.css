@@ -13,6 +13,8 @@
 .ls-layer::before{transform:translateX(calc(var(--punch) * 18px * var(--k)));filter:hue-rotate(110deg) saturate(3)}
 .ls-layer::after{transform:translateX(calc(var(--punch) * -18px * var(--k)));filter:hue-rotate(-110deg) saturate(3)}
 .ls-layer iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.ls-stage iframe.ls-yt{opacity:0;transition:opacity .6s ease}
+.ls-stage iframe.ls-yt.is-playing{opacity:1}
 .ls-layer .ls-clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .ls-stage::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,calc(.55 - var(--level) * .35)) 100%)}
 .ls-layer.is-on{opacity:1;animation:ls-push 18s linear forwards}
