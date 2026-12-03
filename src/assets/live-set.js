@@ -12,25 +12,30 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let pool = shuffle(all.slice()), idx = -1, front = 0, playing = true, beat = 0, timer = null;
-  let analyser, freq, time, stream, audio, raf, level = 0, avg = 0, lastHit = 0;
+  let analyser, freq, time, stream, audio, raf, level = 0, avg = 0, lastHit = 0, punch = 0, lastCut = 0, sinceCut = 0;
+  const intensityIn = $('[data-ls-intensity]');
 
   function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
   const preload = src => { const i = new Image(); i.src = src; };
 
   function show(step = 1) {
+    sinceCut = 0;
     idx = (idx + step + pool.length) % pool.length;
     const it = pool[idx];
     const next = layers[1 - front], cur = layers[front];
     next.style.backgroundImage = `url("${it.src}")`;
+    // Video clips play muted as visuals (the music comes from the set's own player).
+    next.innerHTML = it.video ? `<iframe title="${it.title.replace(/"/g, '&quot;')}" tabindex="-1" allow="autoplay; encrypted-media" src="https://www.youtube-nocookie.com/embed/${it.video}?autoplay=1&mute=1&controls=0&loop=1&playlist=${it.video}&modestbranding=1&playsinline=1&rel=0&iv_load_policy=3&start=${10 + Math.floor(Math.random() * 40)}"></iframe>` : '';
+    setTimeout(() => { if (layers[front] !== cur) cur.innerHTML = ''; }, 1800);
     next.style.setProperty('--a', it.accent);
     next.classList.remove('is-on'); void next.offsetWidth;
     // Alternate the slow push direction so consecutive worlds don't drift the same way.
     next.dataset.move = ['in', 'left', 'out', 'right'][Math.floor(Math.random() * 4)];
     next.classList.add('is-on'); cur.classList.remove('is-on');
     front = 1 - front;
-    $('[data-ls-sec]').textContent = { music: 'Music', video: 'Video', art: 'Art', data: 'Data & Tech' }[it.section];
+    $('[data-ls-sec]').textContent = { music: 'Music', video: 'Video', art: 'Art', data: 'Data & Tech', clips: 'Video clip' }[it.section];
     $('[data-ls-name]').textContent = it.title;
-    $('[data-ls-url]').textContent = 'wavgen.ca' + it.href;
+    $('[data-ls-url]').textContent = it.video ? 'youtube.com/watch?v=' + it.video : 'wavgen.ca' + it.href;
     third.style.setProperty('--a', it.accent);
     third.classList.remove('is-in'); void third.offsetWidth; third.classList.add('is-in');
     preload(pool[(idx + 1) % pool.length].src);
@@ -43,7 +48,10 @@
     stage.style.setProperty('--beat', '1');
     setTimeout(() => stage.style.setProperty('--beat', '0'), 90);
     beat++;
-    if (playing && beat % (4 * +barsIn.value) === 0) show(1);
+    // Video clips hold four times longer than stills so they have time to play.
+    const hold = 4 * +barsIn.value * (pool[idx]?.video ? 4 : 1);
+    sinceCut++;
+    if (playing && sinceCut >= hold) show(1);
   }
   function restart() { clearInterval(timer); timer = setInterval(tick, beatMs()); }
 
@@ -79,17 +87,43 @@
   function draw() {
     raf = requestAnimationFrame(draw);
     analyser.getByteFrequencyData(freq); analyser.getByteTimeDomainData(time);
+    const k = +intensityIn.value || 1;
     let bass = 0; for (let i = 1; i < 24; i++) bass += freq[i];
-    const raw = Math.min(1, bass / (23 * 200));
-    level += (raw - level) * 0.3; avg += (raw - avg) * 0.02;
-    stage.style.setProperty('--level', level.toFixed(3));
+    let highs = 0; for (let i = 120; i < 400; i++) highs += freq[i];
+    const raw = Math.min(1, bass / (23 * 200)), air = Math.min(1, highs / (280 * 140));
+    level += (raw - level) * 0.35; avg += (raw - avg) * 0.02;
     const now = performance.now();
-    if (!reduce && raw > avg * 1.6 && raw > 0.35 && now - lastHit > 250) { lastHit = now; const f = $('[data-ls-flash]'); f.classList.remove('hit'); void f.offsetWidth; f.classList.add('hit'); }
+    // A hit is a sudden jump in bass energy over its recent average.
+    if (raw > avg * 1.45 && raw > 0.3 && now - lastHit > 180) {
+      lastHit = now; punch = 1;
+      stage.style.setProperty('--sx', ((Math.random() - .5) * 2).toFixed(2));
+      stage.style.setProperty('--sy', ((Math.random() - .5) * 2).toFixed(2));
+      if (!reduce) { const f = $('[data-ls-flash]'); f.classList.remove('hit'); void f.offsetWidth; f.classList.add('hit'); }
+      // Big drops cut straight to the next world (at most every 1.2 s).
+      if (btn('drops').getAttribute('aria-pressed') === 'true' && playing && raw > avg * 1.9 && now - lastCut > 1200 && !pool[idx]?.video) { lastCut = now; show(1); }
+    }
+    punch *= 0.86;
+    const p = reduce ? 0 : punch;
+    stage.style.setProperty('--level', level.toFixed(3));
+    stage.style.setProperty('--punch', p.toFixed(3));
+    stage.style.setProperty('--air', air.toFixed(3));
+    stage.style.setProperty('--k', k);
     const w = wave.width = stage.clientWidth * devicePixelRatio, h = wave.height = stage.clientHeight * devicePixelRatio;
     const accent = getComputedStyle(layers[front]).getPropertyValue('--a').trim() || '#FEDD00';
-    ctx.clearRect(0, 0, w, h); ctx.beginPath();
-    for (let i = 0; i < time.length; i += 4) { const x = i / time.length * w, y = h * 0.82 + (time[i] - 128) / 128 * h * 0.12; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
-    ctx.strokeStyle = accent; ctx.lineWidth = 3 * devicePixelRatio; ctx.shadowColor = accent; ctx.shadowBlur = 30 * level * devicePixelRatio; ctx.globalAlpha = 0.85; ctx.stroke();
+    ctx.clearRect(0, 0, w, h);
+    // Spectrum bars rising from the floor.
+    const bars = 64, bw = w / bars;
+    ctx.globalAlpha = 0.35 + 0.4 * level; ctx.fillStyle = accent; ctx.shadowColor = accent; ctx.shadowBlur = 20 * devicePixelRatio * level;
+    for (let i = 0; i < bars; i++) {
+      const v = freq[Math.floor(Math.pow(i / bars, 1.7) * 380) + 1] / 255;
+      const bh = v * v * h * 0.32 * Math.min(1.6, k);
+      ctx.fillRect(i * bw + bw * 0.15, h - bh, bw * 0.7, bh);
+    }
+    // Oscilloscope line.
+    ctx.beginPath();
+    for (let i = 0; i < time.length; i += 4) { const x = i / time.length * w, y = h * 0.78 + (time[i] - 128) / 128 * h * (0.1 + 0.12 * k * level); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = (2 + 3 * p) * devicePixelRatio; ctx.shadowBlur = 30 * level * devicePixelRatio; ctx.globalAlpha = 0.85; ctx.stroke();
+    ctx.globalAlpha = 1;
   }
 
   // Toggles (buttons and keys share these).
@@ -99,6 +133,7 @@
     async mic() { const want = btn('mic').getAttribute('aria-pressed') !== 'true'; const ok = await mic(want); btn('mic').setAttribute('aria-pressed', String(want && ok)); },
     third() { const on = third.hidden; third.hidden = !on; btn('third').setAttribute('aria-pressed', String(on)); },
     black() { const on = stage.classList.toggle('is-black'); btn('black').setAttribute('aria-pressed', String(on)); },
+    drops() { const on = btn('drops').getAttribute('aria-pressed') !== 'true'; btn('drops').setAttribute('aria-pressed', String(on)); },
     music() {
       const dock = $('[data-ls-dock]'), f = dock.querySelector('iframe');
       const on = dock.hidden; dock.hidden = !on;

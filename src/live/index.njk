@@ -6,7 +6,7 @@ footerDescription: Live set mode • Toronto, Canada
 footerTagline: Lights down.
 ogImage: /images/og/video/vj-performance.webp
 ---
-<link rel="stylesheet" href="/assets/live-set.css?v=2">
+<link rel="stylesheet" href="/assets/live-set.css?v=3">
 {%- set _accent = {music: '#f472b6', video: '#2dd4bf', data: '#22d3ee', art: '#fbbf24', home: '#a78bfa'} -%}
 {%- set _names = {music: 'Music', video: 'Video', art: 'Art', data: 'Data & Tech'} -%}
 {%- set album = latestTracks.items[0] -%}
@@ -16,6 +16,11 @@ ogImage: /images/og/video/vj-performance.webp
     {%- set live = (live.push({ src: item.url, title: item.label, href: item.href, section: key, accent: _accent[key] }), live) -%}
   {%- endfor -%}
 {%- endfor -%}
+{%- set clips = [] -%}
+{%- for v in latestVideos.items -%}{%- if not v.short -%}
+  {%- set clips = (clips.push({ src: v.thumbnail, video: v.video_id, title: v.title, href: '/video/', section: 'clips', accent: '#ff3b5c' }), clips) -%}
+{%- endif -%}{%- endfor -%}
+{%- set live = live.concat(clips) -%}
 <div class="ls">
   <section class="ls-intro container mx-auto px-4">
     <p class="ls-eyebrow">Live set mode</p>
@@ -51,6 +56,7 @@ ogImage: /images/og/video/vj-performance.webp
         {%- for key in ['music', 'video', 'art', 'data'] %}
         <button type="button" aria-pressed="false" data-ls-section="{{ key }}" style="--a: {{ _accent[key] }}"><span></span>{{ _names[key] }} <small>{{ seriesImages.sections[key].length }}</small></button>
         {%- endfor %}
+        <button type="button" aria-pressed="false" data-ls-section="clips" style="--a: #ff3b5c"><span></span>Videos <small>{{ clips.length }}</small></button>
       </div>
     </div>
     <div class="ls-group">
@@ -72,13 +78,17 @@ ogImage: /images/og/video/vj-performance.webp
         <button type="button" class="ls-btn" aria-pressed="false" data-ls-toggle="mic">React to sound <kbd>M</kbd></button>
         <button type="button" class="ls-btn" aria-pressed="true" data-ls-toggle="third">Names <kbd>L</kbd></button>
         <button type="button" class="ls-btn" aria-pressed="false" data-ls-toggle="music">Play “{{ album.title }}” <kbd>P</kbd></button>
+        <button type="button" class="ls-btn" aria-pressed="true" data-ls-toggle="drops">Cut on drops</button>
+        <label class="ls-select">Reaction
+          <select data-ls-intensity><option value="0.6">Calm</option><option value="1.2">Punchy</option><option value="2" selected>Wild</option></select>
+        </label>
         <button type="button" class="ls-btn" aria-pressed="false" data-ls-toggle="black">Blackout <kbd>B</kbd></button>
       </div>
-      <p class="ls-help">Keys while the stage has focus: <kbd>←</kbd> <kbd>→</kbd> previous and next, <kbd>F</kbd> full screen, <kbd>Esc</kbd> leave full screen. The microphone only measures loudness on this device; nothing is recorded or sent.</p>
+      <p class="ls-help">Keys while the stage has focus: <kbd>←</kbd> <kbd>→</kbd> previous and next, <kbd>F</kbd> full screen, <kbd>Esc</kbd> leave full screen. The microphone only measures loudness on this device; nothing is recorded or sent. Turn on “React to sound” for the full effect: the worlds punch, glitch and cut on the big hits.</p>
       <p class="ls-help">Once a set is running you can keep browsing the site: pages open behind a small live window that keeps the music and visuals going. Press “Live set” on it to come back.</p>
       <p class="ls-note" data-ls-note hidden></p>
     </div>
   </section>
 </div>
 <script type="application/json" id="ls-data">{{ live | dump | safe }}</script>
-<script src="/assets/live-set.js?v=3" defer></script>
+<script src="/assets/live-set.js?v=4" defer></script>
