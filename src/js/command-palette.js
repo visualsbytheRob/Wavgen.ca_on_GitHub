@@ -94,7 +94,7 @@
   <p class="wg-cmdk__foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Ctrl</kbd><kbd>K</kbd> or <kbd>/</kbd> anywhere</span></p>
 </div>`;
     if (!document.querySelector('link[href^="/assets/command-palette.css"]')) {
-      const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/assets/command-palette.css?v=1'; document.head.append(l);
+      const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/assets/command-palette.css?v=2'; document.head.append(l);
     }
     const input = d.querySelector('input');
     input.addEventListener('input', () => { active = 0; render(); });

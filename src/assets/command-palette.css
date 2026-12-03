@@ -35,3 +35,8 @@ html.wg-cmdk-open{overflow:hidden}
 @container (max-width:760px){.wg-site-header__search--mobile{display:inline-flex}}
 @media (max-width:640px){.wg-cmdk{padding-top:1rem}.wg-cmdk__foot{display:none}.wg-cmdk__thumb{width:56px;height:30px}}
 @media (prefers-reduced-motion:reduce){.wg-cmdk__panel{animation:none}}
+.wg-site-header__nav a.wg-site-header__live{gap:.45rem;min-height:34px;padding:0 .8rem;border:1px solid rgba(254,221,0,.55);border-radius:999px;background:rgba(254,221,0,.08);color:#FEDD00;font-weight:800;letter-spacing:.02em}
+.wg-site-header__nav a.wg-site-header__live:hover,.wg-site-header__nav a.wg-site-header__live:focus-visible,.wg-site-header__nav a.wg-site-header__live[aria-current]{background:#FEDD00;color:#1a0b3d}
+.wg-site-header__live-dot{width:.5rem;height:.5rem;border-radius:50%;background:#ff3b5c;box-shadow:0 0 0 0 rgba(255,59,92,.7);animation:wg-live-pulse 1.8s ease-out infinite}
+@keyframes wg-live-pulse{70%{box-shadow:0 0 0 7px rgba(255,59,92,0)}100%{box-shadow:0 0 0 0 rgba(255,59,92,0)}}
+@media (prefers-reduced-motion:reduce){.wg-site-header__live-dot{animation:none}}

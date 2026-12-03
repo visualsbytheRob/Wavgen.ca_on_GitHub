@@ -37,6 +37,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16l1 13H3L4 8Z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg>
     </a>
     {% endif %}
+    <a class="wg-site-header__live" href="/live/"{% if page.url == '/live/' %} aria-current="page"{% endif %} title="Live set mode: full-screen visuals on the beat"><span class="wg-site-header__live-dot" aria-hidden="true"></span>Live set</a>
     <button class="wg-site-header__search" type="button" data-cmdk-open aria-label="Search the site" title="Search the site (Ctrl+K)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>Search <kbd>Ctrl K</kbd></button>
     <a href="/diary/" aria-label="Open Site Log" class="wg-site-header__diary" onclick="try{sessionStorage.setItem('siteLogUnlocked','1');}catch(e){}"></a>
   </nav>
