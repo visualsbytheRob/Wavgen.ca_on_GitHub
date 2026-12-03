@@ -1,7 +1,7 @@
 /* Floating mini stage on every page while a Live set is running in another tab (see live-set.js).
    It mirrors the set's current world over a BroadcastChannel and can step, pause or black out the set. */
 (() => {
-  if (!('BroadcastChannel' in window) || location.pathname === '/live/') return;
+  if (!('BroadcastChannel' in window) || location.pathname === '/live/' || window.top !== window) return;
   const chan = new BroadcastChannel('wavgen-live');
   const HIDE = 'wavgen:live-mini-hidden';
   let box, last = 0, current = '', timer;

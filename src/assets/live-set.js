@@ -167,14 +167,91 @@
     else if (actions[m.cmd]) { actions[m.cmd](); send(); }
   });
   window.name = 'wavgen-live';
+
+  // Browse without leaving the set: while a set is running, other pages load in a full-window frame
+  // in this same tab and the stage shrinks to a floating mini window on top, so the music (whose
+  // Bandcamp frame never moves in the DOM) keeps playing. The address bar follows the framed page.
+  let shell = null;
+  const setTitle = document.title;
+  function browse(href) {
+    if (document.fullscreenElement) document.exitFullscreen();
+    if (!shell) {
+      shell = document.createElement('iframe');
+      shell.className = 'ls-shell';
+      shell.title = 'wavgen.ca';
+      shell.addEventListener('load', onFrame);
+      document.body.append(shell);
+      document.documentElement.classList.add('ls-browsing');
+      stage.classList.add('is-docked');
+    }
+    shell.src = href;
+  }
+  function backToSet() {
+    if (!shell) return;
+    shell.remove(); shell = null; seen = '';
+    document.documentElement.classList.remove('ls-browsing');
+    stage.classList.remove('is-docked');
+    document.title = setTitle;
+    history.replaceState(null, '', '/live/');
+    stage.scrollIntoView({ block: 'center' });
+  }
+  const hooked = new WeakSet();
+  function keepInside(doc, win) {
+    if (hooked.has(doc)) return;
+    hooked.add(doc);
+    doc.addEventListener('click', e => {
+      const a = e.target.closest?.('a[href]');
+      if (!a || e.defaultPrevented || e.button !== 0 || a.hasAttribute('download')) return;
+      const url = new URL(a.href, win.location.href);
+      if (url.origin !== location.origin) return;
+      if (url.pathname === '/live/') { e.preventDefault(); backToSet(); return; }
+      if (a.target === '_top' || a.target === '_parent') { e.preventDefault(); shell.contentWindow.location.href = url.href; }
+    }, true);
+  }
+  // Follow the framed page's address and title as soon as it changes (load can wait on many images).
+  let seen = '';
+  setInterval(() => {
+    if (!shell) return;
+    try {
+      const w = shell.contentWindow, here = w.location.pathname + w.location.search + w.location.hash;
+      if (w.location.pathname === '/live/') { backToSet(); return; }
+      if (here !== seen && w.location.href !== 'about:blank') { seen = here; history.replaceState({ lsBrowse: true }, '', here); }
+      if (w.document.title && document.title !== w.document.title) document.title = w.document.title;
+      if (w.document.readyState !== 'loading') keepInside(w.document, w);
+    } catch {}
+  }, 400);
+  function onFrame() {
+    let w;
+    try { w = shell.contentWindow; void w.location.href; } catch { return; }
+    if (w.location.pathname === '/live/') { backToSet(); return; }
+    keepInside(w.document, w);
+    // World pages embed their standalone world in an iframe whose links target the top window.
+    w.document.querySelectorAll('iframe').forEach(f => {
+      const hook = () => { try { if (f.contentDocument && f.contentWindow.location.origin === location.origin) keepInside(f.contentDocument, f.contentWindow); } catch {} };
+      f.addEventListener('load', hook);
+      hook();
+    });
+  }
+  document.querySelectorAll('[data-ls-mini]').forEach(b => b.addEventListener('click', () => {
+    const c = b.dataset.lsMini;
+    if (c === 'back') backToSet();
+    else if (c === 'next') show(1);
+    else if (c === 'prev') show(-1);
+    else actions[c]();
+    syncMini();
+  }));
+  function syncMini() {
+    stage.querySelector('[data-ls-mini="play"]')?.setAttribute('aria-pressed', String(!playing));
+    stage.querySelector('[data-ls-mini="black"]')?.setAttribute('aria-pressed', String(stage.classList.contains('is-black')));
+  }
   document.addEventListener('click', e => {
-    if (!running || e.defaultPrevented || e.button !== 0) return;
+    if (!running || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
     const a = e.target.closest('a[href]');
-    if (!a || a.target || a.hasAttribute('download')) return;
+    if (!a || a.target || a.hasAttribute('download') || stage.contains(a)) return;
     const url = new URL(a.href, location.href);
     if (url.origin !== location.origin || url.pathname === location.pathname) return;
     e.preventDefault();
-    window.open(url.href, '_blank');
+    browse(url.href);
   }, true);
 
   show(1); restart();
