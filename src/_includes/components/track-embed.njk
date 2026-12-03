@@ -3,8 +3,8 @@
   <button type="button" class="media-close" hidden>Close player</button>
   <div class="media-info"><h3>{{ track.title }}</h3>
     {% if track.release_year %}<p>{{ track.release_year }} · {{ track.tracks | length }} track{% if track.tracks.length != 1 %}s{% endif %}</p>{% endif %}
-    <a href="{{ track.page_url | escape }}" target="_blank" rel="noopener">Open on Bandcamp ↗</a>
-    {% if track.apple_url %} · <a href="{{ track.apple_url | escape }}" target="_blank" rel="noopener">Apple Music ↗</a>{% endif %}
+    <a href="{{ track.page_url | escape }}" target="_blank" rel="noopener" data-media-external>Open on Bandcamp ↗</a>
+    {% if track.apple_url %} · <a href="{{ track.apple_url | escape }}" target="_blank" rel="noopener" data-media-external>Apple Music ↗</a>{% endif %}
     {% if track.video_url %}<p><a href="{{ track.video_url | escape }}">Watch the video →</a></p>{% endif %}
     {% if page.url != '/' and track.tracks.length %}<details class="media-tracklist"><summary>Track list</summary><ol>{% for song in track.tracks %}<li><a href="{{ song.url | escape }}" target="_blank" rel="noopener">{{ song.title }}</a></li>{% endfor %}</ol></details>{% endif %}
   </div>

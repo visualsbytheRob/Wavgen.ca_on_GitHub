@@ -21,7 +21,10 @@
       const launch = close.closest('[data-media-player]').querySelector('.media-launch');
       closePlayer(); launch.focus(); return;
     }
-    const button = event.target.closest('.media-launch');
+    const poster = event.target.closest('[data-media-poster]');
+    if (poster && (event.metaKey || event.ctrlKey)) return;
+    if (poster) event.preventDefault();
+    const button = poster ? poster.closest('[data-media-player]').querySelector('.media-launch') : event.target.closest('.media-launch');
     if (!button) return;
     const card = button.closest('[data-media-player]');
     const url = new URL(card.dataset.embedUrl);

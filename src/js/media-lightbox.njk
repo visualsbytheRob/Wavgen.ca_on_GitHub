@@ -1,0 +1,122 @@
+---
+# On-site player: links to YouTube videos, Wavgen's Bandcamp albums and tracks, and SoundCloud
+# tracks play in a modal on wavgen.ca first, with a button to open the original page.
+# Links marked data-media-external (the "Open on ... ↗" links) still go straight out.
+permalink: /js/media-lightbox.js
+eleventyExcludeFromCollections: true
+sitemap: false
+---
+(() => {
+  // Bandcamp needs numeric ids: album page -> album id; track page -> album id + track number.
+  const bandcamp = {
+  {%- for album in latestTracks.items %}
+    {{ album.page_url | dump | safe }}: { album: {{ album.id | dump | safe }}, title: {{ album.title | dump | safe }} },
+    {%- for track in album.tracks %}
+    {{ track.url | dump | safe }}: { album: {{ album.id | dump | safe }}, t: {{ loop.index }}, title: {{ (track.title + ' · ' + album.title) | dump | safe }} },
+    {%- endfor %}
+  {%- endfor %}
+  };
+
+  function youtubeId(url) {
+    if (/(^|\.)youtu\.be$/.test(url.hostname)) return url.pathname.slice(1).split('/')[0];
+    if (!/(^|\.)youtube(-nocookie)?\.com$/.test(url.hostname)) return null;
+    if (url.pathname === '/watch') return url.searchParams.get('v');
+    const m = url.pathname.match(/^\/(shorts|embed|live)\/([\w-]{6,})/);
+    return m ? m[2] : null;
+  }
+
+  function resolve(href) {
+    let url;
+    try { url = new URL(href, location.href); } catch { return null; }
+    const yt = youtubeId(url);
+    if (yt && /^[\w-]{6,20}$/.test(yt)) {
+      const embed = new URL('https://www.youtube-nocookie.com/embed/' + yt);
+      embed.searchParams.set('autoplay', '1');
+      embed.searchParams.set('rel', '0');
+      const start = url.searchParams.get('t') || url.searchParams.get('start');
+      if (start && /^\d+s?$/.test(start)) embed.searchParams.set('start', parseInt(start, 10));
+      return { kind: 'video', src: embed.href, site: 'YouTube', page: url.href };
+    }
+    const key = url.origin + url.pathname.replace(/\/$/, '');
+    const bc = bandcamp[key];
+    if (bc) {
+      return { kind: 'audio', site: 'Bandcamp', page: url.href, title: bc.title, height: 472,
+        src: `https://bandcamp.com/EmbeddedPlayer/album=${bc.album}/size=large/bgcol=181125/linkcol=f7dc6f/tracklist=true/artwork=small/transparent=true/${bc.t ? 't=' + bc.t + '/' : ''}` };
+    }
+    if (url.hostname === 'soundcloud.com' && url.pathname.split('/').filter(Boolean).length === 2) {
+      const embed = new URL('https://w.soundcloud.com/player/');
+      embed.searchParams.set('url', url.origin + url.pathname);
+      embed.searchParams.set('auto_play', 'true');
+      embed.searchParams.set('color', '#fedd00');
+      embed.searchParams.set('visual', 'true');
+      return { kind: 'audio', site: 'SoundCloud', page: url.href, src: embed.href, height: 300 };
+    }
+    return null;
+  }
+
+  let dialog, frameWrap, titleEl, openLink, lastFocus;
+  function build() {
+    if (dialog) return;
+    const style = document.createElement('style');
+    style.textContent = `
+.wg-player{width:min(960px,94vw);max-height:92vh;padding:0;border:1px solid rgba(254,221,0,.35);border-radius:14px;background:#120a24;color:#f4f0ff;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.wg-player::backdrop{background:rgba(6,3,16,.78);backdrop-filter:blur(4px)}
+.wg-player__bar{display:flex;align-items:center;gap:.75rem;padding:.7rem .9rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.wg-player__title{flex:1;min-width:0;margin:0;font-size:1rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wg-player__open{flex:none;padding:.35rem .75rem;border:1px solid rgba(254,221,0,.5);border-radius:999px;color:#fedd00;font-size:.85rem;font-weight:700;text-decoration:none}
+.wg-player__open:hover,.wg-player__open:focus-visible{background:#fedd00;color:#1a0b3d}
+.wg-player__close{flex:none;width:2.2rem;height:2.2rem;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:1.3rem;line-height:1;cursor:pointer}
+.wg-player__close:hover,.wg-player__close:focus-visible{background:rgba(255,255,255,.2)}
+.wg-player__frame{position:relative;background:#000}
+.wg-player__frame--video{aspect-ratio:16/9}
+.wg-player__frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.wg-player :focus-visible{outline:2px solid #fedd00;outline-offset:2px}`;
+    document.head.append(style);
+    dialog = document.createElement('dialog');
+    dialog.className = 'wg-player';
+    dialog.setAttribute('aria-label', 'Media player');
+    dialog.innerHTML = '<div class="wg-player__bar"><p class="wg-player__title"></p><a class="wg-player__open" data-media-external target="_blank" rel="noopener"></a><button type="button" class="wg-player__close" aria-label="Close player">×</button></div><div class="wg-player__frame"></div>';
+    titleEl = dialog.querySelector('.wg-player__title');
+    openLink = dialog.querySelector('.wg-player__open');
+    frameWrap = dialog.querySelector('.wg-player__frame');
+    dialog.querySelector('.wg-player__close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => { frameWrap.replaceChildren(); lastFocus?.focus?.(); });
+    document.body.append(dialog);
+  }
+
+  function play(media, label) {
+    build();
+    // Only one thing plays at a time: close any inline card player first.
+    document.querySelectorAll('[data-media-player] .media-close:not([hidden])').forEach(b => b.click());
+    lastFocus = document.activeElement;
+    titleEl.textContent = media.title || label || media.site;
+    openLink.href = media.page;
+    openLink.textContent = 'Open on ' + media.site + ' ↗';
+    frameWrap.className = 'wg-player__frame' + (media.kind === 'video' ? ' wg-player__frame--video' : '');
+    frameWrap.style.height = media.kind === 'video' ? '' : media.height + 'px';
+    dialog.style.width = media.kind === 'video' ? '' : 'min(700px, 94vw)';
+    const frame = document.createElement('iframe');
+    frame.src = media.src;
+    frame.title = (media.title || label || 'Media') + ' on ' + media.site;
+    frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frameWrap.replaceChildren(frame);
+    if (!dialog.open) dialog.showModal();
+    dialog.querySelector('.wg-player__close').focus();
+  }
+
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest && event.target.closest('a[href]');
+    if (!link || link.hasAttribute('data-media-external') || link.closest('[data-media-external]')) return;
+    const media = resolve(link.getAttribute('href'));
+    if (!media) return;
+    event.preventDefault();
+    const label = (link.querySelector('h3, h4')?.textContent || link.getAttribute('aria-label') || link.textContent || '').replace(/\s+/g, ' ').trim().replace(/^(→|▶)\s*/, '').replace(/^(Explore|View|Watch|Listen to|Play) /, '');
+    play(media, label);
+  });
+
+  window.wavgenPlayMedia = (href, label) => { const m = resolve(href); if (m) play(m, label); return !!m; };
+})();
