@@ -13,7 +13,6 @@ module.exports = {
       children: [
         { title: 'Now', url: '/now/' },
         { title: 'Work', url: '/work/' },
-        { title: 'Bookings', url: '/bookings/' },
         { title: 'Catalog', url: 'https://wavgen.myshopify.com/collections/all' },
         { title: 'Contact', url: 'https://wavgen.myshopify.com/pages/contact' },
       ],

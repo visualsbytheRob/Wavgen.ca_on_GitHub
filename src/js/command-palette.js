@@ -30,7 +30,6 @@
       { kind: 'action', title: 'Open the Atlas', sub: 'Every world as one zoomable map', href: '/atlas/' },
       { kind: 'action', title: 'Follow a learning path', sub: 'Guided routes through the worlds', href: '/paths/' },
       { kind: 'action', title: 'Surprise me', sub: 'Jump to a random world', run: () => { const w = index.filter(i => i.kind === 'page' && i.href.split('/').length > 3); location.href = w[Math.floor(Math.random() * w.length)].href; } },
-      { kind: 'action', title: 'Book a project', sub: 'Live visuals, mapping, music, art, workshops', href: '/bookings/' },
       { kind: 'action', title: 'Live set mode', sub: 'Full-screen visuals on the beat, for a projector or stream', href: '/live/' },
       { kind: 'action', title: 'Listen mode', sub: 'Play the latest album and let the home page react', href: '/#listen' },
     ];
