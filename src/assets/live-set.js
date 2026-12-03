@@ -27,7 +27,8 @@
     const next = layers[1 - front], cur = layers[front];
     next.style.backgroundImage = `url("${it.src}")`;
     // Video clips play muted as visuals (the music comes from the set's own player).
-    next.innerHTML = it.video ? `<iframe title="${it.title.replace(/"/g, '&quot;')}" tabindex="-1" allow="autoplay; encrypted-media" src="https://www.youtube-nocookie.com/embed/${it.video}?autoplay=1&mute=1&controls=0&loop=1&playlist=${it.video}&modestbranding=1&playsinline=1&rel=0&iv_load_policy=3&start=${10 + Math.floor(Math.random() * 40)}"></iframe>` : '';
+    // Series worlds play their silent atlas clip (the music comes from the set's own player).
+    next.innerHTML = !it.video && it.clip && !reduce ? `<video class="ls-clip" src="${it.clip}" muted autoplay loop playsinline disablepictureinpicture aria-hidden="true" tabindex="-1"></video>` : it.video ? `<iframe title="${it.title.replace(/"/g, '&quot;')}" tabindex="-1" allow="autoplay; encrypted-media" src="https://www.youtube-nocookie.com/embed/${it.video}?autoplay=1&mute=1&controls=0&loop=1&playlist=${it.video}&modestbranding=1&playsinline=1&rel=0&iv_load_policy=3&start=${10 + Math.floor(Math.random() * 40)}"></iframe>` : '';
     setTimeout(() => { if (layers[front] !== cur) cur.innerHTML = ''; }, 1800);
     next.style.setProperty('--a', it.accent);
     next.classList.remove('is-on'); void next.offsetWidth;

@@ -6,14 +6,15 @@ footerDescription: Live set mode • Toronto, Canada
 footerTagline: Lights down.
 ogImage: /images/og/video/vj-performance.webp
 ---
-<link rel="stylesheet" href="/assets/live-set.css?v=5">
+<link rel="stylesheet" href="/assets/live-set.css?v=6">
 {%- set _accent = {music: '#f472b6', video: '#2dd4bf', data: '#22d3ee', art: '#fbbf24', home: '#a78bfa'} -%}
 {%- set _names = {music: 'Music', video: 'Video', art: 'Art', data: 'Data & Tech'} -%}
 {%- set album = latestTracks.items[0] -%}
 {%- set live = [] -%}
 {%- for key in ['music', 'video', 'art', 'data'] -%}
   {%- for item in seriesImages.sections[key] -%}
-    {%- set live = (live.push({ src: item.url, title: item.label, href: item.href, section: key, accent: _accent[key] }), live) -%}
+    {%- set _clip = atlasClips.clips[item.url | replace('/images/og/', '') | replace('.webp', '')] -%}
+    {%- set live = (live.push({ src: item.url, clip: _clip.mp4 if _clip else '', title: item.label, href: item.href, section: key, accent: _accent[key] }), live) -%}
   {%- endfor -%}
 {%- endfor -%}
 {%- set clips = [] -%}
@@ -135,4 +136,4 @@ ogImage: /images/og/video/vj-performance.webp
 </div>
 <script type="application/json" id="ls-data">{{ live | dump | safe }}</script>
 <script type="application/json" id="ls-jukebox">{{ jb | dump | safe }}</script>
-<script src="/assets/live-set.js?v=6" defer></script>
+<script src="/assets/live-set.js?v=7" defer></script>

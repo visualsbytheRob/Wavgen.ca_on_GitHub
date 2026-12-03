@@ -1,0 +1,683 @@
+{
+  "_about": "Silent 10 s clips (MiniMax H3, first frame = the series image) and square Flux.2 stills made from each Open Graph series image by the ComfyUI atlas chain (atlas_runner.py). Keyed <section>/<slug> of /images/og/<section>/<slug>.webp. Read by assets/atlas-motion.js and the Live set.",
+  "clips": {
+    "art/3d-printing": {
+      "mp4": "/live-clips/atlas/art/3d-printing.mp4",
+      "poster": "/live-clips/atlas/art/3d-printing.jpg",
+      "still": "/images/atlas-stills/art/3d-printing.webp",
+      "seconds": 10
+    },
+    "art/ai-art": {
+      "mp4": "/live-clips/atlas/art/ai-art.mp4",
+      "poster": "/live-clips/atlas/art/ai-art.jpg",
+      "still": "/images/atlas-stills/art/ai-art.webp",
+      "seconds": 10
+    },
+    "art/art": {
+      "mp4": "/live-clips/atlas/art/art.mp4",
+      "poster": "/live-clips/atlas/art/art.jpg",
+      "still": "/images/atlas-stills/art/art.webp",
+      "seconds": 10
+    },
+    "art/color-theory": {
+      "mp4": "/live-clips/atlas/art/color-theory.mp4",
+      "poster": "/live-clips/atlas/art/color-theory.jpg",
+      "still": "/images/atlas-stills/art/color-theory.webp",
+      "seconds": 10
+    },
+    "art/composition": {
+      "mp4": "/live-clips/atlas/art/composition.mp4",
+      "poster": "/live-clips/atlas/art/composition.jpg",
+      "still": "/images/atlas-stills/art/composition.webp",
+      "seconds": 10
+    },
+    "art/creative-coding": {
+      "mp4": "/live-clips/atlas/art/creative-coding.mp4",
+      "poster": "/live-clips/atlas/art/creative-coding.jpg",
+      "still": "/images/atlas-stills/art/creative-coding.webp",
+      "seconds": 10
+    },
+    "art/creative-coding-canvas": {
+      "mp4": "/live-clips/atlas/art/creative-coding-canvas.mp4",
+      "poster": "/live-clips/atlas/art/creative-coding-canvas.jpg",
+      "still": "/images/atlas-stills/art/creative-coding-canvas.webp",
+      "seconds": 10
+    },
+    "art/creative-tools": {
+      "mp4": "/live-clips/atlas/art/creative-tools.mp4",
+      "poster": "/live-clips/atlas/art/creative-tools.jpg",
+      "still": "/images/atlas-stills/art/creative-tools.webp",
+      "seconds": 10
+    },
+    "art/diffusion-models": {
+      "mp4": "/live-clips/atlas/art/diffusion-models.mp4",
+      "poster": "/live-clips/atlas/art/diffusion-models.jpg",
+      "still": "/images/atlas-stills/art/diffusion-models.webp",
+      "seconds": 10
+    },
+    "art/drawing": {
+      "mp4": "/live-clips/atlas/art/drawing.mp4",
+      "poster": "/live-clips/atlas/art/drawing.jpg",
+      "still": "/images/atlas-stills/art/drawing.webp",
+      "seconds": 10
+    },
+    "art/generative-art": {
+      "mp4": "/live-clips/atlas/art/generative-art.mp4",
+      "poster": "/live-clips/atlas/art/generative-art.jpg",
+      "still": "/images/atlas-stills/art/generative-art.webp",
+      "seconds": 10
+    },
+    "art/graphic-design": {
+      "mp4": "/live-clips/atlas/art/graphic-design.mp4",
+      "poster": "/live-clips/atlas/art/graphic-design.jpg",
+      "still": "/images/atlas-stills/art/graphic-design.webp",
+      "seconds": 10
+    },
+    "art/immersive-galleries": {
+      "mp4": "/live-clips/atlas/art/immersive-galleries.mp4",
+      "poster": "/live-clips/atlas/art/immersive-galleries.jpg",
+      "still": "/images/atlas-stills/art/immersive-galleries.webp",
+      "seconds": 10
+    },
+    "art/interactive-art": {
+      "mp4": "/live-clips/atlas/art/interactive-art.mp4",
+      "poster": "/live-clips/atlas/art/interactive-art.jpg",
+      "still": "/images/atlas-stills/art/interactive-art.webp",
+      "seconds": 10
+    },
+    "art/modelling": {
+      "mp4": "/live-clips/atlas/art/modelling.mp4",
+      "poster": "/live-clips/atlas/art/modelling.jpg",
+      "still": "/images/atlas-stills/art/modelling.webp",
+      "seconds": 10
+    },
+    "art/painting": {
+      "mp4": "/live-clips/atlas/art/painting.mp4",
+      "poster": "/live-clips/atlas/art/painting.jpg",
+      "still": "/images/atlas-stills/art/painting.webp",
+      "seconds": 10
+    },
+    "art/particle-systems": {
+      "mp4": "/live-clips/atlas/art/particle-systems.mp4",
+      "poster": "/live-clips/atlas/art/particle-systems.jpg",
+      "still": "/images/atlas-stills/art/particle-systems.webp",
+      "seconds": 10
+    },
+    "art/printing": {
+      "mp4": "/live-clips/atlas/art/printing.mp4",
+      "poster": "/live-clips/atlas/art/printing.jpg",
+      "still": "/images/atlas-stills/art/printing.webp",
+      "seconds": 10
+    },
+    "art/procedural-systems": {
+      "mp4": "/live-clips/atlas/art/procedural-systems.mp4",
+      "poster": "/live-clips/atlas/art/procedural-systems.jpg",
+      "still": "/images/atlas-stills/art/procedural-systems.webp",
+      "seconds": 10
+    },
+    "art/shader-art": {
+      "mp4": "/live-clips/atlas/art/shader-art.mp4",
+      "poster": "/live-clips/atlas/art/shader-art.jpg",
+      "still": "/images/atlas-stills/art/shader-art.webp",
+      "seconds": 10
+    },
+    "art/shader-systems": {
+      "mp4": "/live-clips/atlas/art/shader-systems.mp4",
+      "poster": "/live-clips/atlas/art/shader-systems.jpg",
+      "still": "/images/atlas-stills/art/shader-systems.webp",
+      "seconds": 10
+    },
+    "art/touchdesigner-visuals": {
+      "mp4": "/live-clips/atlas/art/touchdesigner-visuals.mp4",
+      "poster": "/live-clips/atlas/art/touchdesigner-visuals.jpg",
+      "still": "/images/atlas-stills/art/touchdesigner-visuals.webp",
+      "seconds": 10
+    },
+    "art/visual-abstraction": {
+      "mp4": "/live-clips/atlas/art/visual-abstraction.mp4",
+      "poster": "/live-clips/atlas/art/visual-abstraction.jpg",
+      "still": "/images/atlas-stills/art/visual-abstraction.webp",
+      "seconds": 10
+    },
+    "data/ai-agents": {
+      "mp4": "/live-clips/atlas/data/ai-agents.mp4",
+      "poster": "/live-clips/atlas/data/ai-agents.jpg",
+      "still": "/images/atlas-stills/data/ai-agents.webp",
+      "seconds": 10
+    },
+    "data/api-design": {
+      "mp4": "/live-clips/atlas/data/api-design.mp4",
+      "poster": "/live-clips/atlas/data/api-design.jpg",
+      "still": "/images/atlas-stills/data/api-design.webp",
+      "seconds": 10
+    },
+    "data/automation": {
+      "mp4": "/live-clips/atlas/data/automation.mp4",
+      "poster": "/live-clips/atlas/data/automation.jpg",
+      "still": "/images/atlas-stills/data/automation.webp",
+      "seconds": 10
+    },
+    "data/big-data": {
+      "mp4": "/live-clips/atlas/data/big-data.mp4",
+      "poster": "/live-clips/atlas/data/big-data.jpg",
+      "still": "/images/atlas-stills/data/big-data.webp",
+      "seconds": 10
+    },
+    "data/cloud": {
+      "mp4": "/live-clips/atlas/data/cloud.mp4",
+      "poster": "/live-clips/atlas/data/cloud.jpg",
+      "still": "/images/atlas-stills/data/cloud.webp",
+      "seconds": 10
+    },
+    "data/cloud-computing": {
+      "mp4": "/live-clips/atlas/data/cloud-computing.mp4",
+      "poster": "/live-clips/atlas/data/cloud-computing.jpg",
+      "still": "/images/atlas-stills/data/cloud-computing.webp",
+      "seconds": 10
+    },
+    "data/cloud-platforms": {
+      "mp4": "/live-clips/atlas/data/cloud-platforms.mp4",
+      "poster": "/live-clips/atlas/data/cloud-platforms.jpg",
+      "still": "/images/atlas-stills/data/cloud-platforms.webp",
+      "seconds": 10
+    },
+    "data/coding": {
+      "mp4": "/live-clips/atlas/data/coding.mp4",
+      "poster": "/live-clips/atlas/data/coding.jpg",
+      "still": "/images/atlas-stills/data/coding.webp",
+      "seconds": 10
+    },
+    "data/data": {
+      "mp4": "/live-clips/atlas/data/data.mp4",
+      "poster": "/live-clips/atlas/data/data.jpg",
+      "still": "/images/atlas-stills/data/data.webp",
+      "seconds": 10
+    },
+    "data/distributed-systems": {
+      "mp4": "/live-clips/atlas/data/distributed-systems.mp4",
+      "poster": "/live-clips/atlas/data/distributed-systems.jpg",
+      "still": "/images/atlas-stills/data/distributed-systems.webp",
+      "seconds": 10
+    },
+    "data/genai": {
+      "mp4": "/live-clips/atlas/data/genai.mp4",
+      "poster": "/live-clips/atlas/data/genai.jpg",
+      "still": "/images/atlas-stills/data/genai.webp",
+      "seconds": 10
+    },
+    "data/generative-ai": {
+      "mp4": "/live-clips/atlas/data/generative-ai.mp4",
+      "poster": "/live-clips/atlas/data/generative-ai.jpg",
+      "still": "/images/atlas-stills/data/generative-ai.webp",
+      "seconds": 10
+    },
+    "data/head-in-the-clouds": {
+      "mp4": "/live-clips/atlas/data/head-in-the-clouds.mp4",
+      "poster": "/live-clips/atlas/data/head-in-the-clouds.jpg",
+      "still": "/images/atlas-stills/data/head-in-the-clouds.webp",
+      "seconds": 10
+    },
+    "data/ml-predictive-ai": {
+      "mp4": "/live-clips/atlas/data/ml-predictive-ai.mp4",
+      "poster": "/live-clips/atlas/data/ml-predictive-ai.jpg",
+      "still": "/images/atlas-stills/data/ml-predictive-ai.webp",
+      "seconds": 10
+    },
+    "data/quantum-computing": {
+      "mp4": "/live-clips/atlas/data/quantum-computing.mp4",
+      "poster": "/live-clips/atlas/data/quantum-computing.jpg",
+      "still": "/images/atlas-stills/data/quantum-computing.webp",
+      "seconds": 10
+    },
+    "data/rag-systems": {
+      "mp4": "/live-clips/atlas/data/rag-systems.mp4",
+      "poster": "/live-clips/atlas/data/rag-systems.jpg",
+      "still": "/images/atlas-stills/data/rag-systems.webp",
+      "seconds": 10
+    },
+    "data/repo-constellation": {
+      "mp4": "/live-clips/atlas/data/repo-constellation.mp4",
+      "poster": "/live-clips/atlas/data/repo-constellation.jpg",
+      "still": "/images/atlas-stills/data/repo-constellation.webp",
+      "seconds": 10
+    },
+    "data/serverless": {
+      "mp4": "/live-clips/atlas/data/serverless.mp4",
+      "poster": "/live-clips/atlas/data/serverless.jpg",
+      "still": "/images/atlas-stills/data/serverless.webp",
+      "seconds": 10
+    },
+    "data/soa-microservices": {
+      "mp4": "/live-clips/atlas/data/soa-microservices.mp4",
+      "poster": "/live-clips/atlas/data/soa-microservices.jpg",
+      "still": "/images/atlas-stills/data/soa-microservices.webp",
+      "seconds": 10
+    },
+    "data/webdev": {
+      "mp4": "/live-clips/atlas/data/webdev.mp4",
+      "poster": "/live-clips/atlas/data/webdev.jpg",
+      "still": "/images/atlas-stills/data/webdev.webp",
+      "seconds": 10
+    },
+    "music/ableton": {
+      "mp4": "/live-clips/atlas/music/ableton.mp4",
+      "poster": "/live-clips/atlas/music/ableton.jpg",
+      "still": "/images/atlas-stills/music/ableton.webp",
+      "seconds": 10
+    },
+    "music/algorithmic-composition": {
+      "mp4": "/live-clips/atlas/music/algorithmic-composition.mp4",
+      "poster": "/live-clips/atlas/music/algorithmic-composition.jpg",
+      "still": "/images/atlas-stills/music/algorithmic-composition.webp",
+      "seconds": 10
+    },
+    "music/ambient": {
+      "mp4": "/live-clips/atlas/music/ambient.mp4",
+      "poster": "/live-clips/atlas/music/ambient.jpg",
+      "still": "/images/atlas-stills/music/ambient.webp",
+      "seconds": 10
+    },
+    "music/ambient-systems": {
+      "mp4": "/live-clips/atlas/music/ambient-systems.mp4",
+      "poster": "/live-clips/atlas/music/ambient-systems.jpg",
+      "still": "/images/atlas-stills/music/ambient-systems.webp",
+      "seconds": 10
+    },
+    "music/analog-recording": {
+      "mp4": "/live-clips/atlas/music/analog-recording.mp4",
+      "poster": "/live-clips/atlas/music/analog-recording.jpg",
+      "still": "/images/atlas-stills/music/analog-recording.webp",
+      "seconds": 10
+    },
+    "music/audio-reactive-visuals": {
+      "mp4": "/live-clips/atlas/music/audio-reactive-visuals.mp4",
+      "poster": "/live-clips/atlas/music/audio-reactive-visuals.jpg",
+      "still": "/images/atlas-stills/music/audio-reactive-visuals.webp",
+      "seconds": 10
+    },
+    "music/audiovisual-performance": {
+      "mp4": "/live-clips/atlas/music/audiovisual-performance.mp4",
+      "poster": "/live-clips/atlas/music/audiovisual-performance.jpg",
+      "still": "/images/atlas-stills/music/audiovisual-performance.webp",
+      "seconds": 10
+    },
+    "music/breaks": {
+      "mp4": "/live-clips/atlas/music/breaks.mp4",
+      "poster": "/live-clips/atlas/music/breaks.jpg",
+      "still": "/images/atlas-stills/music/breaks.webp",
+      "seconds": 10
+    },
+    "music/composition-music": {
+      "mp4": "/live-clips/atlas/music/composition-music.mp4",
+      "poster": "/live-clips/atlas/music/composition-music.jpg",
+      "still": "/images/atlas-stills/music/composition-music.webp",
+      "seconds": 10
+    },
+    "music/daw-workflows": {
+      "mp4": "/live-clips/atlas/music/daw-workflows.mp4",
+      "poster": "/live-clips/atlas/music/daw-workflows.jpg",
+      "still": "/images/atlas-stills/music/daw-workflows.webp",
+      "seconds": 10
+    },
+    "music/delay-echo-lab": {
+      "mp4": "/live-clips/atlas/music/delay-echo-lab.mp4",
+      "poster": "/live-clips/atlas/music/delay-echo-lab.jpg",
+      "still": "/images/atlas-stills/music/delay-echo-lab.webp",
+      "seconds": 10
+    },
+    "music/dj-performance-lab": {
+      "mp4": "/live-clips/atlas/music/dj-performance-lab.mp4",
+      "poster": "/live-clips/atlas/music/dj-performance-lab.jpg",
+      "still": "/images/atlas-stills/music/dj-performance-lab.webp",
+      "seconds": 10
+    },
+    "music/dub-techniques": {
+      "mp4": "/live-clips/atlas/music/dub-techniques.mp4",
+      "poster": "/live-clips/atlas/music/dub-techniques.jpg",
+      "still": "/images/atlas-stills/music/dub-techniques.webp",
+      "seconds": 10
+    },
+    "music/effects": {
+      "mp4": "/live-clips/atlas/music/effects.mp4",
+      "poster": "/live-clips/atlas/music/effects.jpg",
+      "still": "/images/atlas-stills/music/effects.webp",
+      "seconds": 10
+    },
+    "music/electro": {
+      "mp4": "/live-clips/atlas/music/electro.mp4",
+      "poster": "/live-clips/atlas/music/electro.jpg",
+      "still": "/images/atlas-stills/music/electro.webp",
+      "seconds": 10
+    },
+    "music/field-recording": {
+      "mp4": "/live-clips/atlas/music/field-recording.mp4",
+      "poster": "/live-clips/atlas/music/field-recording.jpg",
+      "still": "/images/atlas-stills/music/field-recording.webp",
+      "seconds": 10
+    },
+    "music/generative-music-systems": {
+      "mp4": "/live-clips/atlas/music/generative-music-systems.mp4",
+      "poster": "/live-clips/atlas/music/generative-music-systems.jpg",
+      "still": "/images/atlas-stills/music/generative-music-systems.webp",
+      "seconds": 10
+    },
+    "music/granular-synthesis": {
+      "mp4": "/live-clips/atlas/music/granular-synthesis.mp4",
+      "poster": "/live-clips/atlas/music/granular-synthesis.jpg",
+      "still": "/images/atlas-stills/music/granular-synthesis.webp",
+      "seconds": 10
+    },
+    "music/jungle-ecosystem": {
+      "mp4": "/live-clips/atlas/music/jungle-ecosystem.mp4",
+      "poster": "/live-clips/atlas/music/jungle-ecosystem.jpg",
+      "still": "/images/atlas-stills/music/jungle-ecosystem.webp",
+      "seconds": 10
+    },
+    "music/max-msp": {
+      "mp4": "/live-clips/atlas/music/max-msp.mp4",
+      "poster": "/live-clips/atlas/music/max-msp.jpg",
+      "still": "/images/atlas-stills/music/max-msp.webp",
+      "seconds": 10
+    },
+    "music/melodic": {
+      "mp4": "/live-clips/atlas/music/melodic.mp4",
+      "poster": "/live-clips/atlas/music/melodic.jpg",
+      "still": "/images/atlas-stills/music/melodic.webp",
+      "seconds": 10
+    },
+    "music/midi": {
+      "mp4": "/live-clips/atlas/music/midi.mp4",
+      "poster": "/live-clips/atlas/music/midi.jpg",
+      "still": "/images/atlas-stills/music/midi.webp",
+      "seconds": 10
+    },
+    "music/mixing-mastering-lab": {
+      "mp4": "/live-clips/atlas/music/mixing-mastering-lab.mp4",
+      "poster": "/live-clips/atlas/music/mixing-mastering-lab.jpg",
+      "still": "/images/atlas-stills/music/mixing-mastering-lab.webp",
+      "seconds": 10
+    },
+    "music/modular-patch-lab": {
+      "mp4": "/live-clips/atlas/music/modular-patch-lab.mp4",
+      "poster": "/live-clips/atlas/music/modular-patch-lab.jpg",
+      "still": "/images/atlas-stills/music/modular-patch-lab.webp",
+      "seconds": 10
+    },
+    "music/music": {
+      "mp4": "/live-clips/atlas/music/music.mp4",
+      "poster": "/live-clips/atlas/music/music.jpg",
+      "still": "/images/atlas-stills/music/music.webp",
+      "seconds": 10
+    },
+    "music/music-theory": {
+      "mp4": "/live-clips/atlas/music/music-theory.mp4",
+      "poster": "/live-clips/atlas/music/music-theory.jpg",
+      "still": "/images/atlas-stills/music/music-theory.webp",
+      "seconds": 10
+    },
+    "music/rave-culture": {
+      "mp4": "/live-clips/atlas/music/rave-culture.mp4",
+      "poster": "/live-clips/atlas/music/rave-culture.jpg",
+      "still": "/images/atlas-stills/music/rave-culture.webp",
+      "seconds": 10
+    },
+    "music/reverb-lab": {
+      "mp4": "/live-clips/atlas/music/reverb-lab.mp4",
+      "poster": "/live-clips/atlas/music/reverb-lab.jpg",
+      "still": "/images/atlas-stills/music/reverb-lab.webp",
+      "seconds": 10
+    },
+    "music/sampling-lab": {
+      "mp4": "/live-clips/atlas/music/sampling-lab.mp4",
+      "poster": "/live-clips/atlas/music/sampling-lab.jpg",
+      "still": "/images/atlas-stills/music/sampling-lab.webp",
+      "seconds": 10
+    },
+    "music/sound-design": {
+      "mp4": "/live-clips/atlas/music/sound-design.mp4",
+      "poster": "/live-clips/atlas/music/sound-design.jpg",
+      "still": "/images/atlas-stills/music/sound-design.webp",
+      "seconds": 10
+    },
+    "music/spectral-processing": {
+      "mp4": "/live-clips/atlas/music/spectral-processing.mp4",
+      "poster": "/live-clips/atlas/music/spectral-processing.jpg",
+      "still": "/images/atlas-stills/music/spectral-processing.webp",
+      "seconds": 10
+    },
+    "music/tape-vinyl-lab": {
+      "mp4": "/live-clips/atlas/music/tape-vinyl-lab.mp4",
+      "poster": "/live-clips/atlas/music/tape-vinyl-lab.jpg",
+      "still": "/images/atlas-stills/music/tape-vinyl-lab.webp",
+      "seconds": 10
+    },
+    "music/touchdesigner-audio": {
+      "mp4": "/live-clips/atlas/music/touchdesigner-audio.mp4",
+      "poster": "/live-clips/atlas/music/touchdesigner-audio.jpg",
+      "still": "/images/atlas-stills/music/touchdesigner-audio.webp",
+      "seconds": 10
+    },
+    "music/waveform-playground": {
+      "mp4": "/live-clips/atlas/music/waveform-playground.mp4",
+      "poster": "/live-clips/atlas/music/waveform-playground.jpg",
+      "still": "/images/atlas-stills/music/waveform-playground.webp",
+      "seconds": 10
+    },
+    "root/home": {
+      "mp4": "/live-clips/atlas/root/home.mp4",
+      "poster": "/live-clips/atlas/root/home.jpg",
+      "still": "/images/atlas-stills/root/home.webp",
+      "seconds": 10
+    },
+    "video/audiovisual-ecosystems": {
+      "mp4": "/live-clips/atlas/video/audiovisual-ecosystems.mp4",
+      "poster": "/live-clips/atlas/video/audiovisual-ecosystems.jpg",
+      "still": "/images/atlas-stills/video/audiovisual-ecosystems.webp",
+      "seconds": 10
+    },
+    "video/cinematography": {
+      "mp4": "/live-clips/atlas/video/cinematography.mp4",
+      "poster": "/live-clips/atlas/video/cinematography.jpg",
+      "still": "/images/atlas-stills/video/cinematography.webp",
+      "seconds": 10
+    },
+    "video/color-science-lab": {
+      "mp4": "/live-clips/atlas/video/color-science-lab.mp4",
+      "poster": "/live-clips/atlas/video/color-science-lab.jpg",
+      "still": "/images/atlas-stills/video/color-science-lab.webp",
+      "seconds": 10
+    },
+    "video/community-tools-scan": {
+      "mp4": "/live-clips/atlas/video/community-tools-scan.mp4",
+      "poster": "/live-clips/atlas/video/community-tools-scan.jpg",
+      "still": "/images/atlas-stills/video/community-tools-scan.webp",
+      "seconds": 10
+    },
+    "video/computer-vision": {
+      "mp4": "/live-clips/atlas/video/computer-vision.mp4",
+      "poster": "/live-clips/atlas/video/computer-vision.jpg",
+      "still": "/images/atlas-stills/video/computer-vision.webp",
+      "seconds": 10
+    },
+    "video/editing": {
+      "mp4": "/live-clips/atlas/video/editing.mp4",
+      "poster": "/live-clips/atlas/video/editing.jpg",
+      "still": "/images/atlas-stills/video/editing.webp",
+      "seconds": 10
+    },
+    "video/editing-timeline": {
+      "mp4": "/live-clips/atlas/video/editing-timeline.mp4",
+      "poster": "/live-clips/atlas/video/editing-timeline.jpg",
+      "still": "/images/atlas-stills/video/editing-timeline.webp",
+      "seconds": 10
+    },
+    "video/generative-universe": {
+      "mp4": "/live-clips/atlas/video/generative-universe.mp4",
+      "poster": "/live-clips/atlas/video/generative-universe.jpg",
+      "still": "/images/atlas-stills/video/generative-universe.webp",
+      "seconds": 10
+    },
+    "video/immersive-media": {
+      "mp4": "/live-clips/atlas/video/immersive-media.mp4",
+      "poster": "/live-clips/atlas/video/immersive-media.jpg",
+      "still": "/images/atlas-stills/video/immersive-media.webp",
+      "seconds": 10
+    },
+    "video/immersive-media-systems": {
+      "mp4": "/live-clips/atlas/video/immersive-media-systems.mp4",
+      "poster": "/live-clips/atlas/video/immersive-media-systems.jpg",
+      "still": "/images/atlas-stills/video/immersive-media-systems.webp",
+      "seconds": 10
+    },
+    "video/immersive-transition-cinema": {
+      "mp4": "/live-clips/atlas/video/immersive-transition-cinema.mp4",
+      "poster": "/live-clips/atlas/video/immersive-transition-cinema.jpg",
+      "still": "/images/atlas-stills/video/immersive-transition-cinema.webp",
+      "seconds": 10
+    },
+    "video/interactive-installations": {
+      "mp4": "/live-clips/atlas/video/interactive-installations.mp4",
+      "poster": "/live-clips/atlas/video/interactive-installations.jpg",
+      "still": "/images/atlas-stills/video/interactive-installations.webp",
+      "seconds": 10
+    },
+    "video/live-performance": {
+      "mp4": "/live-clips/atlas/video/live-performance.mp4",
+      "poster": "/live-clips/atlas/video/live-performance.jpg",
+      "still": "/images/atlas-stills/video/live-performance.webp",
+      "seconds": 10
+    },
+    "video/mapping": {
+      "mp4": "/live-clips/atlas/video/mapping.mp4",
+      "poster": "/live-clips/atlas/video/mapping.jpg",
+      "still": "/images/atlas-stills/video/mapping.webp",
+      "seconds": 10
+    },
+    "video/mixing": {
+      "mp4": "/live-clips/atlas/video/mixing.mp4",
+      "poster": "/live-clips/atlas/video/mixing.jpg",
+      "still": "/images/atlas-stills/video/mixing.webp",
+      "seconds": 10
+    },
+    "video/motion-graphics": {
+      "mp4": "/live-clips/atlas/video/motion-graphics.mp4",
+      "poster": "/live-clips/atlas/video/motion-graphics.jpg",
+      "still": "/images/atlas-stills/video/motion-graphics.webp",
+      "seconds": 10
+    },
+    "video/motion-tracking": {
+      "mp4": "/live-clips/atlas/video/motion-tracking.mp4",
+      "poster": "/live-clips/atlas/video/motion-tracking.jpg",
+      "still": "/images/atlas-stills/video/motion-tracking.webp",
+      "seconds": 10
+    },
+    "video/physical-computing": {
+      "mp4": "/live-clips/atlas/video/physical-computing.mp4",
+      "poster": "/live-clips/atlas/video/physical-computing.jpg",
+      "still": "/images/atlas-stills/video/physical-computing.webp",
+      "seconds": 10
+    },
+    "video/projection-feedback": {
+      "mp4": "/live-clips/atlas/video/projection-feedback.mp4",
+      "poster": "/live-clips/atlas/video/projection-feedback.jpg",
+      "still": "/images/atlas-stills/video/projection-feedback.webp",
+      "seconds": 10
+    },
+    "video/projection-mapping-av": {
+      "mp4": "/live-clips/atlas/video/projection-mapping-av.mp4",
+      "poster": "/live-clips/atlas/video/projection-mapping-av.jpg",
+      "still": "/images/atlas-stills/video/projection-mapping-av.webp",
+      "seconds": 10
+    },
+    "video/projection-mapping-studio": {
+      "mp4": "/live-clips/atlas/video/projection-mapping-studio.mp4",
+      "poster": "/live-clips/atlas/video/projection-mapping-studio.jpg",
+      "still": "/images/atlas-stills/video/projection-mapping-studio.webp",
+      "seconds": 10
+    },
+    "video/realtime": {
+      "mp4": "/live-clips/atlas/video/realtime.mp4",
+      "poster": "/live-clips/atlas/video/realtime.jpg",
+      "still": "/images/atlas-stills/video/realtime.webp",
+      "seconds": 10
+    },
+    "video/realtime-graphics": {
+      "mp4": "/live-clips/atlas/video/realtime-graphics.mp4",
+      "poster": "/live-clips/atlas/video/realtime-graphics.jpg",
+      "still": "/images/atlas-stills/video/realtime-graphics.webp",
+      "seconds": 10
+    },
+    "video/realtime-orchestration": {
+      "mp4": "/live-clips/atlas/video/realtime-orchestration.mp4",
+      "poster": "/live-clips/atlas/video/realtime-orchestration.jpg",
+      "still": "/images/atlas-stills/video/realtime-orchestration.webp",
+      "seconds": 10
+    },
+    "video/realtime-visuals": {
+      "mp4": "/live-clips/atlas/video/realtime-visuals.mp4",
+      "poster": "/live-clips/atlas/video/realtime-visuals.jpg",
+      "still": "/images/atlas-stills/video/realtime-visuals.webp",
+      "seconds": 10
+    },
+    "video/shaders": {
+      "mp4": "/live-clips/atlas/video/shaders.mp4",
+      "poster": "/live-clips/atlas/video/shaders.jpg",
+      "still": "/images/atlas-stills/video/shaders.webp",
+      "seconds": 10
+    },
+    "video/signal-science": {
+      "mp4": "/live-clips/atlas/video/signal-science.mp4",
+      "poster": "/live-clips/atlas/video/signal-science.jpg",
+      "still": "/images/atlas-stills/video/signal-science.webp",
+      "seconds": 10
+    },
+    "video/spatial-audio": {
+      "mp4": "/live-clips/atlas/video/spatial-audio.mp4",
+      "poster": "/live-clips/atlas/video/spatial-audio.jpg",
+      "still": "/images/atlas-stills/video/spatial-audio.webp",
+      "seconds": 10
+    },
+    "video/streaming": {
+      "mp4": "/live-clips/atlas/video/streaming.mp4",
+      "poster": "/live-clips/atlas/video/streaming.jpg",
+      "still": "/images/atlas-stills/video/streaming.webp",
+      "seconds": 10
+    },
+    "video/timeline-storytelling": {
+      "mp4": "/live-clips/atlas/video/timeline-storytelling.mp4",
+      "poster": "/live-clips/atlas/video/timeline-storytelling.jpg",
+      "still": "/images/atlas-stills/video/timeline-storytelling.webp",
+      "seconds": 10
+    },
+    "video/touchdesigner-signal-flow": {
+      "mp4": "/live-clips/atlas/video/touchdesigner-signal-flow.mp4",
+      "poster": "/live-clips/atlas/video/touchdesigner-signal-flow.jpg",
+      "still": "/images/atlas-stills/video/touchdesigner-signal-flow.webp",
+      "seconds": 10
+    },
+    "video/unreal-engine": {
+      "mp4": "/live-clips/atlas/video/unreal-engine.mp4",
+      "poster": "/live-clips/atlas/video/unreal-engine.jpg",
+      "still": "/images/atlas-stills/video/unreal-engine.webp",
+      "seconds": 10
+    },
+    "video/vfx-compositing": {
+      "mp4": "/live-clips/atlas/video/vfx-compositing.mp4",
+      "poster": "/live-clips/atlas/video/vfx-compositing.jpg",
+      "still": "/images/atlas-stills/video/vfx-compositing.webp",
+      "seconds": 10
+    },
+    "video/video": {
+      "mp4": "/live-clips/atlas/video/video.mp4",
+      "poster": "/live-clips/atlas/video/video.jpg",
+      "still": "/images/atlas-stills/video/video.webp",
+      "seconds": 10
+    },
+    "video/vj-performance": {
+      "mp4": "/live-clips/atlas/video/vj-performance.mp4",
+      "poster": "/live-clips/atlas/video/vj-performance.jpg",
+      "still": "/images/atlas-stills/video/vj-performance.webp",
+      "seconds": 10
+    }
+  }
+}
