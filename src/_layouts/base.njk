@@ -107,6 +107,7 @@ This is the main layout template for all pages in the Wavgen.ca site.
   <link rel="stylesheet" href="/assets/storefront-home.css?v=1">
 {% endif %}
   <link rel="stylesheet" href="/assets/command-palette.css?v=1">
+  <link rel="stylesheet" href="/assets/newsletter.css?v=1">
 </head>
 <body class="relative z-0 font-roboto bg-white text-gray-900 dark:bg-gray-900 dark:text-white{% if page.url == '/' %} wavgen-home{% endif %}">
 
@@ -135,6 +136,7 @@ This is the main layout template for all pages in the Wavgen.ca site.
     {% include "components/visual-card-grid.njk" %}
   </main>
 
+  {% if page.url != "/live/" %}{% include "components/newsletter.njk" %}{% endif %}
   {% include "footer.njk" %}
 
   <!-- GSAP Animation Library -->
@@ -161,7 +163,7 @@ This is the main layout template for all pages in the Wavgen.ca site.
   <!-- Interactive Components: load globally; each module self-initializes only if its container exists -->
   <script src="/js/code-playground.js"></script>
   <script src="/js/main.js"></script>
-  <script defer src="/js/command-palette.js?v=3"></script>
+  <script defer src="/js/command-palette.js?v=4"></script>
   {% if page.url == '/data/' %}
   <script defer src="/js/data-app-embed.js"></script>
   {% endif %}

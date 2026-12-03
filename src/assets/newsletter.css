@@ -1,0 +1,14 @@
+/* Mailing list band (components/newsletter.njk). */
+.wg-news{background:linear-gradient(110deg,#1d0a4a 0%,#2c0077 55%,#3f0f8f 100%);color:#efe9ff;border-top:1px solid rgba(254,221,0,.25)}
+.wg-news__inner{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:2rem;align-items:center;padding-top:2.6rem;padding-bottom:2.6rem}
+.wg-news__eyebrow{margin:0 0 .4rem;color:#FEDD00;font-size:.75rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.wg-news h2{margin:0;color:#fff;font-size:clamp(1.4rem,2.6vw,2rem);font-weight:800;line-height:1.15}
+.wg-news__copy p:last-child{margin:.6rem 0 0;color:#d6cdee}
+.wg-news__form{display:flex;flex-wrap:wrap;gap:.6rem}
+.wg-news__form input[type=email]{flex:1 1 220px;min-width:0;padding:.75rem 1rem;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:rgba(6,3,16,.45);color:#fff;font-size:1rem}
+.wg-news__form input[type=email]::placeholder{color:#9d92bf}
+.wg-news__form input[type=email]:focus{outline:2px solid #FEDD00;outline-offset:2px}
+.wg-news__form button{padding:.75rem 1.4rem;border:0;border-radius:999px;background:#FEDD00;color:#1a0b3d;font-weight:800;cursor:pointer}
+.wg-news__form button:hover,.wg-news__form button:focus-visible{background:#fff}
+.wg-news__done{flex-basis:100%;margin:0;color:#FEDD00;font-weight:600}
+@media (max-width:760px){.wg-news__inner{grid-template-columns:1fr}}
