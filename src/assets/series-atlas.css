@@ -7,6 +7,7 @@
 .series-atlas__eyebrow{margin:0 0 .5rem;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#FEDD00}
 .series-atlas__title{margin:0;font-size:clamp(1.8rem,4vw,3rem);font-weight:800;line-height:1.1;color:#fff}
 .series-atlas__intro{max-width:44rem;margin:.9rem 0 0;font-size:1.08rem;color:#d6cdee}
+.series-atlas__maplink{display:inline-block;margin-top:1rem;color:#FEDD00;font-weight:700;text-decoration:none}.series-atlas__maplink:hover,.series-atlas__maplink:focus-visible{text-decoration:underline}
 .series-atlas__legend{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.5rem 0 0;padding:0;list-style:none}
 .series-atlas__legend a{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .85rem;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(0,0,0,.35);color:#fff;font-size:.9rem;font-weight:600;text-decoration:none;transition:border-color .2s}
 .series-atlas__legend a:hover,.series-atlas__legend a:focus-visible{border-color:var(--sa-accent)}

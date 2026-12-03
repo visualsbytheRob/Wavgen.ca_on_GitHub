@@ -1,0 +1,53 @@
+---
+layout: base.njk
+title: The Wavgen Atlas
+description: Every world on wavgen.ca as one zoomable map of paintings. Drag to explore, zoom in, and step into any world.
+footerDescription: The Wavgen Atlas • Toronto, Canada
+footerTagline: Every world on one map.
+ogImage: /images/og/root/home.webp
+---
+{#
+  /atlas/: the 113 series images as a pannable, zoomable map (layout in src/_data/atlasMap.js,
+  behaviour in src/assets/atlas-map.js). Every card is a real link, so keyboard and screen-reader
+  users can tab through the worlds; focusing a card glides the map to it.
+#}
+<link rel="stylesheet" href="/assets/atlas-map.css">
+<section class="atlas" aria-labelledby="atlas-title">
+  <header class="atlas__bar">
+    <div>
+      <p class="atlas__eyebrow">The Wavgen Atlas</p>
+      <h1 id="atlas-title" class="atlas__title">Every world, one map</h1>
+    </div>
+    <nav class="atlas__jump" aria-label="Jump to a section">
+      <button type="button" data-atlas-fit>All</button>
+      {%- for c in atlasMap.clusters %}
+      <button type="button" data-atlas-zoom="{{ c.key }}" style="--a: {{ c.accent }}"><span aria-hidden="true"></span>{{ c.name }} <small>{{ c.count }}</small></button>
+      {%- endfor %}
+    </nav>
+  </header>
+  <div class="atlas__map" data-atlas tabindex="-1" aria-describedby="atlas-help">
+    <div class="atlas__plane" style="width: {{ atlasMap.bounds.width }}px; height: {{ atlasMap.bounds.height }}px;" data-atlas-plane
+      data-clusters='{{ atlasMap.clusters | dump | safe }}' data-min-x="{{ atlasMap.bounds.minX }}" data-min-y="{{ atlasMap.bounds.minY }}">
+      {%- for l in atlasMap.labels %}
+      <p class="atlas__label" style="left: {{ l.left }}px; top: {{ l.top }}px; --a: {{ l.accent }}" aria-hidden="true">{{ l.name }}</p>
+      {%- endfor %}
+      <ul class="atlas__cards">
+        {%- for c in atlasMap.cards %}
+        <li class="atlas__card{% if c.hub %} atlas__card--hub{% endif %}" style="left: {{ c.left }}px; top: {{ c.top }}px; width: {{ c.w }}px; height: {{ c.h }}px; --a: {{ atlasMap.accent[c.section] }}">
+          <a href="{{ c.href }}" data-section="{{ c.section }}">
+            <img src="{{ c.url if c.hub else c.thumbnail }}" alt="{{ c.fileSlug }}" width="{{ c.w }}" height="{{ c.h }}" loading="lazy" decoding="async" draggable="false">
+            <span>{{ c.label }}</span>
+          </a>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+    <div class="atlas__controls" role="group" aria-label="Map zoom">
+      <button type="button" data-atlas-in aria-label="Zoom in">+</button>
+      <button type="button" data-atlas-out aria-label="Zoom out">−</button>
+      <button type="button" data-atlas-fit aria-label="Show the whole map">⤢</button>
+    </div>
+    <p id="atlas-help" class="atlas__help">Drag to move · scroll or pinch to zoom · Tab through worlds · Enter to visit</p>
+  </div>
+</section>
+<script src="/assets/atlas-map.js" defer></script>
