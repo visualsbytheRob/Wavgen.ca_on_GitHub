@@ -19,6 +19,7 @@
     {%- if atlasIntro %}<p class="series-atlas__intro">{{ atlasIntro }}</p>{% endif %}
     <a class="series-atlas__maplink" href="/atlas/{% if atlasSections.length == 1 %}#{{ atlasSections[0] }}{% endif %}">Open the full map →</a>
     <a class="series-atlas__maplink" href="/paths/" style="margin-left:1.4rem">Follow a learning path →</a>
+    <a class="series-atlas__maplink" href="/wallpapers/{% if atlasSections.length == 1 %}#{{ atlasSections[0] }}{% endif %}" style="margin-left:1.4rem">Wallpapers →</a>
     {%- if atlasSections.length > 1 %}
     <ul class="series-atlas__legend" aria-label="Sections">
       {%- for key in atlasSections %}

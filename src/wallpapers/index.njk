@@ -1,0 +1,58 @@
+---
+layout: base.njk
+title: Wallpapers and share cards
+description: Every Wavgen world as a desktop wallpaper, a phone wallpaper or a share card, made in your browser in a click.
+footerDescription: Wallpapers • Toronto, Canada
+footerTagline: Take a world with you.
+ogImage: /images/og/root/home.webp
+---
+<link rel="stylesheet" href="/assets/wallpapers.css?v=1">
+{%- set _accent = {music: '#f472b6', video: '#2dd4bf', data: '#22d3ee', art: '#fbbf24', home: '#a78bfa'} -%}
+{%- set _names = {home: 'Home', music: 'Music', video: 'Video', art: 'Art', data: 'Data & Tech'} -%}
+<div class="wp">
+  <section class="wp-hero">
+    <div class="container mx-auto px-4">
+      <p class="wp-eyebrow">Wallpapers and share cards</p>
+      <h1 class="wp-title">Take a world with you</h1>
+      <p class="wp-intro">Pick any world and get it as a desktop wallpaper, a phone wallpaper or a card to share. Each one is made right here in your browser.</p>
+      <div class="wp-filter" role="group" aria-label="Show section">
+        <button type="button" aria-pressed="true" data-wp-filter="all">All</button>
+        {%- for key in ['music', 'video', 'art', 'data'] %}
+        <button type="button" aria-pressed="false" data-wp-filter="{{ key }}" style="--a: {{ _accent[key] }}"><span></span>{{ _names[key] }} <small>{{ seriesImages.sections[key].length }}</small></button>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+  <ul class="wp-grid container mx-auto px-4" data-wp-grid>
+    {%- for key in ['home', 'music', 'video', 'art', 'data'] %}
+    {%- for item in seriesImages.sections[key] %}
+    <li class="wp-tile" id="w-{{ item.thumbnail | replace('/images/og-640/', '') | replace('/', '-') | replace('.webp', '') }}" data-section="{{ key }}" data-full="{{ item.url }}" data-title="{{ item.label }}" data-href="{{ item.href }}" data-accent="{{ _accent[key] }}" data-section-name="{{ _names[key] }}" style="--a: {{ _accent[key] }}">
+      <a class="wp-tile__art" href="{{ item.href }}"><img src="{{ item.thumbnail }}" alt="{{ item.label }}" loading="lazy" width="640" height="336"></a>
+      <div class="wp-tile__bar">
+        <a class="wp-tile__name" href="{{ item.href }}">{{ item.label }}</a>
+        <div class="wp-tile__btns">
+          <button type="button" data-wp-make="desktop" aria-label="Desktop wallpaper of {{ item.label }}" title="Desktop wallpaper"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/></svg></button>
+          <button type="button" data-wp-make="phone" aria-label="Phone wallpaper of {{ item.label }}" title="Phone wallpaper"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg></button>
+          <button type="button" data-wp-make="card" aria-label="Share card of {{ item.label }}" title="Share card"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4M8.2 13.2l7.6 4"/></svg></button>
+        </div>
+      </div>
+    </li>
+    {%- endfor %}
+    {%- endfor %}
+  </ul>
+</div>
+<dialog class="wp-dialog" data-wp-dialog aria-labelledby="wp-dialog-title">
+  <div class="wp-dialog__head"><h2 id="wp-dialog-title"></h2><button type="button" data-wp-close aria-label="Close">×</button></div>
+  <div class="wp-dialog__tabs" role="group" aria-label="Format">
+    <button type="button" data-wp-format="desktop">Desktop · 2560×1440</button>
+    <button type="button" data-wp-format="phone">Phone · 1170×2532</button>
+    <button type="button" data-wp-format="card">Share card · 1200×630</button>
+  </div>
+  <div class="wp-dialog__stage"><img alt="" data-wp-preview><p data-wp-status>Making it…</p></div>
+  <div class="wp-dialog__actions">
+    <a class="wp-btn wp-btn--primary" data-wp-download download>Download</a>
+    <button type="button" class="wp-btn" data-wp-share>Share</button>
+    <a class="wp-btn" data-wp-visit>Visit the world →</a>
+  </div>
+</dialog>
+<script src="/assets/wallpapers.js?v=1" defer></script>
