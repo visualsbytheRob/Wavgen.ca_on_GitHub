@@ -1,0 +1,70 @@
+---
+layout: base.njk
+title: Now
+description: What Rob McDonald is making, learning and releasing right now at Wavgen, updated as things change.
+footerDescription: Now • Toronto, Canada
+footerTagline: Updated as things change.
+ogImage: /images/og/root/home.webp
+---
+<link rel="stylesheet" href="/assets/now.css?v=1">
+{%- set album = latestTracks.items[0] -%}
+<div class="now">
+  <section class="now-hero">
+    <div class="container mx-auto px-4">
+      <p class="now-eyebrow">Now · updated <time datetime="{{ now.updated }}">{{ now.updated | readableDateString }}</time></p>
+      <h1 class="now-title">What I’m doing now</h1>
+      <p class="now-intro">Making music, live visuals and learning guides from {{ now.location }}. This page is the short version of what has my attention this month. <a href="https://nownownow.com/about" data-media-external target="_blank" rel="noopener">What’s a now page?</a></p>
+    </div>
+  </section>
+
+  <section class="container mx-auto px-4 now-block" aria-labelledby="now-focus">
+    <h2 id="now-focus" class="now-h2">On my desk</h2>
+    <ul class="now-focus">
+      {%- for f in now.focus %}
+      <li>
+        <a class="now-focus__card" href="{{ f.href }}">
+          <img src="{{ f.image | replace('/images/og/', '/images/og-640/') }}" alt="" loading="lazy" width="640" height="336">
+          <span class="now-focus__label">{{ f.label }}</span>
+          <span class="now-focus__body"><strong>{{ f.title }}</strong><span>{{ f.text }}</span></span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section class="container mx-auto px-4 now-block now-split" aria-label="Listening and watching">
+    <div>
+      <h2 class="now-h2">Latest release</h2>
+      <a class="now-release" href="{{ album.page_url }}" aria-label="Play {{ album.title }}">
+        <img src="{{ album.artwork_url | replace('_2.jpg', '_10.jpg') }}" alt="" loading="lazy" width="240" height="240">
+        <span><strong>{{ album.title }}</strong><span>{{ album.type | capitalize }}{% if album.tracks.length > 1 %} · {{ album.tracks.length }} tracks{% endif %}{% if album.release_year %} · {{ album.release_year }}{% endif %}</span><em>▶ Play here</em></span>
+      </a>
+      <ol class="now-tracks">
+        {%- for t in album.tracks | head(4) %}
+        <li><a href="{{ t.url }}" aria-label="Play {{ t.title }}">{{ t.title }}</a></li>
+        {%- endfor %}
+      </ol>
+    </div>
+    <div>
+      <h2 class="now-h2">Latest videos</h2>
+      <ul class="now-videos">
+        {%- for v in latestVideos.items | head(4) %}
+        <li><a href="{{ v.page_url }}" aria-label="Play {{ v.title }}"><img src="{{ v.thumbnail | replace('hqdefault', 'mqdefault') }}" alt="" loading="lazy" width="320" height="180"><span>{{ v.title }}</span></a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <section class="container mx-auto px-4 now-block" aria-labelledby="now-shipped">
+    <h2 id="now-shipped" class="now-h2">Shipped lately</h2>
+    <ol class="now-log">
+      {%- for s in now.shipped %}
+      <li><time datetime="{{ s.date }}">{{ s.date | readableDateString }}</time><a href="{{ s.href }}">{{ s.title }}</a><span>{{ s.text }}</span></li>
+      {%- endfor %}
+    </ol>
+  </section>
+
+  <section class="container mx-auto px-4 now-block now-next">
+    <p>Want to dig in? <a href="/paths/">Follow a learning path</a>, <a href="/atlas/">wander the atlas</a> or press <kbd>Ctrl</kbd> <kbd>K</kbd> to search everything.</p>
+  </section>
+</div>

@@ -98,6 +98,11 @@ module.exports = function(eleventyConfig) {
 
   // Take the first N items of an array (Nunjucks' built-in `slice` filter chunks into N equal arrays — not what we want)
   eleventyConfig.addFilter("head", (arr, n) => Array.isArray(arr) ? arr.slice(0, n) : []);
+  // "2026-12-02" -> "December 2, 2026" (read as a calendar date, so no time-zone shift).
+  eleventyConfig.addFilter("readableDateString", value => {
+    const [y, m, d] = String(value).split("-").map(Number);
+    return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-CA", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+  });
 
   // Site Log timeline: merges manual diary entries and automated news briefings, newest first
   eleventyConfig.addCollection("logTimeline", function(collectionApi) {

@@ -1,0 +1,20 @@
+{
+  "_note": "The /now/ page. Edit 'updated', 'focus' and 'shipped' by hand whenever things change; the latest release and videos come from latestTracks.json and latestVideos.json automatically.",
+  "updated": "2026-12-02",
+  "location": "Toronto, Canada",
+  "focus": [
+    { "label": "Building", "title": "A better way around wavgen.ca", "text": "A zoomable atlas of every world, learning paths that walk the guides in order, and search on every page.", "href": "/atlas/", "image": "/images/og/root/home.webp" },
+    { "label": "Writing", "title": "Cloud guides", "text": "Head in the Clouds lines up Azure, AWS and Google Cloud side by side, and Cloud Platforms compares twelve platforms.", "href": "/data/head-in-the-clouds/", "image": "/images/og/data/head-in-the-clouds.webp" },
+    { "label": "Exploring", "title": "TouchDesigner community tools", "text": "A living atlas of what the community has built, the start of the Deep Dive 2027 series.", "href": "/video/touchdesigner-signal-flow/community-tools-scan/", "image": "/images/og/video/community-tools-scan.webp" }
+  ],
+  "shipped": [
+    { "date": "2026-12-02", "title": "Site search on every page", "href": "/", "text": "Press Ctrl+K or / anywhere to find a world, album, track, video or path." },
+    { "date": "2026-12-02", "title": "Learning paths", "href": "/paths/", "text": "Six guided routes through the worlds, with progress saved as you go." },
+    { "date": "2026-12-02", "title": "Listen mode", "href": "/#listen", "text": "The home page moves with the music." },
+    { "date": "2026-12-02", "title": "The Wavgen Atlas", "href": "/atlas/", "text": "Every world on one zoomable map." },
+    { "date": "2026-12-02", "title": "Music and video play on the site", "href": "/music/", "text": "Bandcamp, YouTube and SoundCloud open in an on-site player first." },
+    { "date": "2026-12-02", "title": "Cloud Platforms", "href": "/data/cloud-platforms/", "text": "Twelve cloud platforms compared, with a price toggle that reprices the page." },
+    { "date": "2026-12-01", "title": "Head in the Clouds", "href": "/data/head-in-the-clouds/", "text": "345 services across Azure, AWS and Google Cloud." },
+    { "date": "2026-11-25", "title": "The 3D film shelf", "href": "/", "text": "An interactive shelf of films on the home page." }
+  ]
+}
