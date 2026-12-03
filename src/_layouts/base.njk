@@ -136,7 +136,7 @@ This is the main layout template for all pages in the Wavgen.ca site.
     {% include "components/visual-card-grid.njk" %}
   </main>
 
-  {% if page.url != "/live/" %}{% include "components/newsletter.njk" %}{% endif %}
+  {% if site.newsletterUrl and page.url != "/live/" %}{% include "components/newsletter.njk" %}{% endif %}
   {% include "footer.njk" %}
 
   <!-- GSAP Animation Library -->
@@ -163,7 +163,7 @@ This is the main layout template for all pages in the Wavgen.ca site.
   <!-- Interactive Components: load globally; each module self-initializes only if its container exists -->
   <script src="/js/code-playground.js"></script>
   <script src="/js/main.js"></script>
-  <script defer src="/js/command-palette.js?v=4"></script>
+  <script defer src="/js/command-palette.js?v=5"></script>
   {% if page.url == '/data/' %}
   <script defer src="/js/data-app-embed.js"></script>
   {% endif %}

@@ -1,8 +1,7 @@
 {#
-  Mailing list sign-up. Posts straight to the Shopify store's newsletter form (form_type=customer,
-  tag "newsletter"), so sign-ups land in Shopify customers with email marketing consent and can be
-  mailed from Shopify Email. Opens in a new tab so the visitor stays on wavgen.ca; Shopify may ask a
-  quick human check there before confirming.
+  Mailing list band. Shopify only accepts newsletter sign-ups from a form on the store itself (its
+  pages add a CAPTCHA token), so this band links to the store's sign-up form. Shown only when
+  site.newsletterUrl is set in src/_data/site.json.
 #}
 <section class="wg-news" aria-labelledby="wg-news-title">
   <div class="wg-news__inner container mx-auto px-4">
@@ -11,21 +10,9 @@
       <h2 id="wg-news-title">New music, new worlds, now and then.</h2>
       <p>An email when there’s a release, a new world or something worth seeing. No more than a couple a month, and you can unsubscribe in one click.</p>
     </div>
-    <form class="wg-news__form" action="https://wavgen.myshopify.com/contact#wg-newsletter" method="post" target="_blank" accept-charset="UTF-8" data-wg-news>
-      <input type="hidden" name="form_type" value="customer">
-      <input type="hidden" name="utf8" value="✓">
-      <input type="hidden" name="contact[tags]" value="newsletter, wavgen.ca">
-      <label class="sr-only" for="wg-news-email">Email address</label>
-      <input id="wg-news-email" type="email" name="contact[email]" required autocomplete="email" placeholder="you@example.com" spellcheck="false">
-      <button type="submit">Sign up</button>
-      <p class="wg-news__done" role="status" hidden>Thanks! Finish up in the tab that just opened and you’re on the list.</p>
-    </form>
+    <div class="wg-news__form">
+      <a class="wg-news__btn" href="{{ site.newsletterUrl }}" target="_blank" rel="noopener" data-media-external>Sign up for the letter →</a>
+      <p class="wg-news__note">Opens the Wavgen store’s sign-up in a new tab.</p>
+    </div>
   </div>
 </section>
-<script>
-// Shopify sends the visitor back with ?customer_posted=true after a successful sign-up.
-if (/[?&]customer_posted=true/.test(location.search)) document.querySelectorAll('.wg-news__done').forEach(d => { d.hidden = false; d.textContent = 'You’re on the list. Thanks for signing up!'; d.closest('.wg-news').scrollIntoView({ block: 'center' }); });
-document.querySelectorAll('[data-wg-news]').forEach(f => f.addEventListener('submit', () => {
-  setTimeout(() => { f.querySelector('.wg-news__done').hidden = false; f.reset(); }, 50);
-}));
-</script>

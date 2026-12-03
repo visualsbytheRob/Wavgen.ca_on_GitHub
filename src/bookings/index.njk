@@ -34,14 +34,14 @@ ogImage: /images/og/video/vj-performance.webp
     <div class="bk-how">
       <h2 class="bk-h2">How it works</h2>
       <ol>
-        <li><strong>Tell me about it.</strong> The form goes straight to my inbox.</li>
+        <li><strong>Tell me about it.</strong> Fill in the form and send it from the contact page.</li>
         <li><strong>We talk it through.</strong> I’ll reply with questions, ideas and a rough plan.</li>
         <li><strong>A clear quote.</strong> Scope, dates and price in writing before anything starts.</li>
         <li><strong>We make it.</strong> With check-ins along the way, through to show night or hand-off.</li>
       </ol>
       <p class="bk-alt">Based in Toronto and happy to work anywhere online. Just want to say hello? Use the <a href="https://wavgen.myshopify.com/pages/contact" data-media-external>contact page</a>.</p>
     </div>
-    <form id="bk-form" class="bk-form" action="https://wavgen.myshopify.com/contact#bookings" method="post" target="_blank" accept-charset="UTF-8" data-bk-form aria-labelledby="bk-form-title">
+    <form id="bk-form" class="bk-form" action="https://wavgen.myshopify.com/pages/contact" data-bk-form aria-labelledby="bk-form-title">
       <h2 id="bk-form-title" class="bk-h2">Enquiry</h2>
       <input type="hidden" name="form_type" value="contact">
       <input type="hidden" name="utf8" value="✓">
@@ -59,17 +59,33 @@ ogImage: /images/og/video/vj-performance.webp
         <label>Where <input type="text" name="contact[Location]" placeholder="City, venue or online"></label>
       </div>
       <label>Tell me about it <textarea name="contact[body]" rows="6" required placeholder="The idea, the space, the audience, any links…"></textarea></label>
-      <button type="submit">Send enquiry</button>
-      <p class="bk-small">Sends through the Wavgen store’s contact form in a new tab, which may ask a quick human check.</p>
+      <button type="submit">Continue to send →</button>
+      <p class="bk-small">Opens the Wavgen store’s contact page in a new tab with your details copied, ready to paste and send.</p>
       <p class="bk-done" role="status" hidden>Thanks, it’s on its way. Finish up in the tab that just opened and I’ll be in touch.</p>
     </form>
   </section>
 </div>
 <script>
-// Shopify sends the visitor back with ?contact_posted=true after a successful enquiry.
-if (/[?&]contact_posted=true/.test(location.search)) { const d = document.querySelector('.bk-done'); d.hidden = false; d.textContent = 'Thanks, your enquiry was sent. I’ll be in touch soon.'; d.closest('form').scrollIntoView({ block: 'center' }); }
-document.querySelector('[data-bk-form]')?.addEventListener('submit', e => {
-  const f = e.currentTarget;
-  setTimeout(() => { f.querySelector('.bk-done').hidden = false; }, 50);
-});
+// Shopify only accepts its contact form from its own page (it adds a CAPTCHA there), so this form
+// gathers the details, copies them, and opens the store's contact page to paste and send.
+(() => {
+  const f = document.querySelector('[data-bk-form]');
+  if (!f) return;
+  const done = f.querySelector('.bk-done');
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const v = n => (f.elements[n]?.value || '').trim();
+    const lines = ['Booking enquiry from wavgen.ca', 'Name: ' + v('contact[name]'), 'Email: ' + v('contact[email]'), 'What: ' + v('contact[Project type]'), 'Budget: ' + v('contact[Budget]')];
+    if (v('contact[Date]')) lines.push('Date: ' + v('contact[Date]'));
+    if (v('contact[Location]')) lines.push('Where: ' + v('contact[Location]'));
+    const text = lines.join('\n') + '\n\n' + v('contact[body]');
+    let copied = false;
+    try { await navigator.clipboard.writeText(text); copied = true; } catch {}
+    window.open('https://wavgen.myshopify.com/pages/contact', '_blank', 'noopener');
+    done.hidden = false;
+    done.textContent = copied
+      ? 'Almost there: your details are copied. Paste them into the message box on the contact page that just opened, add your name and email, and press Send.'
+      : 'Almost there: copy your message from the box above into the contact page that just opened, then press Send.';
+  });
+})();
 </script>

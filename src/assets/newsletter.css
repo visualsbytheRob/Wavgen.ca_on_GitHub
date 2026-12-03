@@ -12,3 +12,6 @@
 .wg-news__form button:hover,.wg-news__form button:focus-visible{background:#fff}
 .wg-news__done{flex-basis:100%;margin:0;color:#FEDD00;font-weight:600}
 @media (max-width:760px){.wg-news__inner{grid-template-columns:1fr}}
+.wg-news__btn{display:inline-block;padding:.85rem 1.6rem;border-radius:999px;background:#FEDD00;color:#1a0b3d;font-weight:800;text-decoration:none}
+.wg-news__btn:hover,.wg-news__btn:focus-visible{background:#fff}
+.wg-news__note{flex-basis:100%;margin:0;color:#b9aedb;font-size:.85rem}
