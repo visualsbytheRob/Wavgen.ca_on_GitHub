@@ -1,0 +1,31 @@
+---
+layout: base.njk
+title: Work
+description: Case studies from Wavgen. What each project set out to do, how it was built, and what came of it.
+footerDescription: Work • Toronto, Canada
+footerTagline: Made in Toronto.
+ogImage: /images/og/root/home.webp
+---
+<link rel="stylesheet" href="/assets/work.css?v=1">
+<div class="work">
+  <section class="work-hero">
+    <div class="container mx-auto px-4">
+      <p class="work-eyebrow">Case studies</p>
+      <h1 class="work-title">How the work gets made</h1>
+      <p class="work-intro">A closer look at a few projects: what each one set out to do, how it was built and what came of it.</p>
+    </div>
+  </section>
+  <section class="container mx-auto px-4 work-list" aria-label="All case studies">
+    {%- for c in caseStudies %}
+    <a class="work-row" href="/work/{{ c.slug }}/" style="--a: {{ c.accent }}">
+      <span class="work-row__art"><img src="{{ c.images[0] | replace('/images/og/', '/images/og-640/') }}" alt="" loading="lazy" width="640" height="336"></span>
+      <span class="work-row__body">
+        <span class="work-row__kicker">{{ c.kicker }}</span>
+        <strong>{{ c.title }}</strong>
+        <span class="work-row__sum">{{ c.summary }}</span>
+        <span class="work-row__stats">{% for s in c.stats | head(3) %}<span><b>{{ s[0] }}</b> {{ s[1] }}</span>{% endfor %}</span>
+      </span>
+    </a>
+    {%- endfor %}
+  </section>
+</div>

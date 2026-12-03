@@ -1,0 +1,100 @@
+[
+  {
+    "slug": "wavgen-ca",
+    "title": "wavgen.ca",
+    "kicker": "Site and systems",
+    "summary": "A static creative portfolio that holds about a hundred immersive learning worlds across music, video, data and art, and keeps itself fresh with automated content loops.",
+    "accent": "#a78bfa",
+    "href": "/",
+    "linkLabel": "You’re on it",
+    "images": ["/images/og/root/home.webp", "/images/og/music/music.webp", "/images/og/video/video.webp", "/images/og/art/art.webp"],
+    "stats": [["100", "standalone worlds"], ["4", "sections"], ["113", "share images"], ["0", "servers to run"]],
+    "tools": ["Eleventy", "Nunjucks", "Tailwind CSS", "GitHub Actions", "GitHub Pages", "Cloudflare R2"],
+    "challenge": "One person making music, visuals, code and art needed a single home for all of it, one that stays fast and cheap to run and doesn’t go stale between big updates.",
+    "approach": [
+      "Every page is built ahead of time with Eleventy and served from GitHub Pages, so there is no server to patch or pay for.",
+      "Images live in a Cloudflare R2 media vault. A build step rewrites every image path to the vault, and the deploy checks that every file is really there first.",
+      "Build-time guards stop a deploy if a private page would reach the sitemap or a page is missing its share image.",
+      "Daily briefings and the site log are written by scheduled jobs, so the site moves even on quiet weeks."
+    ],
+    "outcome": "A site that ships several times a day with nothing to babysit, and that new worlds slot straight into."
+  },
+  {
+    "slug": "head-in-the-clouds",
+    "title": "Head in the Clouds",
+    "kicker": "Cloud comparison guide",
+    "summary": "Microsoft Azure, AWS and Google Cloud lined up side by side: 345 services across 23 resource families, with low-to-top monthly pricing and a live filter.",
+    "accent": "#22d3ee",
+    "href": "/data/head-in-the-clouds/",
+    "linkLabel": "Open the guide",
+    "images": ["/images/og/data/head-in-the-clouds.webp", "/images/og/data/cloud-computing.webp", "/images/og/data/cloud.webp", "/images/og/data/serverless.webp"],
+    "stats": [["3", "clouds"], ["23", "resource families"], ["345", "services"], ["1", "filter to find any of them"]],
+    "tools": ["HTML", "CSS", "JavaScript", "Eleventy"],
+    "challenge": "Every cloud names the same idea differently, so comparing them means a dozen tabs of documentation and pricing pages.",
+    "approach": [
+      "Grouped the three catalogues into 23 shared resource families, so a database sits next to a database.",
+      "Gave each service a low-to-top monthly USD range and called out the edge each cloud holds.",
+      "Added a live filter so any service on any cloud is a few keystrokes away.",
+      "Gave it the Cloud Computing hub’s purple, image-led look and a place in the Tech navigation."
+    ],
+    "outcome": "One page that answers “what’s the AWS version of this, and what does it cost?”"
+  },
+  {
+    "slug": "cloud-platforms",
+    "title": "Cloud Platforms",
+    "kicker": "Architecture and pricing",
+    "summary": "Twelve complete cloud platforms in four tiers, each priced on Azure, AWS and Google Cloud, with a cost ladder and a monthly or annual price toggle.",
+    "accent": "#22d3ee",
+    "href": "/data/cloud-platforms/",
+    "linkLabel": "Open the guide",
+    "images": ["/images/og/data/cloud-platforms.webp", "/images/og/data/distributed-systems.webp", "/images/og/data/soa-microservices.webp", "/images/og/data/api-design.webp"],
+    "stats": [["12", "platforms"], ["4", "tiers"], ["3", "clouds priced"], ["1", "toggle reprices it all"]],
+    "tools": ["HTML", "CSS", "JavaScript", "Eleventy"],
+    "challenge": "Service-by-service prices don’t tell you what a whole working platform costs, which is the question people actually have.",
+    "approach": [
+      "Designed twelve end-to-end platforms, from a small site to large systems, in four tiers.",
+      "Priced each platform on all three clouds and laid them out on a cost ladder.",
+      "Made the monthly or annual toggle reprice every figure on the page at once."
+    ],
+    "outcome": "A quick way to see what a real setup costs on each cloud before building it."
+  },
+  {
+    "slug": "film-shelf",
+    "title": "The 3D film shelf",
+    "kicker": "Interactive home page",
+    "summary": "A shelf of seven short films, one for each part of Wavgen, that you can turn and play right on the home page, on desktop and phone.",
+    "accent": "#f472b6",
+    "href": "/",
+    "linkLabel": "See it on the home page",
+    "images": ["/images/og/root/home.webp", "/images/og/video/touchdesigner-signal-flow.webp", "/images/og/data/cloud-computing.webp", "/images/og/art/art.webp"],
+    "stats": [["7", "films"], ["3D", "shelf"], ["2", "layouts, desktop and phone"]],
+    "tools": ["Video", "CSS 3D", "JavaScript"],
+    "challenge": "The home page had to show music, video, tech and art at once without becoming a wall of links.",
+    "approach": [
+      "Made a short film for each feature, with the same realistic treatment across Home, Music, Art and About.",
+      "Put them on an interactive 3D shelf where each film links to its part of the site.",
+      "Tuned the controls and video for iPhone so the shelf works as well on a phone."
+    ],
+    "outcome": "A first screen that shows the range of the work in seconds."
+  },
+  {
+    "slug": "wavgen-atlas",
+    "title": "The Wavgen Atlas",
+    "kicker": "Navigation and art direction",
+    "summary": "113 custom share images, one per page, laid out as a zoomable map of the whole site and woven through every gallery.",
+    "accent": "#fbbf24",
+    "href": "/atlas/",
+    "linkLabel": "Open the atlas",
+    "images": ["/images/og/music/ableton.webp", "/images/og/video/shaders.webp", "/images/og/art/generative-art.webp", "/images/og/data/quantum-computing.webp"],
+    "stats": [["113", "images"], ["4", "sections"], ["0", "overlapping cards"], ["1", "map"]],
+    "tools": ["Image generation", "Cloudflare R2", "Eleventy", "JavaScript"],
+    "challenge": "A hundred worlds is a lot to find your way around, and every shared link showed the same generic picture.",
+    "approach": [
+      "Gave every page its own 1200×630 share image in a consistent series, stored in the media vault with small thumbnails.",
+      "Laid the series out as a map: home at the centre, each section in its own corner, pages spiralling out from each hub.",
+      "Added drag, pinch, wheel and keyboard zoom, and links from every section ribbon to its part of the map.",
+      "Shuffled the images into the existing galleries without removing a single one."
+    ],
+    "outcome": "Shared links that look like Wavgen, and a way to see the whole site at once."
+  }
+]

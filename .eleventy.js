@@ -373,7 +373,7 @@ module.exports = function(eleventyConfig) {
         const series = seriesByUrl[item.url];
         return {
           kind: "page",
-          title: (series && series.label) || String(d.title || item.url).replace(/\s+/g, " ").replace(/\s+[—–|·]\s+(WAVGEN|Learning path).*$/i, "").trim(),
+          title: (series && series.label) || String(d.title || item.url).replace(/\s+/g, " ").replace(/\s+[—–|·]\s+(WAVGEN|Learning path|Case study).*$/i, "").trim(),
           keys: String(d.title || "").replace(/\s+/g, " ").trim(),
           sub: String(d.description || "").replace(/\s+/g, " ").trim().slice(0, 140),
           href: item.url,

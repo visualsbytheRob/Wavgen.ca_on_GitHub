@@ -1,0 +1,53 @@
+---
+layout: base.njk
+pagination:
+  data: caseStudies
+  size: 1
+  alias: study
+  addAllPagesToCollections: true
+permalink: "/work/{{ study.slug }}/"
+eleventyComputed:
+  title: "{{ study.title }} · Case study"
+  description: "{{ study.summary }}"
+  ogImage: "{{ study.images[0] }}"
+footerDescription: Work • Toronto, Canada
+footerTagline: Made in Toronto.
+---
+<link rel="stylesheet" href="/assets/work.css?v=1">
+{%- set next = caseStudies[(pagination.pageNumber + 1) % caseStudies.length] -%}
+<article class="work" style="--a: {{ study.accent }}">
+  <header class="work-hero work-hero--study">
+    <img class="work-hero__bg" src="{{ study.images[0] }}" alt="" fetchpriority="high">
+    <div class="container mx-auto px-4">
+      <p class="work-eyebrow"><a href="/work/">Case studies</a> · {{ study.kicker }}</p>
+      <h1 class="work-title">{{ study.title }}</h1>
+      <p class="work-intro">{{ study.summary }}</p>
+      <a class="work-cta" href="{{ study.href }}">{{ study.linkLabel }} →</a>
+    </div>
+  </header>
+  <div class="container mx-auto px-4">
+    <ul class="work-stats">
+      {%- for s in study.stats %}<li><b>{{ s[0] }}</b><span>{{ s[1] }}</span></li>{%- endfor %}
+    </ul>
+    <div class="work-grid">
+      <section>
+        <h2>The challenge</h2>
+        <p>{{ study.challenge }}</p>
+        <h2>The approach</h2>
+        <ol class="work-steps">{% for a in study.approach %}<li>{{ a }}</li>{% endfor %}</ol>
+        <h2>The outcome</h2>
+        <p class="work-outcome">{{ study.outcome }}</p>
+      </section>
+      <aside>
+        <h2>Tools</h2>
+        <ul class="work-tools">{% for t in study.tools %}<li>{{ t }}</li>{% endfor %}</ul>
+      </aside>
+    </div>
+    <div class="work-gallery">
+      {%- for img in study.images %}{% if not loop.first %}<img src="{{ img | replace('/images/og/', '/images/og-640/') }}" alt="" loading="lazy" width="640" height="336">{% endif %}{% endfor %}
+    </div>
+    <a class="work-next" href="/work/{{ next.slug }}/" style="--a: {{ next.accent }}">
+      <span>Next case study</span><strong>{{ next.title }} →</strong>
+    </a>
+  </div>
+</article>

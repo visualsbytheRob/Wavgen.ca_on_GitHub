@@ -12,6 +12,7 @@ module.exports = {
       object: '/assets/navigation/about.webp',
       children: [
         { title: 'Now', url: '/now/' },
+        { title: 'Work', url: '/work/' },
         { title: 'Catalog', url: 'https://wavgen.myshopify.com/collections/all' },
         { title: 'Contact', url: 'https://wavgen.myshopify.com/pages/contact' },
       ],
