@@ -1,0 +1,33 @@
+---
+layout: base.njk
+title: Learning paths
+description: Guided routes through the Wavgen worlds, from making electronic music to TouchDesigner, AI and creative code. Your progress is saved as you go.
+footerDescription: Learning paths • Toronto, Canada
+footerTagline: One world at a time.
+ogImage: /images/og/root/home.webp
+---
+<link rel="stylesheet" href="/assets/paths.css">
+{%- set _accent = {music: '#f472b6', video: '#2dd4bf', data: '#22d3ee', art: '#fbbf24'} -%}
+<section class="paths-hero">
+  <div class="container mx-auto px-4">
+    <p class="paths-eyebrow">Learning paths</p>
+    <h1 class="paths-title">Pick a path. Walk the worlds in order.</h1>
+    <p class="paths-intro">Each path is a short route through the guides on this site, in an order that builds. Tick off each world as you go; your progress stays in this browser, and finishing a path earns its badge.</p>
+  </div>
+</section>
+<div class="paths-page">
+<section class="paths-grid container mx-auto px-4" aria-label="All learning paths">
+  {%- for path in learningPaths %}
+  <a class="path-card" href="/paths/{{ path.slug }}/" style="--a: {{ _accent[path.section] }}" data-path-card="{{ path.slug }}" data-path-total="{{ path.steps.length }}">
+    <div class="path-card__art" aria-hidden="true">
+      {%- for step in path.steps.slice(0, 3) %}{% set it = step.url | seriesItem %}<img src="{{ it.thumbnail }}" alt="" width="640" height="336" loading="lazy" decoding="async">{% endfor %}
+    </div>
+    <div class="path-card__body">
+      <h2>{{ path.title }}</h2>
+      <p>{{ path.blurb }}</p>
+      <p class="path-card__meta"><span>{{ path.steps.length }} worlds</span><span class="path-card__progress" data-path-progress></span></p>
+    </div>
+  </a>
+  {%- endfor %}
+</section>
+</div>

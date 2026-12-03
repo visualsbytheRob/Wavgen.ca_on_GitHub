@@ -1,0 +1,41 @@
+/* Learning paths (src/paths/). */
+.paths-hero{position:relative;overflow:hidden;isolation:isolate;padding:4rem 0 3rem;background:radial-gradient(ellipse at 20% 0%,#2c0077 0%,#130a2b 55%,#0b0618 100%);color:#f4f0ff}
+.paths-hero__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;z-index:-2}
+.paths-hero--path::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,6,24,.95) 0%,rgba(11,6,24,.7) 55%,rgba(11,6,24,.35) 100%)}
+.paths-eyebrow{margin:0 0 .5rem;color:#FEDD00;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.paths-eyebrow a{color:inherit;text-decoration:none}.paths-eyebrow a:hover{text-decoration:underline}
+.paths-title{margin:0;max-width:46rem;font-size:clamp(2rem,4.5vw,3.2rem);font-weight:800;line-height:1.08;color:#fff}
+.paths-intro{max-width:44rem;margin:1rem 0 0;color:#d6cdee;font-size:1.1rem}
+.paths-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.4rem;padding-top:2.5rem;padding-bottom:4rem}
+.path-card{display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:#160d2e;color:#efe9ff;text-decoration:none;box-shadow:0 14px 40px rgba(0,0,0,.4);transition:transform .3s,border-color .3s}
+.path-card:hover,.path-card:focus-visible{transform:translateY(-4px);border-color:var(--a)}
+.path-card:focus-visible{outline:3px solid #FEDD00;outline-offset:3px}
+.path-card__art{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:3px;aspect-ratio:40/21;background:#0b0618}
+.path-card__art img{width:100%;height:100%;object-fit:cover}
+.path-card__art img:first-child{grid-row:span 2}
+.path-card__body{display:flex;flex-direction:column;gap:.5rem;padding:1.1rem 1.2rem 1.2rem;border-top:3px solid var(--a)}
+.path-card__body h2{margin:0;color:#fff;font-size:1.3rem;font-weight:800}
+.path-card__body p{margin:0;color:#cfc6e8;font-size:.95rem}
+.path-card__meta{display:flex;justify-content:space-between;margin-top:auto!important;padding-top:.4rem;color:var(--a)!important;font-weight:700;font-size:.85rem!important}
+.path-progress{max-width:30rem;margin-top:1.6rem}
+.path-progress__track{height:8px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+.path-progress__fill{width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#FEDD00,var(--a));transition:width .5s}
+.path-progress__text{margin:.5rem 0 0;color:#d6cdee;font-size:.9rem;font-weight:600}
+.path-steps{position:relative;margin:0 auto;padding-top:3rem;padding-bottom:2rem;list-style:none;max-width:980px}
+.path-steps::before{content:"";position:absolute;left:calc(1rem + 21px);top:3rem;bottom:2rem;width:2px;background:linear-gradient(var(--a),rgba(255,255,255,.08))}
+.path-step{position:relative;display:grid;grid-template-columns:44px minmax(160px,300px) 1fr;gap:1.2rem;align-items:center;margin-bottom:1.6rem}
+.path-step__num{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#160d2e;border:2px solid var(--a);color:#fff;font-weight:800}
+.path-step.is-done .path-step__num{background:var(--a);color:#120a24}
+.path-step__card{display:block;overflow:hidden;border-radius:12px;border:1px solid rgba(255,255,255,.12);aspect-ratio:40/21;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.path-step__card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.path-step__card:hover img{transform:scale(1.06)}
+.path-step__body h2{margin:0 0 .3rem;font-size:1.25rem;font-weight:800}
+.path-step__body h2 a{color:#fff;text-decoration:none}.path-step__body h2 a:hover{color:#FEDD00}
+.path-step__body p{margin:0 0 .6rem;color:#cfc6e8}
+.path-step__done{display:inline-flex;align-items:center;gap:.45rem;color:#d6cdee;font-weight:600;font-size:.9rem;cursor:pointer}
+.path-step__done input{width:1.1rem;height:1.1rem;accent-color:#FEDD00}
+.path-step.is-done .path-step__body h2 a{color:#bfb5dc}
+.path-badge{display:flex;align-items:center;gap:1.4rem;max-width:980px;margin:0 auto 4rem;padding:1.4rem;border:1px solid var(--a);border-radius:16px;background:linear-gradient(120deg,#1d1040,#120a24)}
+.path-badge h2{margin:0 0 .3rem;color:#FEDD00;font-size:1.5rem;font-weight:800}.path-badge p{margin:0;color:#e3dcf6}.path-badge a{color:#FEDD00;font-weight:700}
+@media (max-width:700px){.path-step{grid-template-columns:44px 1fr}.path-step__card{grid-column:2}.path-step__body{grid-column:2}}
+.paths-page{background:linear-gradient(180deg,#0b0618 0%,#120a24 100%);color:#efe9ff;padding-bottom:1px}

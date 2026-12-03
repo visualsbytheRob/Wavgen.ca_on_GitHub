@@ -1,0 +1,51 @@
+---
+layout: base.njk
+pagination:
+  data: learningPaths
+  size: 1
+  alias: path
+permalink: "/paths/{{ path.slug }}/"
+eleventyComputed:
+  title: "{{ path.title }} · Learning path"
+  description: "{{ path.blurb }}"
+  ogImage: "{{ ogImages[path.steps[0].url] }}"
+footerDescription: Learning paths • Toronto, Canada
+footerTagline: One world at a time.
+---
+<link rel="stylesheet" href="/assets/paths.css">
+{%- set _accent = {music: '#f472b6', video: '#2dd4bf', data: '#22d3ee', art: '#fbbf24'} -%}
+{%- set cover = path.steps[0].url | seriesItem %}
+<section class="paths-hero paths-hero--path" style="--a: {{ _accent[path.section] }}">
+  <img class="paths-hero__bg" src="{{ cover.url }}" alt="{{ cover.fileSlug }}" width="1200" height="630" loading="lazy" decoding="async">
+  <div class="container mx-auto px-4">
+    <p class="paths-eyebrow"><a href="/paths/">Learning paths</a></p>
+    <h1 class="paths-title">{{ path.title }}</h1>
+    <p class="paths-intro">{{ path.blurb }}</p>
+    <div class="path-progress" data-path="{{ path.slug }}" data-path-total="{{ path.steps.length }}">
+      <div class="path-progress__track"><div class="path-progress__fill" data-path-fill></div></div>
+      <p class="path-progress__text" data-path-text aria-live="polite">{{ path.steps.length }} worlds · not started</p>
+    </div>
+  </div>
+</section>
+<div class="paths-page">
+<ol class="path-steps container mx-auto px-4" style="--a: {{ _accent[path.section] }}">
+  {%- for step in path.steps %}
+  {%- set it = step.url | seriesItem %}
+  <li class="path-step" data-path-step="{{ step.url }}">
+    <span class="path-step__num" aria-hidden="true">{{ loop.index }}</span>
+    <a class="path-step__card" href="{{ step.url }}?path={{ path.slug }}">
+      <img src="{{ it.thumbnail }}" alt="{{ it.fileSlug }}" width="640" height="336" loading="lazy" decoding="async">
+    </a>
+    <div class="path-step__body">
+      <h2><a href="{{ step.url }}?path={{ path.slug }}">{{ it.label }}</a></h2>
+      <p>{{ step.why }}</p>
+      <label class="path-step__done"><input type="checkbox" data-path-check="{{ step.url }}"> Done</label>
+    </div>
+  </li>
+  {%- endfor %}
+</ol>
+<section class="path-badge container mx-auto px-4" data-path-badge hidden style="--a: {{ _accent[path.section] }}" aria-live="polite">
+  <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true"><defs><linearGradient id="pb" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#FEDD00"/><stop offset="1" stop-color="var(--a)"/></linearGradient></defs><polygon points="60,6 72,40 108,42 80,64 90,100 60,80 30,100 40,64 12,42 48,40" fill="url(#pb)"/><circle cx="60" cy="58" r="16" fill="#120a24"/><path d="M52 58l6 6 11-12" stroke="#FEDD00" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div><h2>Path complete</h2><p>You walked all {{ path.steps.length }} worlds of “{{ path.title }}”. <a href="/paths/">Pick your next path →</a></p></div>
+</section>
+</div>

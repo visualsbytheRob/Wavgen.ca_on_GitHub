@@ -36,6 +36,9 @@ module.exports = function(eleventyConfig) {
     const lead = seriesImages.leads[key];
     return lead ? [{ ...lead, lead: true }, ...pool.filter(img => img.url !== lead.url)] : pool;
   });
+  // Series image (label, thumbnail, alt) for a page URL, used by learning paths and similar lists.
+  const seriesByUrl = Object.fromEntries(Object.values(seriesImages.sections).flat().map(item => [item.href, item]));
+  eleventyConfig.addFilter("seriesItem", url => seriesByUrl[url] || null);
   eleventyConfig.addFilter("pageHeading", value => String(value || "").split("\u2014")[0].replace(/ World$/, "").trim());
   // Publish only runtime assets. Developer READMEs are still rendered by Eleventy;
   // changing those public routes is a separate editorial decision.

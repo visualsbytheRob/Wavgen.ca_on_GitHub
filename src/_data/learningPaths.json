@@ -1,0 +1,92 @@
+[
+  {
+    "slug": "make-electronic-music",
+    "title": "Start making electronic music",
+    "section": "music",
+    "blurb": "From an empty session to a finished, mixed track: the tools, the theory and the habits that get music made.",
+    "steps": [
+      { "url": "/music/daw-workflows/", "why": "Set up a studio workflow that gets ideas down fast." },
+      { "url": "/music/music-theory/", "why": "Just enough theory to write chords and melodies that work." },
+      { "url": "/music/sound-design/", "why": "Shape your own sounds instead of scrolling presets." },
+      { "url": "/music/sampling-lab/", "why": "Flip recordings into new instruments and grooves." },
+      { "url": "/music/ableton/", "why": "Put it together in Ableton Live, session to arrangement." },
+      { "url": "/music/mixing-mastering-lab/", "why": "Balance, glue and finish the track so it translates everywhere." }
+    ]
+  },
+  {
+    "slug": "ambient-and-generative-sound",
+    "title": "Ambient and generative sound",
+    "section": "music",
+    "blurb": "Slow music, evolving textures and systems that compose themselves.",
+    "steps": [
+      { "url": "/music/ambient/", "why": "Hear what the site's own ambient work sounds like." },
+      { "url": "/music/ambient-systems/", "why": "How ambient pieces are built from layers and space." },
+      { "url": "/music/granular-synthesis/", "why": "Turn any sound into clouds of tiny grains." },
+      { "url": "/music/reverb-lab/", "why": "Use space itself as an instrument." },
+      { "url": "/music/field-recording/", "why": "Bring the outside world into the mix." },
+      { "url": "/music/generative-music-systems/", "why": "Write rules, not notes, and let the music unfold." },
+      { "url": "/music/algorithmic-composition/", "why": "Go deeper into composing with code and chance." }
+    ]
+  },
+  {
+    "slug": "touchdesigner-and-live-visuals",
+    "title": "Get into TouchDesigner and live visuals",
+    "section": "video",
+    "blurb": "Real-time graphics that react to sound, mapped onto rooms and played live.",
+    "steps": [
+      { "url": "/video/touchdesigner-signal-flow/", "why": "Learn how TouchDesigner thinks: operators and signal flow." },
+      { "url": "/video/realtime-visuals/", "why": "Build visuals that render live, frame by frame." },
+      { "url": "/music/audio-reactive-visuals/", "why": "Make the picture move with the music." },
+      { "url": "/video/shaders/", "why": "Write the GPU code behind the most striking looks." },
+      { "url": "/video/projection-mapping-studio/", "why": "Fit your visuals onto real surfaces and spaces." },
+      { "url": "/video/vj-performance/", "why": "Perform it: sets, cues and live control." },
+      { "url": "/video/touchdesigner-signal-flow/community-tools-scan/", "why": "Find the community tools that speed everything up." }
+    ]
+  },
+  {
+    "slug": "ai-for-creatives",
+    "title": "AI for creatives",
+    "section": "data",
+    "blurb": "What generative AI really is, how image models work, and how to build with it.",
+    "steps": [
+      { "url": "/data/genai/", "why": "See where AI shows up in Rob's own work." },
+      { "url": "/data/generative-ai/", "why": "The big picture: how generative models create." },
+      { "url": "/art/diffusion-models/", "why": "How image models turn noise into pictures." },
+      { "url": "/art/ai-art/", "why": "Make art with AI as a collaborator, not a shortcut." },
+      { "url": "/data/rag-systems/", "why": "Give AI your own knowledge to work from." },
+      { "url": "/data/ai-agents/", "why": "Build AI that plans and takes actions." },
+      { "url": "/data/ml-predictive-ai/", "why": "The machine learning underneath it all." }
+    ]
+  },
+  {
+    "slug": "cloud-and-web-foundations",
+    "title": "Cloud and web foundations",
+    "section": "data",
+    "blurb": "How the web and the cloud fit together, from a first page to systems that scale.",
+    "steps": [
+      { "url": "/data/webdev/", "why": "Start with how websites are built." },
+      { "url": "/data/api-design/", "why": "How apps talk to each other." },
+      { "url": "/data/cloud-computing/", "why": "What the cloud is and why it changed everything." },
+      { "url": "/data/head-in-the-clouds/", "why": "A friendly tour of the cloud's big ideas." },
+      { "url": "/data/cloud-platforms/", "why": "Compare the platforms and what they cost." },
+      { "url": "/data/serverless/", "why": "Run code without managing servers." },
+      { "url": "/data/soa-microservices/", "why": "Split big systems into services that scale." },
+      { "url": "/data/distributed-systems/", "why": "The hard, beautiful problems at full scale." }
+    ]
+  },
+  {
+    "slug": "art-from-code",
+    "title": "Visual art from code",
+    "section": "art",
+    "blurb": "Creative coding from the first sketch to systems that paint by themselves.",
+    "steps": [
+      { "url": "/art/creative-coding/", "why": "Why code is a brush, and how to start." },
+      { "url": "/art/color-theory/", "why": "Colour choices that make generative work sing." },
+      { "url": "/art/composition/", "why": "Arrange shapes so the eye knows where to go." },
+      { "url": "/art/generative-art/", "why": "Rules, randomness and happy accidents." },
+      { "url": "/art/particle-systems/", "why": "Thousands of tiny agents making one image." },
+      { "url": "/art/procedural-systems/", "why": "Grow worlds from simple procedures." },
+      { "url": "/art/shader-art/", "why": "Paint with pixels directly on the GPU." }
+    ]
+  }
+]
