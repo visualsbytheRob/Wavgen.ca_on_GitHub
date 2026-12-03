@@ -1,0 +1,76 @@
+---
+layout: base.njk
+title: Live set mode
+description: Turn wavgen.ca into a full-screen visual set. The worlds crossfade in time with your tempo and pulse with the room through your microphone.
+footerDescription: Live set mode • Toronto, Canada
+footerTagline: Lights down.
+ogImage: /images/og/video/vj-performance.webp
+---
+<link rel="stylesheet" href="/assets/live-set.css?v=1">
+{%- set _accent = {music: '#f472b6', video: '#2dd4bf', data: '#22d3ee', art: '#fbbf24', home: '#a78bfa'} -%}
+{%- set _names = {music: 'Music', video: 'Video', art: 'Art', data: 'Data & Tech'} -%}
+{%- set album = latestTracks.items[0] -%}
+{%- set live = [] -%}
+{%- for key in ['music', 'video', 'art', 'data'] -%}
+  {%- for item in seriesImages.sections[key] -%}
+    {%- set live = (live.push({ src: item.url, title: item.label, href: item.href, section: key, accent: _accent[key] }), live) -%}
+  {%- endfor -%}
+{%- endfor -%}
+<div class="ls">
+  <section class="ls-intro container mx-auto px-4">
+    <p class="ls-eyebrow">Live set mode</p>
+    <h1 class="ls-title">Lights down. Worlds up.</h1>
+    <p class="ls-lead">Put the Wavgen worlds on a projector, a second screen or a stream. They crossfade on the beat at your tempo and, if you allow the microphone, pulse with the sound in the room.</p>
+  </section>
+
+  <section class="ls-stage" data-ls-stage aria-label="Visual stage" tabindex="0">
+    <div class="ls-layer" data-ls-a></div>
+    <div class="ls-layer" data-ls-b></div>
+    <canvas class="ls-wave" data-ls-wave aria-hidden="true"></canvas>
+    <div class="ls-flash" data-ls-flash aria-hidden="true"></div>
+    <div class="ls-third" data-ls-third aria-live="polite"><span class="ls-third__sec" data-ls-sec></span><strong data-ls-name></strong><span class="ls-third__url" data-ls-url></span></div>
+    <div class="ls-black" data-ls-black aria-hidden="true"></div>
+    <div class="ls-dock" data-ls-dock hidden>
+      <iframe title="{{ album.title }} on Bandcamp" loading="lazy" allow="autoplay; encrypted-media" data-src="https://bandcamp.com/EmbeddedPlayer/album={{ album.id }}/size=small/bgcol=181125/linkcol=f7dc6f/transparent=true/"></iframe>
+    </div>
+    <button type="button" class="ls-go" data-ls-go>▶ Go live <small>full screen</small></button>
+  </section>
+
+  <section class="ls-panel container mx-auto px-4" aria-label="Set controls">
+    <div class="ls-group">
+      <h2>Worlds</h2>
+      <div class="ls-chips" role="group" aria-label="Which worlds">
+        <button type="button" aria-pressed="true" data-ls-section="all">All <small>{{ live.length }}</small></button>
+        {%- for key in ['music', 'video', 'art', 'data'] %}
+        <button type="button" aria-pressed="false" data-ls-section="{{ key }}" style="--a: {{ _accent[key] }}"><span></span>{{ _names[key] }} <small>{{ seriesImages.sections[key].length }}</small></button>
+        {%- endfor %}
+      </div>
+    </div>
+    <div class="ls-group">
+      <h2>Tempo</h2>
+      <div class="ls-row">
+        <label class="ls-bpm"><input type="number" min="40" max="220" value="120" data-ls-bpm aria-label="Beats per minute"> BPM</label>
+        <button type="button" class="ls-btn" data-ls-tap>Tap <kbd>T</kbd></button>
+        <label class="ls-select">Change every
+          <select data-ls-bars><option value="1">1 bar</option><option value="2" selected>2 bars</option><option value="4">4 bars</option><option value="8">8 bars</option></select>
+        </label>
+        <span class="ls-beat" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </div>
+    </div>
+    <div class="ls-group">
+      <h2>Show</h2>
+      <div class="ls-row">
+        <button type="button" class="ls-btn" data-ls-go>Full screen <kbd>F</kbd></button>
+        <button type="button" class="ls-btn" aria-pressed="false" data-ls-toggle="play">Pause <kbd>Space</kbd></button>
+        <button type="button" class="ls-btn" aria-pressed="false" data-ls-toggle="mic">React to sound <kbd>M</kbd></button>
+        <button type="button" class="ls-btn" aria-pressed="true" data-ls-toggle="third">Names <kbd>L</kbd></button>
+        <button type="button" class="ls-btn" aria-pressed="false" data-ls-toggle="music">Play “{{ album.title }}” <kbd>P</kbd></button>
+        <button type="button" class="ls-btn" aria-pressed="false" data-ls-toggle="black">Blackout <kbd>B</kbd></button>
+      </div>
+      <p class="ls-help">Keys while the stage has focus: <kbd>←</kbd> <kbd>→</kbd> previous and next, <kbd>F</kbd> full screen, <kbd>Esc</kbd> leave full screen. The microphone only measures loudness on this device; nothing is recorded or sent.</p>
+      <p class="ls-note" data-ls-note hidden></p>
+    </div>
+  </section>
+</div>
+<script type="application/json" id="ls-data">{{ live | dump | safe }}</script>
+<script src="/assets/live-set.js?v=1" defer></script>
