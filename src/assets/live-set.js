@@ -19,6 +19,8 @@
   const preload = src => { const i = new Image(); i.src = src; };
 
   function show(step = 1) {
+    // While a YouTube pick fills the stage, previous and next move through the jukebox instead.
+    if (bigVideo()) { jbPlay(jbCur + step); return; }
     sinceCut = 0;
     idx = (idx + step + pool.length) % pool.length;
     const it = pool[idx];
@@ -51,8 +53,9 @@
     // Video clips hold four times longer than stills so they have time to play.
     const hold = 4 * +barsIn.value * (pool[idx]?.video ? 4 : 1);
     sinceCut++;
-    if (playing && sinceCut >= hold) show(1);
+    if (playing && sinceCut >= hold && !bigVideo()) show(1);
   }
+  const bigVideo = () => stage.classList.contains('has-bigvideo');
   function restart() { clearInterval(timer); timer = setInterval(tick, beatMs()); }
 
   // Tap tempo: average the gaps of the last few taps.
@@ -100,7 +103,7 @@
       stage.style.setProperty('--sy', ((Math.random() - .5) * 2).toFixed(2));
       if (!reduce) { const f = $('[data-ls-flash]'); f.classList.remove('hit'); void f.offsetWidth; f.classList.add('hit'); }
       // Big drops cut straight to the next world (at most every 1.2 s).
-      if (btn('drops').getAttribute('aria-pressed') === 'true' && playing && raw > avg * 1.9 && now - lastCut > 1200 && !pool[idx]?.video) { lastCut = now; show(1); }
+      if (btn('drops').getAttribute('aria-pressed') === 'true' && playing && raw > avg * 1.9 && now - lastCut > 1200 && !pool[idx]?.video && !bigVideo()) { lastCut = now; show(1); }
     }
     punch *= 0.86;
     const p = reduce ? 0 : punch;
@@ -140,7 +143,9 @@
       if (on && !f.src) jbPlay(jbCur < 0 ? 0 : jbCur);
       if (!on) { f.removeAttribute('src'); jbMark(); }
       btn('music').setAttribute('aria-pressed', String(on));
+      jbStage();
     },
+    bigvideo() { const on = btn('bigvideo').getAttribute('aria-pressed') !== 'true'; btn('bigvideo').setAttribute('aria-pressed', String(on)); jbStage(); },
   };
 
   // Jukebox: every Bandcamp track, SoundCloud track and YouTube upload, played in the stage's dock
@@ -183,7 +188,21 @@
     jbNow.append('Now playing: ', Object.assign(document.createElement('strong'), { textContent: it.title }), ` (${it.kind === 'bandcamp' ? it.group + ', ' : ''}${jbName[it.kind]}) `);
     jbNow.append(Object.assign(document.createElement('a'), { href: it.page, target: '_blank', rel: 'noopener', textContent: `Open on ${jbName[it.kind]} ↗` }));
     if (it.kind !== jbTab) { jbTab = it.kind; jbTabs(); jbRender(); } else jbMark();
+    jbStage();
     markRunning();
+  }
+  // A YouTube pick fills the stage (the same frame, only restyled, so playback never restarts) and the
+  // worlds hold behind it; the stage's music reaction still punches the video.
+  function jbStage() {
+    const dock = $('[data-ls-dock]'), was = bigVideo();
+    const big = !dock.hidden && dock.dataset.kind === 'youtube' && btn('bigvideo')?.getAttribute('aria-pressed') === 'true';
+    dock.classList.toggle('is-big', big); stage.classList.toggle('has-bigvideo', big);
+    if (big) {
+      const it = jb[jbCur];
+      layers.forEach(l => { l.innerHTML = ''; });
+      $('[data-ls-sec]').textContent = 'Now playing'; $('[data-ls-name]').textContent = it.title; $('[data-ls-url]').textContent = it.page.replace('https://www.', '');
+      third.style.setProperty('--a', '#ff3b5c'); third.classList.remove('is-in'); void third.offsetWidth; third.classList.add('is-in');
+    } else if (was) show(1);
   }
   function jbTabs() { document.querySelectorAll('[data-jb-tab]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.jbTab === jbTab))); }
   document.querySelectorAll('[data-jb-tab]').forEach(b => b.addEventListener('click', () => { jbTab = b.dataset.jbTab; jbTabs(); jbRender(); }));

@@ -101,3 +101,11 @@ html.ls-browsing main{z-index:auto!important}
 .ls-jb__list button:hover,.ls-jb__list button:focus-visible{border-color:#FEDD00;outline:none}
 .ls-jb__list button[aria-current="true"]{border-color:#FEDD00;background:rgba(254,221,0,.14);color:#FEDD00;font-weight:700}
 .ls-jb__list button[aria-current="true"]::before{content:"▶ "}
+
+/* A YouTube jukebox pick fills the stage and still reacts to the music. */
+.ls-dock.is-big{inset:0;width:100%;z-index:1;border-radius:0;box-shadow:none;filter:saturate(calc(1 + var(--level) * .6 * var(--k))) brightness(calc(1 + var(--punch) * .3 * var(--k))) contrast(calc(1 + var(--punch) * .25 * var(--k))) hue-rotate(calc(var(--punch) * 20deg * var(--k)));transform:translate(calc(var(--sx) * var(--punch) * 8px * var(--k)),calc(var(--sy) * var(--punch) * 6px * var(--k))) scale(calc(1 + var(--punch) * .04 * var(--k)))}
+.ls-dock.is-big iframe{height:100%!important;max-height:none!important;aspect-ratio:auto}
+.ls-stage.has-bigvideo .ls-layer{visibility:hidden}
+.ls-stage.is-docked .ls-dock.is-big{inset:0 0 44px 0;width:100%}
+.ls-stage.is-docked:has(.ls-dock.is-big) .ls-third{display:none}
+@media (prefers-reduced-motion:reduce){.ls-dock.is-big{transform:none}}

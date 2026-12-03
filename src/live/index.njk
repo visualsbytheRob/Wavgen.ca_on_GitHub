@@ -6,7 +6,7 @@ footerDescription: Live set mode • Toronto, Canada
 footerTagline: Lights down.
 ogImage: /images/og/video/vj-performance.webp
 ---
-<link rel="stylesheet" href="/assets/live-set.css?v=4">
+<link rel="stylesheet" href="/assets/live-set.css?v=5">
 {%- set _accent = {music: '#f472b6', video: '#2dd4bf', data: '#22d3ee', art: '#fbbf24', home: '#a78bfa'} -%}
 {%- set _names = {music: 'Music', video: 'Video', art: 'Art', data: 'Data & Tech'} -%}
 {%- set album = latestTracks.items[0] -%}
@@ -105,6 +105,7 @@ ogImage: /images/og/video/vj-performance.webp
         <button type="button" class="ls-btn" aria-pressed="false" data-ls-toggle="mic">React to sound <kbd>M</kbd></button>
         <button type="button" class="ls-btn" aria-pressed="true" data-ls-toggle="third">Names <kbd>L</kbd></button>
         <button type="button" class="ls-btn" aria-pressed="false" data-ls-toggle="music">Music player <kbd>P</kbd></button>
+        <button type="button" class="ls-btn" aria-pressed="true" data-ls-toggle="bigvideo">YouTube on the stage</button>
         <button type="button" class="ls-btn" aria-pressed="true" data-ls-toggle="drops">Cut on drops</button>
         <label class="ls-select">Reaction
           <select data-ls-intensity><option value="0.6">Calm</option><option value="1.2">Punchy</option><option value="2" selected>Wild</option></select>
@@ -127,11 +128,11 @@ ogImage: /images/og/video/vj-performance.webp
         <button type="button" class="ls-btn" data-jb="next" aria-label="Next song">⏭</button>
         <button type="button" class="ls-btn" data-jb="shuffle">Shuffle</button>
       </div>
-      <p class="ls-jb__now" data-jb-now>Pick anything to play it in the set. Albums and the “everything” picks keep playing on their own.</p>
+      <p class="ls-jb__now" data-jb-now>Pick anything to play it in the set. Albums and the “everything” picks keep playing on their own, and YouTube picks play full size on the stage.</p>
       <ol class="ls-jb__list" data-jb-list></ol>
     </div>
   </section>
 </div>
 <script type="application/json" id="ls-data">{{ live | dump | safe }}</script>
 <script type="application/json" id="ls-jukebox">{{ jb | dump | safe }}</script>
-<script src="/assets/live-set.js?v=5" defer></script>
+<script src="/assets/live-set.js?v=6" defer></script>
