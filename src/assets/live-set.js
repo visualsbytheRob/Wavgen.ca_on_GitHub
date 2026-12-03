@@ -34,6 +34,7 @@
     third.style.setProperty('--a', it.accent);
     third.classList.remove('is-in'); void third.offsetWidth; third.classList.add('is-in');
     preload(pool[(idx + 1) % pool.length].src);
+    send();
   }
 
   const beatMs = () => 60000 / Math.min(220, Math.max(40, +bpmIn.value || 120));
@@ -141,6 +142,40 @@
   // Hide the cursor and controls hint after a moment of stillness in full screen.
   let idle;
   stage.addEventListener('pointermove', () => { stage.classList.remove('is-idle'); clearTimeout(idle); idle = setTimeout(() => stage.classList.add('is-idle'), 2500); });
+
+  // Keep the set going while you browse: once a set is running (music, mic or full screen), links
+  // on this page open in a new tab so this tab keeps playing, and every other wavgen.ca page shows a
+  // floating mini stage (assets/live-mini.js) that mirrors the visuals and can drive the set.
+  let running = false;
+  const markRunning = () => { running = true; send(); };
+  document.addEventListener('fullscreenchange', () => { if (document.fullscreenElement) markRunning(); });
+  ['music', 'mic'].forEach(k => btn(k).addEventListener('click', () => setTimeout(() => { if (btn(k).getAttribute('aria-pressed') === 'true') markRunning(); }, 0)));
+  const chan = 'BroadcastChannel' in window ? new BroadcastChannel('wavgen-live') : null;
+  function send() {
+    if (!chan || !running || idx < 0) return;
+    const it = pool[idx];
+    chan.postMessage({ type: 'state', src: it.src, title: it.title, href: it.href, section: it.section, accent: it.accent, playing, music: btn('music').getAttribute('aria-pressed') === 'true', black: stage.classList.contains('is-black'), bpm: +bpmIn.value, at: Date.now() });
+  }
+  setInterval(send, 1500);
+  window.addEventListener('pagehide', () => chan?.postMessage({ type: 'end' }));
+  chan?.addEventListener('message', e => {
+    const m = e.data || {};
+    if (m.type === 'hello') send();
+    if (m.type !== 'cmd') return;
+    if (m.cmd === 'next') show(1);
+    else if (m.cmd === 'prev') show(-1);
+    else if (actions[m.cmd]) { actions[m.cmd](); send(); }
+  });
+  window.name = 'wavgen-live';
+  document.addEventListener('click', e => {
+    if (!running || e.defaultPrevented || e.button !== 0) return;
+    const a = e.target.closest('a[href]');
+    if (!a || a.target || a.hasAttribute('download')) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || url.pathname === location.pathname) return;
+    e.preventDefault();
+    window.open(url.href, '_blank');
+  }, true);
 
   show(1); restart();
 })();
