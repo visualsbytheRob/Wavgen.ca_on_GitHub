@@ -123,10 +123,6 @@
       const bh = v * v * h * 0.32 * Math.min(1.6, k);
       ctx.fillRect(i * bw + bw * 0.15, h - bh, bw * 0.7, bh);
     }
-    // Oscilloscope line.
-    ctx.beginPath();
-    for (let i = 0; i < time.length; i += 4) { const x = i / time.length * w, y = h * 0.78 + (time[i] - 128) / 128 * h * (0.1 + 0.12 * k * level); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
-    ctx.strokeStyle = '#fff'; ctx.lineWidth = (2 + 3 * p) * devicePixelRatio; ctx.shadowBlur = 30 * level * devicePixelRatio; ctx.globalAlpha = 0.85; ctx.stroke();
     ctx.globalAlpha = 1;
   }
 
@@ -146,6 +142,8 @@
       btn('music').setAttribute('aria-pressed', String(on));
       jbStage();
     },
+    // Tuck the music player out of sight; it keeps playing (the frame stays loaded where it is).
+    tuck() { const on = !$('[data-ls-dock]').classList.contains('is-tucked'); $('[data-ls-dock]').classList.toggle('is-tucked', on); btn('tuck').setAttribute('aria-pressed', String(on)); try { localStorage.setItem('wavgen:live-tuck', on ? '1' : ''); } catch {} },
     bigvideo() { const on = btn('bigvideo').getAttribute('aria-pressed') !== 'true'; btn('bigvideo').setAttribute('aria-pressed', String(on)); jbStage(); },
   };
 
@@ -212,6 +210,7 @@
   $('[data-jb="shuffle"]')?.addEventListener('click', () => jbPlay(Math.floor(Math.random() * jb.length)));
   document.querySelectorAll('[data-jb-count]').forEach(s => { s.textContent = jb.filter(it => it.kind === s.dataset.jbCount).length; });
   if (jbList) jbRender();
+  try { if (localStorage.getItem('wavgen:live-tuck')) actions.tuck(); } catch {}
   document.querySelectorAll('[data-ls-toggle]').forEach(b => b.addEventListener('click', () => actions[b.dataset.lsToggle]()));
 
   function fullscreen() {
@@ -236,7 +235,7 @@
     if (e.target.closest('input, select, textarea') || e.ctrlKey || e.metaKey || e.altKey) return;
     if (!stage.contains(document.activeElement) && document.activeElement !== document.body && !document.fullscreenElement) return;
     const k = e.key.toLowerCase();
-    const map = { ' ': 'play', m: 'mic', l: 'third', b: 'black', p: 'music' };
+    const map = { ' ': 'play', m: 'mic', l: 'third', b: 'black', p: 'music', h: 'tuck' };
     if (map[k]) { e.preventDefault(); actions[map[k]](); }
     else if (k === 'arrowright') { e.preventDefault(); show(1); }
     else if (k === 'arrowleft') { e.preventDefault(); show(-1); }

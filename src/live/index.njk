@@ -6,7 +6,7 @@ footerDescription: Live set mode • Toronto, Canada
 footerTagline: Lights down.
 ogImage: /images/og/video/vj-performance.webp
 ---
-<link rel="stylesheet" href="/assets/live-set.css?v=6">
+<link rel="stylesheet" href="/assets/live-set.css?v=7">
 {%- set _accent = {music: '#f472b6', video: '#2dd4bf', data: '#22d3ee', art: '#fbbf24', home: '#a78bfa'} -%}
 {%- set _names = {music: 'Music', video: 'Video', art: 'Art', data: 'Data & Tech'} -%}
 {%- set album = latestTracks.items[0] -%}
@@ -26,7 +26,7 @@ ogImage: /images/og/video/vj-performance.webp
 {%- set _uu = 'UULK1PORnw7wtArjjhfnA2RQ' -%}
 {%- set jb = [] -%}
 {%- for r in latestTracks.items -%}
-  {%- set _base = 'https://bandcamp.com/EmbeddedPlayer/' ~ r.type ~ '=' ~ r.id ~ '/size=small/bgcol=181125/linkcol=f7dc6f/transparent=true/' -%}
+  {%- set _base = 'https://bandcamp.com/EmbeddedPlayer/' ~ r.type ~ '=' ~ r.id ~ '/size=large/bgcol=181125/linkcol=f7dc6f/artwork=small/tracklist=false/transparent=true/' -%}
   {%- if r.type == 'album' and r.tracks and r.tracks.length > 1 -%}
     {%- for t in r.tracks -%}
       {%- set jb = (jb.push({ kind: 'bandcamp', group: r.title, title: t.title, src: _base ~ 't=' ~ loop.index ~ '/', page: t.url }), jb) -%}
@@ -106,6 +106,7 @@ ogImage: /images/og/video/vj-performance.webp
         <button type="button" class="ls-btn" aria-pressed="false" data-ls-toggle="mic">React to sound <kbd>M</kbd></button>
         <button type="button" class="ls-btn" aria-pressed="true" data-ls-toggle="third">Names <kbd>L</kbd></button>
         <button type="button" class="ls-btn" aria-pressed="false" data-ls-toggle="music">Music player <kbd>P</kbd></button>
+        <button type="button" class="ls-btn" aria-pressed="false" data-ls-toggle="tuck">Hide player <kbd>H</kbd></button>
         <button type="button" class="ls-btn" aria-pressed="true" data-ls-toggle="bigvideo">YouTube on the stage</button>
         <button type="button" class="ls-btn" aria-pressed="true" data-ls-toggle="drops">Cut on drops</button>
         <label class="ls-select">Reaction
@@ -136,4 +137,4 @@ ogImage: /images/og/video/vj-performance.webp
 </div>
 <script type="application/json" id="ls-data">{{ live | dump | safe }}</script>
 <script type="application/json" id="ls-jukebox">{{ jb | dump | safe }}</script>
-<script src="/assets/live-set.js?v=7" defer></script>
+<script src="/assets/live-set.js?v=8" defer></script>
