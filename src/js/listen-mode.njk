@@ -1,0 +1,151 @@
+---
+# Home "Listen mode": an opt-in button that docks the latest Wavgen album in a small player and,
+# if the visitor allows the microphone, makes the page react to the music it hears: a live
+# waveform across the hero, the hero slideshows pulsing, and the atlas ribbons drifting faster
+# with the energy. Bandcamp's player is a cross-origin frame whose audio can't be read directly,
+# so the microphone hears what the speakers play. Nothing is recorded or sent anywhere.
+permalink: /js/listen-mode.js
+eleventyExcludeFromCollections: true
+sitemap: false
+---
+{%- set album = latestTracks.items[0] -%}
+(() => {
+  const ALBUM = { id: {{ album.id | dump | safe }}, title: {{ album.title | dump | safe }}, page: {{ album.page_url | dump | safe }} };
+  const stage = document.querySelector('[data-listen-stage]');
+  if (!stage) return;
+
+  const css = document.createElement('style');
+  css.textContent = `
+.wg-listen-btn{position:fixed;left:1rem;bottom:1rem;z-index:60;display:inline-flex;align-items:center;gap:.55rem;padding:.6rem 1rem;border:1px solid rgba(254,221,0,.55);border-radius:999px;background:rgba(18,10,36,.88);color:#fedd00;font-weight:800;font-size:.92rem;box-shadow:0 10px 30px rgba(0,0,0,.45);cursor:pointer;backdrop-filter:blur(6px)}
+.wg-listen-btn:hover,.wg-listen-btn:focus-visible{background:#fedd00;color:#1a0b3d;outline:none}
+.wg-listen-btn[aria-pressed="true"]{background:#fedd00;color:#1a0b3d}
+.wg-listen-bars{display:inline-flex;align-items:flex-end;gap:2px;height:14px}
+.wg-listen-bars i{width:3px;height:30%;background:currentColor;border-radius:1px;transition:height .08s}
+.wg-listen-dock{position:fixed;left:1rem;bottom:4.2rem;z-index:60;width:min(420px,calc(100vw - 2rem));border:1px solid rgba(254,221,0,.35);border-radius:12px;overflow:hidden;background:#181125;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+.wg-listen-dock__bar{display:flex;align-items:center;gap:.5rem;padding:.45rem .65rem;color:#e9e2ff;font-size:.8rem}
+.wg-listen-dock__bar p{flex:1;margin:0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wg-listen-dock__bar a{color:#fedd00;font-weight:700;text-decoration:none}
+.wg-listen-dock__bar button{border:0;background:transparent;color:#fff;font-size:1.1rem;cursor:pointer}
+.wg-listen-dock iframe{display:block;width:100%;height:120px;border:0}
+.wg-listen-note{margin:0;padding:.45rem .65rem;border-top:1px solid rgba(255,255,255,.08);color:#cbc2e6;font-size:.75rem}
+.wg-listen-note button{border:0;background:none;padding:0;color:#fedd00;font-weight:700;font-size:.75rem;cursor:pointer;text-decoration:underline}
+.wg-listen-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;mix-blend-mode:screen;opacity:0;transition:opacity .6s}
+.wg-listen-on .wg-listen-canvas{opacity:1}
+.wg-listen-on .hero-section-bg-slideshow{filter:saturate(calc(1 + var(--wg-level,0) * 1.2)) brightness(calc(1 + var(--wg-level,0) * .6))}
+@media (prefers-reduced-motion:reduce){.wg-listen-canvas{display:none}}`;
+  document.head.append(css);
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'wg-listen-btn';
+  btn.setAttribute('aria-pressed', 'false');
+  btn.innerHTML = '<span class="wg-listen-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="wg-listen-label">Listen mode</span>';
+  document.body.append(btn);
+  const bars = [...btn.querySelectorAll('i')];
+
+  const canvas = document.createElement('canvas');
+  canvas.className = 'wg-listen-canvas';
+  canvas.setAttribute('aria-hidden', 'true');
+  stage.append(canvas);
+  const ctx = canvas.getContext('2d');
+
+  let dock, audio, analyser, data, freq, raf, stream, on = false;
+
+  function openDock() {
+    if (dock) return;
+    dock = document.createElement('section');
+    dock.className = 'wg-listen-dock';
+    dock.setAttribute('aria-label', 'Now playing');
+    dock.innerHTML = `<div class="wg-listen-dock__bar"><p>Now playing: <strong></strong></p><a data-media-external target="_blank" rel="noopener">Open on Bandcamp ↗</a><button type="button" aria-label="Close player">×</button></div>
+<iframe title="${ALBUM.title} on Bandcamp" allow="autoplay; encrypted-media" src="https://bandcamp.com/EmbeddedPlayer/album=${ALBUM.id}/size=large/bgcol=181125/linkcol=f7dc6f/artwork=small/transparent=true/"></iframe>
+<p class="wg-listen-note" hidden></p>`;
+    dock.querySelector('strong').textContent = ALBUM.title;
+    dock.querySelector('a').href = ALBUM.page;
+    dock.querySelector('button').addEventListener('click', stop);
+    document.body.append(dock);
+  }
+
+  function note(html) {
+    const n = dock?.querySelector('.wg-listen-note');
+    if (!n) return;
+    n.hidden = !html;
+    n.innerHTML = html || '';
+    n.querySelector('button')?.addEventListener('click', listen);
+  }
+
+  async function listen() {
+    if (!navigator.mediaDevices?.getUserMedia) { note('This browser can’t react to sound, but the music still plays.'); return; }
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    } catch {
+      note('Press play above. To make the page move with the music, <button type="button">allow the microphone</button>. Nothing is recorded.');
+      return;
+    }
+    audio = new (window.AudioContext || window.webkitAudioContext)();
+    const src = audio.createMediaStreamSource(stream);
+    analyser = audio.createAnalyser();
+    analyser.fftSize = 2048;
+    analyser.smoothingTimeConstant = 0.8;
+    src.connect(analyser);
+    data = new Uint8Array(analyser.fftSize);
+    freq = new Uint8Array(analyser.frequencyBinCount);
+    note('Press play above. The page is listening through your microphone and nothing is recorded.');
+    draw();
+  }
+
+  let level = 0;
+  function draw() {
+    raf = requestAnimationFrame(draw);
+    const w = canvas.width = stage.clientWidth * devicePixelRatio, h = canvas.height = stage.clientHeight * devicePixelRatio;
+    analyser.getByteTimeDomainData(data);
+    analyser.getByteFrequencyData(freq);
+    let sum = 0;
+    for (let i = 2; i < 120; i++) sum += freq[i];
+    const raw = Math.min(1, sum / (118 * 170));
+    level += (raw - level) * 0.25;
+    document.documentElement.style.setProperty('--wg-level', level.toFixed(3));
+    bars.forEach((b, i) => { b.style.height = Math.max(20, Math.min(100, (freq[4 + i * 18] / 255) * 120)) + '%'; });
+    document.getAnimations().forEach(a => { if (a.animationName === 'series-atlas-drift') a.playbackRate = 1 + level * 4; });
+    ctx.clearRect(0, 0, w, h);
+    const grad = ctx.createLinearGradient(0, 0, w, 0);
+    grad.addColorStop(0, '#a78bfa'); grad.addColorStop(0.35, '#f472b6'); grad.addColorStop(0.65, '#22d3ee'); grad.addColorStop(1, '#fbbf24');
+    for (const [amp, alpha, width] of [[1, 0.9, 3], [1.8, 0.25, 10]]) {
+      ctx.beginPath();
+      for (let i = 0; i < data.length; i += 4) {
+        const x = (i / data.length) * w;
+        const y = h * 0.62 + ((data[i] - 128) / 128) * h * 0.22 * amp;
+        i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      }
+      ctx.strokeStyle = grad; ctx.globalAlpha = alpha; ctx.lineWidth = width * devicePixelRatio;
+      ctx.shadowColor = '#f472b6'; ctx.shadowBlur = 24 * devicePixelRatio * level;
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function start() {
+    on = true;
+    btn.setAttribute('aria-pressed', 'true');
+    btn.querySelector('.wg-listen-label').textContent = 'Listening';
+    document.documentElement.classList.add('wg-listen-on');
+    openDock();
+    listen();
+  }
+
+  function stop() {
+    on = false;
+    btn.setAttribute('aria-pressed', 'false');
+    btn.querySelector('.wg-listen-label').textContent = 'Listen mode';
+    document.documentElement.classList.remove('wg-listen-on');
+    cancelAnimationFrame(raf);
+    stream?.getTracks().forEach(t => t.stop());
+    audio?.close();
+    stream = audio = analyser = null;
+    document.documentElement.style.removeProperty('--wg-level');
+    document.getAnimations().forEach(a => { if (a.animationName === 'series-atlas-drift') a.playbackRate = 1; });
+    bars.forEach(b => { b.style.height = ''; });
+    dock?.remove(); dock = null;
+  }
+
+  btn.addEventListener('click', () => (on ? stop() : start()));
+})();
