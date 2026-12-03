@@ -148,4 +148,8 @@ sitemap: false
   }
 
   btn.addEventListener('click', () => (on ? stop() : start()));
+  // /#listen (from the search palette) opens Listen mode straight away.
+  const fromHash = () => { if (location.hash === '#listen' && !on) { history.replaceState(null, '', location.pathname + location.search); start(); } };
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
 })();

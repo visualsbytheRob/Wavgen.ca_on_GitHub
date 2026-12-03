@@ -1,0 +1,26 @@
+---
+# Everything the site search palette (command-palette.js) can find: pages, Bandcamp albums and
+# tracks, YouTube videos, learning paths. Music and video results play in the on-site player.
+permalink: /js/search-index.json
+eleventyExcludeFromCollections: true
+sitemap: false
+---
+{%- set out = collections.all | searchPages -%}
+{%- set music = [] -%}
+{%- for album in latestTracks.items -%}
+  {%- set music = (music.push({ kind: "music", title: album.title, sub: (album.type | capitalize) + (" · " + album.tracks.length + " tracks" if album.tracks.length > 1 else "") + (" · " + album.release_year if album.release_year else ""), href: album.page_url, thumb: album.artwork_url }), music) -%}
+  {%- if album.tracks.length > 1 -%}
+    {%- for t in album.tracks -%}
+      {%- set music = (music.push({ kind: "music", title: t.title, sub: "Track · " + album.title, href: t.url, thumb: album.artwork_url }), music) -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- set video = [] -%}
+{%- for v in latestVideos.items -%}
+  {%- set video = (video.push({ kind: "video", title: v.title, sub: "Video" + (" · " + v.category if v.category else ""), href: v.page_url, thumb: v.thumbnail }), video) -%}
+{%- endfor -%}
+{%- set paths = [] -%}
+{%- for p in learningPaths -%}
+  {%- set paths = (paths.push({ kind: "path", title: p.title, sub: "Learning path · " + p.steps.length + " worlds", href: "/paths/" + p.slug + "/", thumb: (p.steps[0].url | seriesItem).thumbnail if (p.steps[0].url | seriesItem) else null }), paths) -%}
+{%- endfor -%}
+{{ out.concat(music, video, paths) | dump | safe }}

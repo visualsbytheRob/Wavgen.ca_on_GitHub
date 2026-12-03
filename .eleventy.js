@@ -358,6 +358,27 @@ module.exports = function(eleventyConfig) {
       .sort();
   });
 
+  // Pages for the site search palette (/js/search-index.json): every sitemap page with its title,
+  // description, section and series thumbnail.
+  eleventyConfig.addFilter("searchPages", function(items) {
+    return (Array.isArray(items) ? items : [])
+      .filter(isSitemapPage)
+      .map(item => {
+        const d = item.data || {};
+        const series = seriesByUrl[item.url];
+        return {
+          kind: "page",
+          title: (series && series.label) || String(d.title || item.url).replace(/\s+/g, " ").replace(/\s+[—–|·]\s+(WAVGEN|Learning path).*$/i, "").trim(),
+          keys: String(d.title || "").replace(/\s+/g, " ").trim(),
+          sub: String(d.description || "").replace(/\s+/g, " ").trim().slice(0, 140),
+          href: item.url,
+          section: item.url.split("/")[1] || "home",
+          thumb: series ? series.thumbnail : null,
+        };
+      })
+      .sort((a, b) => a.href.localeCompare(b.href));
+  });
+
   // Build-time check of the sitemap's hard rule: it must never list a /private/
   // URL or a page whose rendered HTML carries a robots noindex meta. It reads the
   // rendered output rather than front matter, so it also catches a noindex meta

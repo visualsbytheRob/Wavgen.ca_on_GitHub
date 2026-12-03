@@ -1,0 +1,37 @@
+/* Site search palette (src/js/command-palette.js). */
+.wg-cmdk{position:fixed;inset:0;z-index:10001;display:flex;justify-content:center;align-items:flex-start;padding:min(12vh,7rem) 1rem 1rem}
+.wg-cmdk.hidden{display:none}
+.wg-cmdk__backdrop{position:absolute;inset:0;background:rgba(6,3,16,.62);backdrop-filter:blur(6px)}
+.wg-cmdk__panel{position:relative;display:flex;flex-direction:column;width:min(720px,100%);max-height:min(640px,calc(100vh - 8rem));overflow:hidden;border:1px solid rgba(254,221,0,.28);border-radius:16px;background:linear-gradient(180deg,#1d1040,#120a24);color:#efe9ff;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.04) inset;animation:wg-cmdk-in .18s ease-out}
+@keyframes wg-cmdk-in{from{opacity:0;transform:translateY(-8px) scale(.98)}}
+.wg-cmdk__field{display:flex;align-items:center;gap:.7rem;padding:.9rem 1.1rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.wg-cmdk__field svg{width:1.3rem;height:1.3rem;color:#FEDD00;flex:none}
+.wg-cmdk__field input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#fff;font-size:1.15rem}
+.wg-cmdk__field input::placeholder{color:#9d92bf}
+.wg-cmdk kbd{display:inline-block;padding:.05rem .4rem;border:1px solid rgba(255,255,255,.2);border-bottom-width:2px;border-radius:5px;background:rgba(255,255,255,.06);color:#d6cdee;font:600 .7rem/1.4 ui-monospace,monospace}
+.wg-cmdk__results{flex:1;overflow-y:auto;padding:.4rem .5rem .6rem;overscroll-behavior:contain}
+.wg-cmdk__group{margin:.7rem .6rem .3rem;color:#FEDD00;font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.wg-cmdk__item{display:flex;align-items:center;gap:.8rem;padding:.45rem .6rem;border-radius:10px;color:inherit;text-decoration:none;scroll-margin:.5rem}
+.wg-cmdk__item[aria-selected="true"]{background:rgba(254,221,0,.1);box-shadow:inset 3px 0 0 #FEDD00}
+.wg-cmdk__thumb{display:grid;place-items:center;flex:none;width:76px;height:40px;overflow:hidden;border-radius:6px;background:#2c0077;color:#FEDD00;font-size:1rem}
+.wg-cmdk__item[data-kind="music"] .wg-cmdk__thumb{width:40px}
+.wg-cmdk__thumb img{width:100%;height:100%;object-fit:cover}
+.wg-cmdk__text{display:flex;flex-direction:column;min-width:0;flex:1}
+.wg-cmdk__title{color:#fff;font-weight:700;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wg-cmdk__title mark{background:none;color:#FEDD00}
+.wg-cmdk__sub{color:#a99ecb;font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wg-cmdk__tag{flex:none;padding:.15rem .55rem;border-radius:999px;border:1px solid rgba(255,255,255,.14);color:#cfc6e8;font-size:.72rem;font-weight:700;opacity:0}
+.wg-cmdk__item[aria-selected="true"] .wg-cmdk__tag{opacity:1;border-color:#FEDD00;color:#FEDD00}
+.wg-cmdk__empty{margin:1.5rem;color:#a99ecb;text-align:center}
+.wg-cmdk__foot{display:flex;gap:1.2rem;margin:0;padding:.55rem 1.1rem;border-top:1px solid rgba(255,255,255,.08);color:#9d92bf;font-size:.75rem}
+.wg-cmdk__foot kbd{margin-right:.15rem}
+html.wg-cmdk-open{overflow:hidden}
+.wg-site-header__search{display:inline-flex;align-items:center;gap:.45rem;min-height:34px;padding:0 .5rem 0 .65rem;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(0,0,0,.18);color:#ddcde9;font-size:.85rem;font-weight:600;cursor:pointer}
+.wg-site-header__search svg{width:1rem;height:1rem}
+.wg-site-header__search kbd{padding:0 .35rem;border:1px solid rgba(255,255,255,.2);border-radius:4px;font:600 .68rem/1.5 ui-monospace,monospace;color:#b9aedb}
+.wg-site-header__search:hover,.wg-site-header__search:focus-visible{border-color:#FEDD00;color:#FEDD00}
+.wg-site-header__search--mobile{display:none;width:44px;height:44px;padding:0;justify-content:center;border:0;background:none;margin-left:auto}
+.wg-site-header__search--mobile svg{width:22px;height:22px}
+@container (max-width:760px){.wg-site-header__search--mobile{display:inline-flex}}
+@media (max-width:640px){.wg-cmdk{padding-top:1rem}.wg-cmdk__foot{display:none}.wg-cmdk__thumb{width:56px;height:30px}}
+@media (prefers-reduced-motion:reduce){.wg-cmdk__panel{animation:none}}
