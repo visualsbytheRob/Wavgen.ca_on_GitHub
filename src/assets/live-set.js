@@ -137,11 +137,61 @@
     music() {
       const dock = $('[data-ls-dock]'), f = dock.querySelector('iframe');
       const on = dock.hidden; dock.hidden = !on;
-      if (on && !f.src) f.src = f.dataset.src;
-      if (!on) f.removeAttribute('src');
+      if (on && !f.src) jbPlay(jbCur < 0 ? 0 : jbCur);
+      if (!on) { f.removeAttribute('src'); jbMark(); }
       btn('music').setAttribute('aria-pressed', String(on));
     },
   };
+
+  // Jukebox: every Bandcamp track, SoundCloud track and YouTube upload, played in the stage's dock
+  // (the same frame keeps playing while you browse the site).
+  const jb = JSON.parse(document.getElementById('ls-jukebox')?.textContent || '[]');
+  const jbList = $('[data-jb-list]'), jbNow = $('[data-jb-now]');
+  let jbTab = 'bandcamp', jbCur = -1;
+  const jbName = { bandcamp: 'Bandcamp', soundcloud: 'SoundCloud', youtube: 'YouTube' };
+  function jbRender() {
+    jbList.innerHTML = '';
+    let group = null;
+    jb.forEach((it, i) => {
+      if (it.kind !== jbTab) return;
+      if (it.kind === 'bandcamp' && it.group !== group) {
+        group = it.group;
+        const h = document.createElement('li'); h.className = 'ls-jb__group'; h.textContent = group; jbList.append(h);
+      }
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button'; b.dataset.jbI = i; b.textContent = b.title = it.title;
+      b.addEventListener('click', () => jbPlay(i));
+      li.append(b); jbList.append(li);
+    });
+    jbMark();
+  }
+  function jbMark() {
+    const playingNow = !$('[data-ls-dock]').hidden;
+    jbList.querySelectorAll('[data-jb-i]').forEach(b => b.setAttribute('aria-current', String(playingNow && +b.dataset.jbI === jbCur)));
+  }
+  function jbPlay(i) {
+    if (!jb.length) return;
+    jbCur = (i + jb.length) % jb.length;
+    const it = jb[jbCur], dock = $('[data-ls-dock]'), f = dock.querySelector('iframe');
+    dock.dataset.kind = it.kind;
+    f.title = `${it.title} on ${jbName[it.kind]}`;
+    f.src = it.src;
+    dock.hidden = false;
+    btn('music').setAttribute('aria-pressed', 'true');
+    jbNow.innerHTML = '';
+    jbNow.append('Now playing: ', Object.assign(document.createElement('strong'), { textContent: it.title }), ` (${it.kind === 'bandcamp' ? it.group + ', ' : ''}${jbName[it.kind]}) `);
+    jbNow.append(Object.assign(document.createElement('a'), { href: it.page, target: '_blank', rel: 'noopener', textContent: `Open on ${jbName[it.kind]} ↗` }));
+    if (it.kind !== jbTab) { jbTab = it.kind; jbTabs(); jbRender(); } else jbMark();
+    markRunning();
+  }
+  function jbTabs() { document.querySelectorAll('[data-jb-tab]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.jbTab === jbTab))); }
+  document.querySelectorAll('[data-jb-tab]').forEach(b => b.addEventListener('click', () => { jbTab = b.dataset.jbTab; jbTabs(); jbRender(); }));
+  $('[data-jb="next"]')?.addEventListener('click', () => jbPlay(jbCur + 1));
+  $('[data-jb="prev"]')?.addEventListener('click', () => jbPlay(jbCur - 1));
+  $('[data-jb="shuffle"]')?.addEventListener('click', () => jbPlay(Math.floor(Math.random() * jb.length)));
+  document.querySelectorAll('[data-jb-count]').forEach(s => { s.textContent = jb.filter(it => it.kind === s.dataset.jbCount).length; });
+  if (jbList) jbRender();
   document.querySelectorAll('[data-ls-toggle]').forEach(b => b.addEventListener('click', () => actions[b.dataset.lsToggle]()));
 
   function fullscreen() {
