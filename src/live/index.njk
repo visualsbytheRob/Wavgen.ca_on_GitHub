@@ -6,7 +6,7 @@ footerDescription: Live set mode • Toronto, Canada
 footerTagline: Lights down.
 ogImage: /images/og/video/vj-performance.webp
 ---
-<link rel="stylesheet" href="/assets/live-set.css?v=10">
+<link rel="stylesheet" href="/assets/live-set.css?v=11">
 {%- set _accent = {music: '#f472b6', video: '#2dd4bf', data: '#22d3ee', art: '#fbbf24', home: '#a78bfa'} -%}
 {%- set _names = {music: 'Music', video: 'Video', art: 'Art', data: 'Data & Tech'} -%}
 {%- set album = latestTracks.items[0] -%}
@@ -146,6 +146,7 @@ ogImage: /images/og/video/vj-performance.webp
       </div>
       <p class="ls-help">Keys while the stage has focus: <kbd>←</kbd> <kbd>→</kbd> previous and next, <kbd>F</kbd> full screen, <kbd>Esc</kbd> leave full screen. Turn off “Level bars” to hide the meter along the bottom, and “Shake on hits” to keep the picture still while it still glows with the music; both stay off on this device until you turn them back on. The microphone only measures loudness on this device; nothing is recorded or sent. Turn on “React to sound” for the full effect: the worlds punch, glitch and cut on the big hits.</p>
       <p class="ls-help">Once a set is running you can keep browsing the site: pages open behind a small live window that keeps the music and visuals going. Press “Live set” on it to come back.</p>
+      <p class="ls-help ls-ios" data-ls-ios hidden><strong>On an iPhone or iPad:</strong> Safari always keeps its own bars on screen. For true edge-to-edge, tap Share <span aria-hidden="true">⬆︎</span> then <em>Add to Home Screen</em>; the Wavgen Live icon opens straight into the set with nothing else on screen. Turn the phone sideways for the widest picture. To put it on a TV with sound, open Control Center and choose Screen Mirroring to an Apple TV or AirPlay TV.</p>
       <p class="ls-note" data-ls-note hidden></p>
     </div>
     <div class="ls-group ls-jb">
@@ -169,4 +170,4 @@ ogImage: /images/og/video/vj-performance.webp
 <script type="application/json" id="ls-jukebox">{{ jb | dump | safe }}</script>
 <script type="application/json" id="ls-tracks">{{ liveAudio.tracks | dump | safe }}</script>
 <script src="/assets/live-player.js?v=1" defer></script>
-<script src="/assets/live-set.js?v=11" defer></script>
+<script src="/assets/live-set.js?v=12" defer></script>

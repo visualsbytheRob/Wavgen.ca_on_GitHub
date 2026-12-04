@@ -156,3 +156,7 @@ html.ls-pseudo main{z-index:auto!important}
 .ls-stage.is-pseudo .ls-go{display:none}
 .ls-stage.is-pseudo .ls-third{bottom:calc(7% + env(safe-area-inset-bottom))}
 .ls-stage.is-pseudo .ls-pchip,.ls-stage.is-pseudo .ls-dock:not(.is-big){bottom:calc(4% + env(safe-area-inset-bottom))}
+/* Opened from the home-screen app: full screen reaches under the status bar and home indicator. */
+html.ls-app .ls-stage.is-pseudo{height:100vh;height:100lvh}
+.ls-ios[hidden]{display:none}
+.ls-ios strong{color:#fff}

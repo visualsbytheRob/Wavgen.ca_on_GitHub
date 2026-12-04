@@ -12,8 +12,18 @@ This is the main layout template for all pages in the Wavgen.ca site.
   <meta charset="UTF-8" />
   <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  {%- if page.url == '/live/' %}
+  {#- The Live set installs as its own home-screen app that opens straight into the set with no browser bars. #}
+  <link rel="manifest" href="/live/manifest.webmanifest" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Wavgen Live" />
+  {%- else %}
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  {%- endif %}
   <title>{% if title %}{{ title }} - {% endif %}The Waveform Generation</title>
   <meta name="description" content="{{ description or 'Rob McDonald - Creative technologist exploring music, video, data, and art in Toronto, Canada.' }}" />
   {% if noindex %}

@@ -43,6 +43,7 @@ module.exports = function(eleventyConfig) {
   // Publish only runtime assets. Developer READMEs are still rendered by Eleventy;
   // changing those public routes is a separate editorial decision.
   eleventyConfig.addPassthroughCopy({ "src/manifest.webmanifest": "manifest.webmanifest" });
+  eleventyConfig.addPassthroughCopy({ "src/live/manifest.webmanifest": "live/manifest.webmanifest" });
   eleventyConfig.addPassthroughCopy("src/assets");
   // Images are served by R2; audio/video migration is a separate task.
   eleventyConfig.addPassthroughCopy("src/images/**/*.{mp4,webm}");

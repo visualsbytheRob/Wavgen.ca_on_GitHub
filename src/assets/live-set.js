@@ -296,6 +296,11 @@
     stage.focus({ preventScroll: true });
   }
   document.querySelectorAll('[data-ls-go]').forEach(b => b.addEventListener('click', fullscreen));
+  // iPhone and iPad: explain the home-screen app, or, when opened from it, note that it is running there.
+  const ios = /iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const standalone = navigator.standalone || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
+  if (standalone) document.documentElement.classList.add('ls-app');
+  if (ios && !standalone) { const h = $('[data-ls-ios]'); if (h) h.hidden = false; }
   $('[data-ls-exit]')?.addEventListener('click', e => { e.stopPropagation(); fullscreen(); });
   const fsSync = () => stage.classList.toggle('is-full', fsEl() === stage || stage.classList.contains('is-pseudo'));
   document.addEventListener('fullscreenchange', fsSync);
