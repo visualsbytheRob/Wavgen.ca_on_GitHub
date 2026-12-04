@@ -14,6 +14,9 @@
   let pool = shuffle(all.slice()), idx = -1, front = 0, playing = true, beat = 0, timer = null;
   let analyser, freq, time, stream, audio, raf, level = 0, avg = 0, lastHit = 0, punch = 0, lastCut = 0, sinceCut = 0;
   const intensityIn = $('[data-ls-intensity]');
+  // Visitor switches for the music-driven effects, remembered on this device.
+  const pref = (k, d) => { try { const v = localStorage.getItem('wavgen:live-' + k); return v === null ? d : v === '1'; } catch { return d; } };
+  let showBars = pref('bars', true), shake = pref('shake', true);
 
   // YouTube frames stay invisible until they are actually playing, so its start-up and paused
   // overlays (title, big play button) never cover the visuals.
@@ -131,16 +134,17 @@
       lastHit = now; punch = 1;
       stage.style.setProperty('--sx', ((Math.random() - .5) * 2).toFixed(2));
       stage.style.setProperty('--sy', ((Math.random() - .5) * 2).toFixed(2));
-      if (!reduce) { const f = $('[data-ls-flash]'); f.classList.remove('hit'); void f.offsetWidth; f.classList.add('hit'); }
+      if (!reduce && shake) { const f = $('[data-ls-flash]'); f.classList.remove('hit'); void f.offsetWidth; f.classList.add('hit'); }
       // Big drops cut straight to the next world (at most every 1.2 s).
       if (btn('drops').getAttribute('aria-pressed') === 'true' && playing && raw > avg * 1.9 && now - lastCut > 1200 && !pool[idx]?.video && !bigVideo()) { lastCut = now; show(1); }
     }
     punch *= 0.86;
-    const p = reduce ? 0 : punch;
+    const p = reduce || !shake ? 0 : punch;
     stage.style.setProperty('--level', level.toFixed(3));
     stage.style.setProperty('--punch', p.toFixed(3));
     stage.style.setProperty('--air', air.toFixed(3));
     stage.style.setProperty('--k', k);
+    if (!showBars) { if (wave.width) wave.width = 0; return; }
     const w = wave.width = stage.clientWidth * devicePixelRatio, h = wave.height = stage.clientHeight * devicePixelRatio;
     const accent = getComputedStyle(layers[front]).getPropertyValue('--a').trim() || '#FEDD00';
     ctx.clearRect(0, 0, w, h);
@@ -174,6 +178,8 @@
     },
     // Tuck the music player out of sight; it keeps playing (the frame stays loaded where it is).
     tuck() { const on = !stage.classList.contains('is-tuck'); stage.classList.toggle('is-tuck', on); btn('tuck').setAttribute('aria-pressed', String(on)); try { localStorage.setItem('wavgen:live-tuck', on ? '1' : ''); } catch {} },
+    bars() { showBars = !showBars; btn('bars').setAttribute('aria-pressed', String(showBars)); if (!showBars) ctx.clearRect(0, 0, wave.width, wave.height); try { localStorage.setItem('wavgen:live-bars', showBars ? '1' : '0'); } catch {} },
+    shake() { shake = !shake; btn('shake').setAttribute('aria-pressed', String(shake)); stage.classList.toggle('no-shake', !shake); try { localStorage.setItem('wavgen:live-shake', shake ? '1' : '0'); } catch {} },
     bigvideo() { const on = btn('bigvideo').getAttribute('aria-pressed') !== 'true'; btn('bigvideo').setAttribute('aria-pressed', String(on)); jbStage(); },
   };
 
@@ -261,15 +267,39 @@
   document.querySelectorAll('[data-jb-count]').forEach(s => { s.textContent = jb.filter(it => it.kind === s.dataset.jbCount).length; });
   if (jbList) jbRender();
   try { if (localStorage.getItem('wavgen:live-tuck')) actions.tuck(); } catch {}
+  btn('bars').setAttribute('aria-pressed', String(showBars));
+  btn('shake').setAttribute('aria-pressed', String(shake));
+  stage.classList.toggle('no-shake', !shake);
   document.querySelectorAll('[data-ls-toggle]').forEach(b => b.addEventListener('click', () => actions[b.dataset.lsToggle]()));
 
+  // iPhone Safari has no Fullscreen API for anything but a <video>, so there (and wherever the real
+  // request fails) the stage fills the window instead and a close button takes it back out.
+  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+  const canFs = () => !!(document.fullscreenEnabled || document.webkitFullscreenEnabled) && !!(stage.requestFullscreen || stage.webkitRequestFullscreen);
+  function pseudo(on) {
+    stage.classList.toggle('is-pseudo', on);
+    stage.classList.toggle('is-full', on);
+    document.documentElement.classList.toggle('ls-pseudo', on);
+    if (on) { markRunning(); scrollTo(0, 0); }
+    else stage.scrollIntoView({ block: 'center' });
+  }
   function fullscreen() {
-    if (document.fullscreenElement) document.exitFullscreen();
-    else (stage.requestFullscreen || stage.webkitRequestFullscreen)?.call(stage);
-    stage.focus();
+    if (stage.classList.contains('is-pseudo')) pseudo(false);
+    else if (fsEl()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else if (!canFs()) pseudo(true);
+    else {
+      try {
+        const r = (stage.requestFullscreen || stage.webkitRequestFullscreen).call(stage);
+        if (r && r.catch) r.catch(() => pseudo(true));
+      } catch { pseudo(true); }
+    }
+    stage.focus({ preventScroll: true });
   }
   document.querySelectorAll('[data-ls-go]').forEach(b => b.addEventListener('click', fullscreen));
-  document.addEventListener('fullscreenchange', () => stage.classList.toggle('is-full', document.fullscreenElement === stage));
+  $('[data-ls-exit]')?.addEventListener('click', e => { e.stopPropagation(); fullscreen(); });
+  const fsSync = () => stage.classList.toggle('is-full', fsEl() === stage || stage.classList.contains('is-pseudo'));
+  document.addEventListener('fullscreenchange', fsSync);
+  document.addEventListener('webkitfullscreenchange', fsSync);
   stage.addEventListener('dblclick', fullscreen);
 
   document.querySelectorAll('[data-ls-section]').forEach(b => b.addEventListener('click', () => {
@@ -283,9 +313,10 @@
 
   document.addEventListener('keydown', e => {
     if (e.target.closest('input, select, textarea') || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (!stage.contains(document.activeElement) && document.activeElement !== document.body && !document.fullscreenElement) return;
+    if (!stage.contains(document.activeElement) && document.activeElement !== document.body && !fsEl() && !stage.classList.contains('is-pseudo')) return;
     const k = e.key.toLowerCase();
-    const map = { ' ': 'play', m: 'mic', l: 'third', b: 'black', p: 'music', h: 'tuck' };
+    if (k === 'escape' && stage.classList.contains('is-pseudo')) { e.preventDefault(); pseudo(false); return; }
+    const map = { ' ': 'play', m: 'mic', l: 'third', b: 'black', p: 'music', h: 'tuck', v: 'bars', s: 'shake' };
     if (map[k]) { e.preventDefault(); actions[map[k]](); }
     else if (k === 'arrowright') { e.preventDefault(); show(1); }
     else if (k === 'arrowleft') { e.preventDefault(); show(-1); }
@@ -295,14 +326,16 @@
 
   // Hide the cursor and controls hint after a moment of stillness in full screen.
   let idle;
-  stage.addEventListener('pointermove', () => { stage.classList.remove('is-idle'); clearTimeout(idle); idle = setTimeout(() => stage.classList.add('is-idle'), 2500); });
+  const wake = () => { stage.classList.remove('is-idle'); clearTimeout(idle); idle = setTimeout(() => stage.classList.add('is-idle'), 2500); };
+  stage.addEventListener('pointermove', wake);
+  stage.addEventListener('pointerdown', wake);
 
   // Keep the set going while you browse: once a set is running (music, mic or full screen), links
   // on this page open in a new tab so this tab keeps playing, and every other wavgen.ca page shows a
   // floating mini stage (assets/live-mini.js) that mirrors the visuals and can drive the set.
   let running = false;
   const markRunning = () => { running = true; send(); };
-  document.addEventListener('fullscreenchange', () => { if (document.fullscreenElement) markRunning(); });
+  document.addEventListener('fullscreenchange', () => { if (fsEl()) markRunning(); });
   ['music', 'mic'].forEach(k => btn(k).addEventListener('click', () => setTimeout(() => { if (btn(k).getAttribute('aria-pressed') === 'true') markRunning(); }, 0)));
   const chan = 'BroadcastChannel' in window ? new BroadcastChannel('wavgen-live') : null;
   function send() {
@@ -329,6 +362,7 @@
   const setTitle = document.title;
   function browse(href) {
     if (document.fullscreenElement) document.exitFullscreen();
+    if (stage.classList.contains('is-pseudo')) pseudo(false);
     if (!shell) {
       shell = document.createElement('iframe');
       shell.className = 'ls-shell';

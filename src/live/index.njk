@@ -6,7 +6,7 @@ footerDescription: Live set mode • Toronto, Canada
 footerTagline: Lights down.
 ogImage: /images/og/video/vj-performance.webp
 ---
-<link rel="stylesheet" href="/assets/live-set.css?v=9">
+<link rel="stylesheet" href="/assets/live-set.css?v=10">
 {%- set _accent = {music: '#f472b6', video: '#2dd4bf', data: '#22d3ee', art: '#fbbf24', home: '#a78bfa'} -%}
 {%- set _names = {music: 'Music', video: 'Video', art: 'Art', data: 'Data & Tech'} -%}
 {%- set album = latestTracks.items[0] -%}
@@ -80,6 +80,7 @@ ogImage: /images/og/video/vj-performance.webp
       <button type="button" data-ls-mini="black" aria-label="Blackout" aria-pressed="false">●</button>
     </div>
     <button type="button" class="ls-go" data-ls-go>▶ Go live <small>full screen</small></button>
+    <button type="button" class="ls-exit" data-ls-exit aria-label="Leave full screen">✕</button>
   </section>
 
   <section class="ls-panel container mx-auto px-4" aria-label="Set controls">
@@ -136,12 +137,14 @@ ogImage: /images/og/video/vj-performance.webp
         <button type="button" class="ls-btn" aria-pressed="false" data-ls-toggle="tuck">Hide player <kbd>H</kbd></button>
         <button type="button" class="ls-btn" aria-pressed="true" data-ls-toggle="bigvideo">YouTube on the stage</button>
         <button type="button" class="ls-btn" aria-pressed="true" data-ls-toggle="drops">Cut on drops</button>
+        <button type="button" class="ls-btn" aria-pressed="true" data-ls-toggle="bars">Level bars <kbd>V</kbd></button>
+        <button type="button" class="ls-btn" aria-pressed="true" data-ls-toggle="shake">Shake on hits <kbd>S</kbd></button>
         <label class="ls-select">Reaction
           <select data-ls-intensity><option value="0.6">Calm</option><option value="1.2">Punchy</option><option value="2" selected>Wild</option></select>
         </label>
         <button type="button" class="ls-btn" aria-pressed="false" data-ls-toggle="black">Blackout <kbd>B</kbd></button>
       </div>
-      <p class="ls-help">Keys while the stage has focus: <kbd>←</kbd> <kbd>→</kbd> previous and next, <kbd>F</kbd> full screen, <kbd>Esc</kbd> leave full screen. The microphone only measures loudness on this device; nothing is recorded or sent. Turn on “React to sound” for the full effect: the worlds punch, glitch and cut on the big hits.</p>
+      <p class="ls-help">Keys while the stage has focus: <kbd>←</kbd> <kbd>→</kbd> previous and next, <kbd>F</kbd> full screen, <kbd>Esc</kbd> leave full screen. Turn off “Level bars” to hide the meter along the bottom, and “Shake on hits” to keep the picture still while it still glows with the music; both stay off on this device until you turn them back on. The microphone only measures loudness on this device; nothing is recorded or sent. Turn on “React to sound” for the full effect: the worlds punch, glitch and cut on the big hits.</p>
       <p class="ls-help">Once a set is running you can keep browsing the site: pages open behind a small live window that keeps the music and visuals going. Press “Live set” on it to come back.</p>
       <p class="ls-note" data-ls-note hidden></p>
     </div>
@@ -166,4 +169,4 @@ ogImage: /images/og/video/vj-performance.webp
 <script type="application/json" id="ls-jukebox">{{ jb | dump | safe }}</script>
 <script type="application/json" id="ls-tracks">{{ liveAudio.tracks | dump | safe }}</script>
 <script src="/assets/live-player.js?v=1" defer></script>
-<script src="/assets/live-set.js?v=10" defer></script>
+<script src="/assets/live-set.js?v=11" defer></script>

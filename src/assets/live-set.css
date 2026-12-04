@@ -141,3 +141,18 @@ html.ls-browsing main{z-index:auto!important}
 .ls-stage.is-tuck .ls-dock:not(.is-big){opacity:0;pointer-events:none;clip-path:inset(50%)}
 .ls-stage:has(.ls-pchip:not([hidden])) .ls-dock:not(.is-big){bottom:calc(4% + 3.4rem)}
 .ls-stage.is-docked .ls-pchip{bottom:52px;right:.5rem;max-width:calc(100% - 1rem)}
+
+/* Visitor switch: "Shake on hits" off keeps the picture still (the slow drift and the glow stay). */
+.ls-stage.no-shake .ls-layer,.ls-stage.no-shake .ls-dock.is-big{transform:none}
+.ls-stage.no-shake .ls-layer::before,.ls-stage.no-shake .ls-layer::after{display:none}
+
+/* Full screen without the Fullscreen API (iPhone Safari): the stage fills the window. */
+html.ls-pseudo,html.ls-pseudo body{overflow:hidden;overscroll-behavior:none}
+html.ls-pseudo main{z-index:auto!important}
+.ls-stage.is-pseudo{position:fixed;inset:0;z-index:10000;width:100vw;height:100vh;height:100dvh;max-height:none;aspect-ratio:auto}
+.ls-exit{display:none}
+.ls-stage.is-pseudo .ls-exit{position:absolute;top:calc(env(safe-area-inset-top) + .8rem);right:calc(env(safe-area-inset-right) + .8rem);z-index:9;display:grid;place-items:center;width:2.75rem;height:2.75rem;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(7,4,15,.6);backdrop-filter:blur(6px);color:#fff;font-size:1.1rem;cursor:pointer;transition:opacity .4s}
+.ls-stage.is-pseudo.is-idle .ls-exit{opacity:0}
+.ls-stage.is-pseudo .ls-go{display:none}
+.ls-stage.is-pseudo .ls-third{bottom:calc(7% + env(safe-area-inset-bottom))}
+.ls-stage.is-pseudo .ls-pchip,.ls-stage.is-pseudo .ls-dock:not(.is-big){bottom:calc(4% + env(safe-area-inset-bottom))}
